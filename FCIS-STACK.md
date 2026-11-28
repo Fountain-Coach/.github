@@ -368,3 +368,7 @@ This is a **second-priority specification seam**, not permission to start or dep
 - [Governance publication](https://governance.fountain.coach/) — independent public edition; no automatic publication from this Git file
 
 **Single-source rule:** An update to an external provider adapter, instrument release or hosted FCIS service is not an amendment of this document unless it changes the adopted stack contract. Conversely, editing this file never deploys a service or authorizes an instrument.
+
+## Protected Library editorial review (source contract 0.10.6)
+
+The existing FCIS issuer is the Golden Key authority; EstatePublisher remains the immutable delivery authority. The private review profile is distinct from the public static profile. It admits the exact private edition outside the public root; the native issuer projects a digest-bound read-only staging resource with a host-only browser session. See the canonical OpenAPI \`x-fcis-library-review\` and its manifest/admission schemas. A source candidate, positive composition test, public static receipt or login initiation is not private delivery or authorization. No new external MCP tool, identity authority, signer or publication effect. Actual producer, loader, protected HTTPS ingress and owner browser acceptance remain separate from this source specification.
