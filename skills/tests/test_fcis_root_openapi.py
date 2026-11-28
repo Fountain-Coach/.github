@@ -370,8 +370,17 @@ class FCISRootOpenAPITests(unittest.TestCase):
         self.assertTrue((admin_paths | deployment_paths).issubset(self.api["paths"]))
         self.assertEqual(sum(len(v) for p, v in self.api["paths"].items()
                              if p in deployment_paths), 5)
+        review_paths = {
+            "/library/review/{editionDigest}/login",
+            "/library/review/callback",
+            "/library/review/{editionDigest}/",
+            "/library/review/{editionDigest}/{file}",
+            "/library/review/{editionDigest}/runtime/{asset}",
+        }
+        self.assertTrue(review_paths.issubset(self.api["paths"]))
+        self.assertEqual(sum(len(self.api["paths"][p]) for p in review_paths), 8)
         self.assertEqual(sum(len(v) for p, v in self.api["paths"].items()
-                             if p not in admin_paths | deployment_paths), 71)
+                             if p not in admin_paths | deployment_paths | review_paths), 71)
 
     def test_dcr_public_client_metadata_profile_is_additive_not_authority(self):
         a = self.api

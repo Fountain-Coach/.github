@@ -791,7 +791,7 @@ def check_library_review(system: dict, api: dict) -> None:
             reject("Library review cache policy drift")
     if api["components"]["schemas"]["LibraryReviewPublisherAdmission"]["properties"]["published"] != {"const":False}:
         reject("private admission must never establish public publication")
-    for k,parts in {"publisherAdmission":["sole producer","outside every unauthenticated document root","publication-closure"],"receiver":["root-controlled","No caller-supplied path"],"consent":["Golden Key","PKCE S256","No refresh"],"browserSession":["host-only","Revocation and withdrawal"],"delivery":["Range","No-store"]}.items():
+    for k,parts in {"publisherAdmission":["sole producer","outside every unauthenticated document root","publication-closure"],"receiver":["root-controlled","No caller-supplied path"],"consent":["Golden Key","PKCE S256","no refresh"],"browserSession":["host-only","Revocation and withdrawal"],"delivery":["Range","No-store"]}.items():
         if any(x not in p[k] for x in parts):
             reject("Library review invariant drift: "+k)
 

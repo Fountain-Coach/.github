@@ -83,6 +83,28 @@ class FCISWholeSystemContractTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "may not start COMPLETE"):
             verifier.check_atomic_coverage(copy_b, base)
 
+    def test_library_review_is_additive_and_private(self):
+        verifier, doc, _ = self._atomic_fixture()
+        api = json.loads((ROOT / "FCIS-OPENAPI.json").read_text(encoding="utf-8"))
+        verifier.check_library_review(doc, api)
+        for key, value in (("scope", "fcis.connect"), ("resource", "https://library.fountain.coach/"),
+                           ("status", "deployed"), ("publisherAdmission", "public static delivery")):
+            bad = copy.deepcopy(api)
+            changed = copy.deepcopy(doc)
+            bad["x-fcis-library-review"][key] = value
+            changed["authorityAndIdentity"]["oauth"]["libraryReview"] = bad["x-fcis-library-review"]
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                verifier.check_library_review(changed, bad)
+        for field, value in (("security", []), ("servers", [{"url": "https://library.fountain.coach"}])):
+            bad = copy.deepcopy(api)
+            bad["paths"]["/library/review/{editionDigest}/"]["get"][field] = value
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                verifier.check_library_review(doc, bad)
+        bad = copy.deepcopy(api)
+        bad["components"]["schemas"]["LibraryReviewPublisherAdmission"]["properties"]["published"]["const"] = True
+        with self.assertRaises(ValueError):
+            verifier.check_library_review(doc, bad)
+
     def test_authzen_authority_and_wire_refusals(self):
         verifier, doc, _ = self._atomic_fixture()
         api = json.loads((ROOT / "FCIS-OPENAPI.json").read_text(encoding="utf-8"))
