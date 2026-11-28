@@ -1,3 +1,12 @@
+## FCIS-LIBRARY-REVIEW-01 — source contract for immutable private review
+
+Bind the existing tested Go browser resource to the actual owning EstatePublisher private-transfer admission. Source draft only. The existing publisher at 40ddd37bd2342726538ff7077698b4d91d43c953 has a public-static-only profile. Do not substitute public delivery, a root shell, a different publisher or an extra signing authority. The exact manifest digest is the protected route identity; source and Press identities remain distinct. Publication-closure preflight is bound to the unchanged public staging predecessor and the separate private inventory. No source rights decision inferred.
+
+- Chapters read: 07 bounded source-first work, 08 independent evidence, 44 private/public separation, 56 portable source identity, 158 existing bounded native SSH publisher and distinct identity/custody boundaries; prior 125 route evidence retained. The public publisher profile cannot be silently widened to private custody.
+- Forbidden: copy private material into the static root, reuse a public release receipt as private admission, share cookies, use MCP bearer as browser authorization, create another auth service or publisher, bypass native build admission.
+- Conflicts: none; existing publisher source explicitly lacks private transfer. The active Swift Build Skill requires an admitted EstatePublisher workflow, which current Host receipt does not expose.
+- Excluded: actual publisher compilation/admission, Caddy effects, production deployment, real source rights clearance and public promotion. The native review candidate in PR 319 proves fixture authorization only.
+
 ## FCIS-DEPLOYMENT-HANDOFF-01 — prepared review, not a blank form
 
 Owner acceptance: issue midi2-gpu-fabric#316, 28 November 2026. Complete the existing future single-connection projection: agent prepares a staged activation candidate, reads its own exact request and terminal receipt; owner reviews actual URL and alone decides and activates.

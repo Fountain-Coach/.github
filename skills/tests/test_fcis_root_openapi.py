@@ -207,7 +207,7 @@ class FCISRootOpenAPITests(unittest.TestCase):
             return hashlib.sha256(json.dumps(value, sort_keys=True,
                 separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
         a = self.api
-        self.assertEqual(a["info"]["version"], "0.10.4")
+        self.assertEqual(a["info"]["version"], "0.10.6")
         page = a["components"]["schemas"]["OwnerReasoningClientPage"]
         self.assertNotIn("instrumentObservations", page["required"])
         self.assertEqual(page["properties"]["items"]["items"], {"$ref": "#/components/schemas/OwnerReasoningClient"})
@@ -252,7 +252,7 @@ class FCISRootOpenAPITests(unittest.TestCase):
         # Reviewed 0.8.0 delta: the existing issuer accepts the separately
         # consented Skill audience, not a new authentication mechanism.
         resource = next(p for p in baseline["/oauth/authorize"]["get"]["parameters"] if p["name"] == "resource")
-        self.assertEqual(resource["description"], "Exact FCIS resource URL: /mcp (existing default when omitted), explicit /oauth/skills, or the separate configured HTTPS /access/v1/evaluation for authzen.evaluate; no audience substitution.")
+        self.assertEqual(resource["description"], "Exact FCIS resource URL: /mcp (existing default when omitted), explicit /oauth/skills, or the separate configured HTTPS /access/v1/evaluation for authzen.evaluate, or an exact admitted protected Library review resource at the staging origin; no audience substitution.")
         resource["description"] = "Exact FCIS MCP resource URL"
         # Reviewed 0.8.2 delta: additive metadata, never a registration grant.
         registration = baseline["/oauth/register"]["post"]
@@ -306,8 +306,9 @@ class FCISRootOpenAPITests(unittest.TestCase):
             self.assertEqual(response.pop("headers"), {"Cache-Control": {"schema": {"const": "no-store"}}})
         self.assertEqual(digest(baseline), BASELINE_PATHS_SHA256)
         self.assertEqual(digest(schemas), BASELINE_SCHEMAS_SHA256)
-        self.assertEqual(digest(a["components"]["securitySchemes"]), BASELINE_SECURITY_SHA256)
-        self.assertEqual(sum(len(v) for v in a["paths"].values()), 78)
+        self.assertEqual(digest({k:v for k,v in a["components"]["securitySchemes"].items() if k!="stageReviewSession"}), BASELINE_SECURITY_SHA256)
+        self.assertEqual(a["components"]["securitySchemes"]["stageReviewSession"]["name"], "fcis_stage_review")
+        self.assertEqual(sum(len(v) for v in a["paths"].values()), 86)
 
     def test_voice_composer_projection_remains_private_and_owner_mediated(self):
         a = self.api
@@ -369,8 +370,17 @@ class FCISRootOpenAPITests(unittest.TestCase):
         self.assertTrue((admin_paths | deployment_paths).issubset(self.api["paths"]))
         self.assertEqual(sum(len(v) for p, v in self.api["paths"].items()
                              if p in deployment_paths), 5)
+        review_paths = {
+            "/library/review/{editionDigest}/login",
+            "/library/review/callback",
+            "/library/review/{editionDigest}/",
+            "/library/review/{editionDigest}/{file}",
+            "/library/review/{editionDigest}/runtime/{asset}",
+        }
+        self.assertTrue(review_paths.issubset(self.api["paths"]))
+        self.assertEqual(sum(len(self.api["paths"][p]) for p in review_paths), 8)
         self.assertEqual(sum(len(v) for p, v in self.api["paths"].items()
-                             if p not in admin_paths | deployment_paths), 71)
+                             if p not in admin_paths | deployment_paths | review_paths), 71)
 
     def test_dcr_public_client_metadata_profile_is_additive_not_authority(self):
         a = self.api

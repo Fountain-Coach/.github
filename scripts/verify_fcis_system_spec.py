@@ -215,6 +215,7 @@ def expected_atomic(system: dict) -> dict[str, dict[str, str]]:
     fields("RUNTIME-DEPLOYMENT-", "/authorityAndIdentity/runtimeDeployment", "runtime-deployment")
     fields("DEPLOYMENT-HANDOFF-", "/authorityAndIdentity/runtimeDeployment/projection", "deployment-handoff")
     fields("DEPLOYMENT-MESSAGE-", "/authorityAndIdentity/runtimeDeployment/projection/messageKinds", "deployment-message")
+    fields("LIBRARY-REVIEW-", "/authorityAndIdentity/oauth/libraryReview", "library-review")
     fields("BOOTSTRAP-", "/initialization/setupTicket", "bootstrap")
     for field, stem, cls in (
         ("stages", "LEARN-STAGE-", "learning-stage"),
@@ -771,7 +772,32 @@ def check_runtime_deployment(system: dict, api: dict) -> None:
         reject("runtime deployment custody or acceptance missing")
 
 
+def check_library_review(system: dict, api: dict) -> None:
+    p = api["x-fcis-library-review"]
+    if p != system["authorityAndIdentity"]["oauth"]["libraryReview"]:
+        reject("Library review contract projection drift")
+    if p["status"] != "specified-only-not-deployed" or p["scope"] != "library.review.read" or p["resource"] != "https://staging.fountain.coach/library/review/{editionDigest}":
+        reject("Library review resource identity or claim drift")
+    if api["components"]["securitySchemes"]["stageReviewSession"]["name"] != "fcis_stage_review":
+        reject("Library review cookie identity drift")
+    operations = [(method,path,op) for (method,path),op in operation_index(api).items() if path.startswith("/library/review/")]
+    if len(operations) != 8:
+        reject("Library review operation inventory drift")
+    for method,path,op in operations:
+        login = path.endswith("/login") or path.endswith("/callback")
+        if method not in ("GET","HEAD") or op["security"] != ([] if login else [{"stageReviewSession":[]}]) or op["servers"] != [{"url":"https://staging.fountain.coach"}]:
+            reject("Library review route origin or authority drift")
+        if any(x.get("headers",{}).get("Cache-Control",{}).get("schema",{}).get("const") != "private, no-store" for x in op["responses"].values()):
+            reject("Library review cache policy drift")
+    if api["components"]["schemas"]["LibraryReviewPublisherAdmission"]["properties"]["published"] != {"const":False}:
+        reject("private admission must never establish public publication")
+    for k,parts in {"publisherAdmission":["sole producer","outside every unauthenticated document root","publication-closure"],"receiver":["root-controlled","No caller-supplied path"],"consent":["Golden Key","PKCE S256","no refresh"],"browserSession":["host-only","Revocation and withdrawal"],"delivery":["Range","No-store"]}.items():
+        if any(x not in p[k] for x in parts):
+            reject("Library review invariant drift: "+k)
+
+
 def check(system: dict, api: dict) -> None:
+    check_library_review(system, api)
     check_runtime_deployment(system, api)
     check_machine_renewal(system, api)
     check_owner_admin(system, api)
