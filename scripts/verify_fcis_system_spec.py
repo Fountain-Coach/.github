@@ -192,6 +192,7 @@ def expected_atomic(system: dict) -> dict[str, dict[str, str]]:
           lambda x, i: _slug(x), lambda x, i: f"MCP method {x}", "mcp-transport")
     fields("MCP-PROFILE-", "/capabilitySystem/mcp/connectionDiscovery", "connection-discovery")
     fields("OWNER-ADMIN-", "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/ownerAdmin", "owner-admin")
+    fields("BUILD-REVIEW-", "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/ownerAdmin/buildReplacement", "build-review")
     fields("CONNECTION-RESULT-", "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/refusalResult", "connection-result")
     fields("CONNECTION-REFUSAL-", "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/refusalResult/codes", "connection-refusal")
     array("HOST-CONTROL-", "/capabilitySystem/hostTransport/control/required",
@@ -537,15 +538,18 @@ def check_owner_admin(system: dict, api: dict) -> None:
     props = message["inputSchema"]["properties"]
     if set(fields) != kinds or set(props["kind"]["enum"]) != kinds:
         reject("owner-admin closed message inventory drift")
-    required = {"adminOperation", "expectedPolicyRevision", "capabilityScopes", "reason", "idempotencyKey"}
+    required = {"adminOperation", "expectedPolicyRevision", "reason", "idempotencyKey"}
     if (fields["owner.admin.inspect"] != {"required": [], "optional": []}
             or fields["owner.admin.status"] != {"required": ["requestId"], "optional": []}
             or set(fields["owner.admin.request"]["required"]) != required
-            or fields["owner.admin.request"]["optional"]
-            or props["adminOperation"].get("const") != "connection.policy.update"
+            or set(fields["owner.admin.request"]["optional"]) != {"capabilityScopes", "expectedAdmissionRevision", "expectedAdmissionSHA256", "buildManifest"}
+            or fields["owner.admin.request"].get("variants") != {
+                "connection.policy.update":{"required":["capabilityScopes"],"forbidden":["expectedAdmissionRevision","expectedAdmissionSHA256","buildManifest"]},
+                "build.admission.replace":{"required":["expectedAdmissionRevision","expectedAdmissionSHA256","buildManifest"],"forbidden":["capabilityScopes"]}}
+            or set(props["adminOperation"].get("enum", [])) != {"connection.policy.update","build.admission.replace"}
             or set(props) != {"kind", "correlationID", "idempotencyKey", "limit", "cursor",
                               "skillName", "releaseId", "adminOperation", "expectedPolicyRevision",
-                              "capabilityScopes", "reason", "requestId", "mode", "deploymentId"}):
+                              "capabilityScopes", "reason", "requestId", "mode", "deploymentId", "expectedAdmissionRevision", "expectedAdmissionSHA256", "buildManifest"}):
         reject("owner-admin request must not carry caller authority or arbitrary operation")
     if (profile["status"] != "specified-only-not-deployed"
             or profile["scenarioId"] != "FCIS-OWNER-ADMIN-01"
@@ -580,8 +584,22 @@ def check_owner_admin(system: dict, api: dict) -> None:
     schemas = api["components"]["schemas"]
     for name in ("OwnerAdminConnectionSnapshot", "OwnerAdminRequest", "OwnerAdminRequestState", "OwnerAdminDecisionInput"):
         schema = schemas[name]
-        if schema["additionalProperties"] is not False or set(schema["required"]) != set(schema["properties"]):
+        optional={"OwnerAdminRequest":{"buildReplacement"},"OwnerAdminRequestState":{"applicationReceiptId"}}.get(name,set())
+        if schema["additionalProperties"] is not False or set(schema["required"]) != set(schema["properties"])-optional:
             reject("owner-admin typed closed schema drift: " + name)
+    rule=profile["buildReplacement"]
+    if rule["status"]!="specified-only-not-deployed" or rule["operation"]!="build.admission.replace" or any(
+        part not in rule[key] for key,parts in {
+            "scope":["expired, non-revoked","estatepublisher.verify","no arbitrary workflow"],
+            "review":["Golden Key","Approval records decision only","unchanged connection policy"],
+            "application":["offline pinned owner signer","decision receipt","Atomic native issuer admission"],
+            "result":["not Host installation/routing","client grant"]}.items() for part in parts):
+        reject("Build replacement owner authority drift")
+    if schemas["OwnerAdminRequest"]["properties"].get("buildReplacement")!={"$ref":"#/components/schemas/OwnerAdminBuildReplacement"}:
+        reject("Build replacement review projection drift")
+    br=schemas["OwnerAdminBuildReplacement"]
+    if br["additionalProperties"] is not False or set(br["required"])!=set(br["properties"]) or set(br["properties"])!={"previousRevision","previousManifestSHA256","previousSourceRevision","previousWorkerSHA256","previousExpiresAt","nextManifest","nextManifestSHA256"}:
+        reject("Build replacement closed review fields drift")
     inp = schemas["OwnerAdminDecisionInput"]["properties"]
     if (set(inp) != {"requestSHA256", "decision", "idempotencyKey", "confirm"}
             or inp["confirm"] != {"const": True}

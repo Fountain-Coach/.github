@@ -509,3 +509,43 @@ Canonical org source matches its declared SHA-256; exact ZIP re-build matches; h
 **Current acceptance:** Canonical source and selected Reframe mirrors remain proven by preceding phases. ChatGPT content remains `DRIFT`; selected account version, project API version/default pointer and Reframe GUI/MIDI2 proof remain `UNVERIFIED`. Do not advance the DoD or report a completed remote update.
 
 **Phase 5 native terminal addendum (26 October 2026):** The existing Reframe project Skills GET-only provider, exact-version ZIP reader and FountainStore observation adapter completed **23/23 native focused XCTest cases** with shell exit 0 from the isolated `f7d5741` checkout using an external APFS SwiftPM scratch path (8 exact-version, 6 inventory provider, 9 Store adapter). The existing MaintenanceKit observer passed **11/11** separately; total 34/34 tests, no source changes. The original system-volume link failure (no space left on device) was bypassed only by relocating this session's scratch build; the partial invalid cache was removed, verified clean isolated checkout and retained successful logs/build. This is native fixture proof, not an authenticated public Skills API project readback, effective ChatGPT account version or a Reframe GUI/MIDI2 run. Refer to `docs/Skill-Distribution-Audit-2026-10-26.md` for exact terminal evidence and three exported account ZIP receipts.
+
+## FCIS-BUILD-REPLACEMENT-REVIEW-01 — one Golden Key review
+
+Continue native candidate PR #321 and reproducible worker PR #320.
+Existing canonical source 0.10.4; use 0.10.8 here to avoid colliding
+with protected Library review candidate 0.10.6/0.10.7. No added HTTP
+route, external tool, OAuth scope, credential or Store collection.
+The same owner.admin.request accepts a second closed operation
+build.admission.replace. Exact unsigned successor manifest bytes plus
+expected predecessor revision/digest are request data, never authority.
+The existing owner API and Console show and decide the exact request.
+Approval only authorizes the separately scoped offline root signer and
+native admission transaction; not Build execution or a client grant.
+Retain current connection revision and capability scopes unchanged.
+
+- Chapters read: 07/08 prior same-phase reading record; 161 explicit
+  re-admission and client grant separation, 139 existing owner trust
+  custody (no new key path), 91 finite typed capability. Canonical
+  governance snapshot 404e75871742d00973c103ef6f5200de7b5183ed.
+- Forbidden: ordinary renewal widening, automatic root signing from
+  bearer, browser-held root credential, generic command/target path
+  executor, silently replacing unrelated grants, treating approval as
+  applied or Host routed.
+- Conflicts: none. Existing offline signer remains offline. Request
+  contains proposed exact paths for owner review; actual Host checks
+  installed artifact, source and constrained sandbox before execution.
+- Excluded: actual root signing, live activation, owner approval,
+  Host upgrade/import, publication. Source, native fixture and generated
+  UI acceptance are distinct from deployment.
+
+Acceptance: preserve every old operation and JCS digest; exact new
+closed alternative; current requesting event/client/resource and
+policy revision, exact expired non-revoked Build predecessor and
+signed machine policy; immutable request digest, decline, wrong origin,
+missing cookie, stale/replay; no policy grant effect from approval.
+Offline application consumes an exact approved, unexpired request,
+rechecks predecessor and current connection, signs only reviewed bytes
+in existing custody, commits replacement and issuer application receipt
+atomically. Host independently imports verified proof. The Console
+clearly distinguishes approved from issuer-admitted and not routed.
