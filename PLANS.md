@@ -1,3 +1,10 @@
+## FCIS-REFRAME-VOICE-UNCERTAINTY-01 — Voice experience context contract
+
+- Chapters read: 07 finite plan, 08 evidence and claim boundaries, 43 named-release authority, 44 reviewed public projection, 91 instrument discovery and scoped Host authority. Canonical AGENTS and intellectual-property/publication policy apply.
+- Forbid: public disclosure of private implementation, tenant evidence, credentials, or unreviewed rights changes. No new route, provider dependency, tool, scope, Store or instrument identity.
+- Conflicts: none. Source review only; exact public scope is the proposed additive 0.10.13 protocol schemas, behavior and synthetic conformance vectors for the existing owner admission and Voice read.
+- Excluded: private runtime revisions and implementation evidence; release, admission, production and model-use claims. Validation: whole-system source checker, schema and canonical-digest vectors; separate owner-approved public disclosure.
+
 ## FCIS-BUILD-RETIREMENT-01 — operational disposition of historical unknown (29 November 2026)
 
 - Governance read: 07 finite original-path proof/non-invention, 08 distinct persisted evidence, 91 owning evaluator. No conflicts. Excluded Awareness, new grants, transport, provider schema, worker or Host release change.

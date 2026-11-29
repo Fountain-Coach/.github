@@ -1,0 +1,276 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "FCIS-REFRAME-VOICE-UNCERTAINTY-01-DELIVERY",
+  "owner": "Fountain-Coach",
+  "state": "specified-only-not-deployed",
+  "instrument": "fountaincoach.voice@0.1.0",
+  "operation": "voice.read",
+  "carrier": [
+    "reframe/capability.invoke",
+    "reframe/capability.event"
+  ],
+  "ownerOperation": "decideOwnerVoiceAdmission",
+  "preconditions": [
+    "current authenticated owner and explicitly selected active composition, Voice and impulse",
+    "explicit selected earlier human messages and exact owning operational record revision/digest",
+    "existing admitted native Voice peer and exact client/event grant",
+    "owner review of exact provider-safe packet and explicit approval of its digest"
+  ],
+  "terminalPredicates": [
+    "review does not mutate Store, grant, reservation or inference state",
+    "reviewed context contains ordered selected memory digests and source-bound typed uncertainty reports",
+    "approval binds the exact digest to existing client admission, current arrangement and event; no other source is implicitly selected",
+    "protected voice.read returns only approved packet, approved text and ordinary correlated receipt",
+    "independent readback proves exact delivered bytes/digests, private evidence lineage, restart and exact authorized replay",
+    "current authorization and selected evidence are checked again before delivery and replay; revoked/stale/changed bindings refuse without disclosure",
+    "historical approval and indeterminate outcome retain their distinct meanings; no request, probe, worker, or model call from a want",
+    "unknown commit outcome reconciles original receipt, never repeats an effect"
+  ],
+  "negativePredicates": [
+    "no automatic context disclosure from ordinary voice.read, text exchange or persona context permission",
+    "no unselected message, operational identifier, raw Store address, authorization record, bearer, host identity or signature in external packet",
+    "no new external callable or routing through the missing fcis.connect Voice kind",
+    "no extra inference expenditure, production claim or self-admission",
+    "oversize complete packet refuses before commit; no truncation or silent deletion of a ledger"
+  ],
+  "sourceValidation": "scripts/verify_fcis_system_spec.py",
+  "runtimeProjection": "not-implemented",
+  "referenceVector": {
+    "claim": "synthetic schema and canonical digest vector; no runtime, receipt or authorization",
+    "reviewRequest": {
+      "expectedRevision": 4,
+      "contextSHA256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "clientId": "client-fixture",
+      "operations": [
+        "voice.read"
+      ],
+      "revoke": false,
+      "contentExchange": true,
+      "idempotencyKey": "fixture-review",
+      "correlationId": "fixture-review",
+      "experienceContext": {
+        "mode": "review",
+        "selection": {
+          "voiceId": "Analyst",
+          "impulseId": "impulse-fixture",
+          "memoryIds": [
+            "older-fixture"
+          ],
+          "operationalSources": [
+            {
+              "producer": "build-execution",
+              "id": "build-fixture",
+              "revision": 1,
+              "valueSHA256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            {
+              "producer": "owner-policy-request",
+              "id": "policy-fixture",
+              "revision": 2,
+              "valueSHA256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+            }
+          ],
+          "authorizationEventId": "event-eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+        }
+      }
+    },
+    "reviewResponse": {
+      "experienceContextSHA256": "4c8410ab62e2a4db8cd7bd370d90943debe5359aea8c6e0081785f0de6f55a6d",
+      "reviewedThrough": 28,
+      "packet": {
+        "schemaVersion": 1,
+        "compositionId": "composition-fixture",
+        "voiceId": "Analyst",
+        "contextSHA256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "evaluatedAt": "2026-11-29T12:00:00Z",
+        "impulse": {
+          "id": "impulse-fixture",
+          "sha256": "93a33a0c929921f725988772676755b3ac0bf067979bea16bebb2efc7bc66ff5"
+        },
+        "memories": [
+          {
+            "id": "older-fixture",
+            "sha256": "a37bfbbe28ff1645c8ef3cc985ab552919646717f39ac083035a778d1b47e215"
+          }
+        ],
+        "ledgers": [
+          {
+            "id": "ledger-1",
+            "title": "Selected conversation evidence",
+            "isFailureAxis": false,
+            "assessments": []
+          },
+          {
+            "id": "ledger-2",
+            "title": "Selected Build evidence",
+            "isFailureAxis": true,
+            "assessments": [
+              {
+                "id": "assessment-1",
+                "state": "failure",
+                "detail": "The reserved evidence read was unavailable; the original outcome remains indeterminate.",
+                "want": {
+                  "answerer": "manuscript",
+                  "action": "Resolve the existing evidence boundary; do not repeat the operation."
+                }
+              }
+            ]
+          },
+          {
+            "id": "ledger-3",
+            "title": "Selected owner decision",
+            "isFailureAxis": false,
+            "assessments": [
+              {
+                "id": "assessment-1",
+                "state": "thin",
+                "detail": "Comparable requests without progress; the existing decision is still pending.",
+                "want": {
+                  "answerer": "writer",
+                  "action": "Resolve the existing decision, not another request."
+                }
+              }
+            ]
+          }
+        ],
+        "evidenceBindingSHA256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "content": [
+        {
+          "id": "impulse-fixture",
+          "sha256": "93a33a0c929921f725988772676755b3ac0bf067979bea16bebb2efc7bc66ff5",
+          "text": "Revisit the retained Build evidence."
+        },
+        {
+          "id": "older-fixture",
+          "sha256": "a37bfbbe28ff1645c8ef3cc985ab552919646717f39ac083035a778d1b47e215",
+          "text": "Prüfung <evidence>:\nretain the unknown outcome; path \\fixture."
+        }
+      ],
+      "selection": {
+        "voiceId": "Analyst",
+        "impulseId": "impulse-fixture",
+        "memoryIds": [
+          "older-fixture"
+        ],
+        "operationalSources": [
+          {
+            "producer": "build-execution",
+            "id": "build-fixture",
+            "revision": 1,
+            "valueSHA256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+          },
+          {
+            "producer": "owner-policy-request",
+            "id": "policy-fixture",
+            "revision": 2,
+            "valueSHA256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+          }
+        ],
+        "authorizationEventId": "event-eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      }
+    },
+    "approvalRequest": {
+      "expectedRevision": 4,
+      "contextSHA256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "clientId": "client-fixture",
+      "operations": [
+        "voice.read"
+      ],
+      "revoke": false,
+      "contentExchange": true,
+      "idempotencyKey": "fixture-approve",
+      "correlationId": "fixture-approve",
+      "experienceContext": {
+        "mode": "approve",
+        "selection": {
+          "voiceId": "Analyst",
+          "impulseId": "impulse-fixture",
+          "memoryIds": [
+            "older-fixture"
+          ],
+          "operationalSources": [
+            {
+              "producer": "build-execution",
+              "id": "build-fixture",
+              "revision": 1,
+              "valueSHA256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            {
+              "producer": "owner-policy-request",
+              "id": "policy-fixture",
+              "revision": 2,
+              "valueSHA256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+            }
+          ],
+          "authorizationEventId": "event-eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+        },
+        "expectedExperienceContextSHA256": "4c8410ab62e2a4db8cd7bd370d90943debe5359aea8c6e0081785f0de6f55a6d",
+        "reviewedThrough": 28,
+        "evaluatedAt": "2026-11-29T12:00:00Z"
+      }
+    },
+    "delivery": {
+      "experienceContextSHA256": "4c8410ab62e2a4db8cd7bd370d90943debe5359aea8c6e0081785f0de6f55a6d",
+      "packet": {
+        "schemaVersion": 1,
+        "compositionId": "composition-fixture",
+        "voiceId": "Analyst",
+        "contextSHA256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "evaluatedAt": "2026-11-29T12:00:00Z",
+        "impulse": {
+          "id": "impulse-fixture",
+          "sha256": "93a33a0c929921f725988772676755b3ac0bf067979bea16bebb2efc7bc66ff5"
+        },
+        "memories": [
+          {
+            "id": "older-fixture",
+            "sha256": "a37bfbbe28ff1645c8ef3cc985ab552919646717f39ac083035a778d1b47e215"
+          }
+        ],
+        "ledgers": [
+          {
+            "id": "ledger-1",
+            "title": "Selected conversation evidence",
+            "isFailureAxis": false,
+            "assessments": []
+          },
+          {
+            "id": "ledger-2",
+            "title": "Selected Build evidence",
+            "isFailureAxis": true,
+            "assessments": [
+              {
+                "id": "assessment-1",
+                "state": "failure",
+                "detail": "The reserved evidence read was unavailable; the original outcome remains indeterminate.",
+                "want": {
+                  "answerer": "manuscript",
+                  "action": "Resolve the existing evidence boundary; do not repeat the operation."
+                }
+              }
+            ]
+          },
+          {
+            "id": "ledger-3",
+            "title": "Selected owner decision",
+            "isFailureAxis": false,
+            "assessments": [
+              {
+                "id": "assessment-1",
+                "state": "thin",
+                "detail": "Comparable requests without progress; the existing decision is still pending.",
+                "want": {
+                  "answerer": "writer",
+                  "action": "Resolve the existing decision, not another request."
+                }
+              }
+            ]
+          }
+        ],
+        "evidenceBindingSHA256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      }
+    },
+    "canonicalPacketSHA256": "4c8410ab62e2a4db8cd7bd370d90943debe5359aea8c6e0081785f0de6f55a6d"
+  }
+}

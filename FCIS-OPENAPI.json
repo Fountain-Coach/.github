@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Fountain Coach FCIS — Standalone Go HTTP API",
-    "version": "0.10.12",
-    "description": "Canonical FCIS-owned OpenAPI 3.1 contract, peer to FCIS-STACK.md in the Fountain-Coach/.github organization root. Describes the proposed standalone Go HTTPS/OAuth/WebAuthn/MCP/Host HTTP protocol and inherited owner/machine administration shapes. All operations are target specifications, not evidence of a deployed or callable Go service; runtime availability, grants, instrument admission, and terminal FountainStore evidence must be observed separately. MIDI2 IDL, FCIS-KIT executable instruments, FountainStore format and Stripe's provider API retain independent owners. The complete system is prerequisite-free: a clean installation initializes its own Store, vault, owner and local UI; any existing-instance import is optional and governed by FCIS-SYSTEM.json. Version 0.5.0 adds the FCIS-owned Skill management and licensed distribution target. All new operations are specified only; the existing 0.4.0 runtime remains an independent accepted predecessor. Commercial operations are phase two. Version 0.5.1 clarifies only the read-only pairing-status Origin check for a same-origin browser; no mutation or grant authority changes. Version 0.5.2 corrects the two specified-only channel-contact responses to the existing signed channel receipt; contact is not admission, session establishment or a host.describe result. Version 0.6.0 specifies owner-native conversation custody and the subscription-only reasoning-client boundary. The new routes are target-only and make no provider entitlement or production claim. Version 0.7.0 adds optional situated domain binding to existing owner reasoning turns. No new HTTP operation, inference entitlement or execution grant. Version 0.7.1 adds a separate optional read-only instrument-observation projection to the existing owner reasoning-client page; no new operation or change to eligible clients, grants or inference. Version 0.8.0 specifies separately consented read-only owner-library discovery and exact active signed revision delivery through the existing Skill resource; no production or provider acceptance is implied. Version 0.8.1 specifies the missing MCP transport projection at the existing owner Skill resource. No new scope, issuer, custody, underlying operation, provider account or production acceptance is implied. Version 0.9.0 specifies private owner Voice arrangement, admission decisions and composition readback for the Composer. The HTTP surface is a Console projection of existing owned Voice and Host mediation, not a new instrument command plane, provider adapter, execution grant or production acceptance. Version 0.9.1 adds optional owner-authorized Voice text exchange and client-authored contribution readback to the existing private Composer projection. No new operation, grant scope, provider or native instrument contract. Version 0.9.2 adds an optional owner-selected enrolled peer for the existing Voice admission and a separately authenticated Voice session mode on the existing signed Host frame carrier. The native Voice IDL, operation set, and provider boundary remain unchanged. Version 0.9.3 specifies the single owner-authorized MCP bridge on the existing /mcp endpoint: independently consented owner Skill and admitted instrument scopes may share one resource without widening existing grants. No new HTTP operation or production claim. Version 0.9.7 separates sanitized operation definitions from actual Skill authority for an already authorized /mcp participant; no new HTTP operation or grant. Version 0.9.9 separates external fcis.connect consent from FCIS-managed mutable capability grants. Version 0.9.10 pins the adopted AuthZEN 1.0 final single-evaluation HTTPS decision projection, separate from connection and owner policy administration. Version 0.9.12 separates authenticated schema discovery from effective operation authorization and pins the resource-specific connection negotiation. Version 0.9.14 supersedes the three-definition projection with the single callable fcis.connect boundary. Version 0.9.16 specifies collaborative Golden Key-mediated Owner Admin requests inside the one existing fcis.connect relationship; first operation is connection policy update. No new identity, external tool or scope, automatic permission, runtime or deployment claim. Version 0.9.18 completes the source specification of the existing machine grant renewal operation, with exact signed predecessor and issuer receipt, bounded lease and owner authority, durable replay recovery and local verification. No new route, trust root, external scope, grant or deployment claim. Version 0.10.0 specifies FCIS-DEPLOYMENT-01, an additive owner-authorized runtime deployment lifecycle with a restart-independent local executor, exact signed manifests, durable receipts and revocation-safe rollback. Source only; no deployment or new grant is implied. Version 0.10.8 specifies exact expired Go Build replacement review through the existing owner administration. No new HTTP operation, external tool or OAuth scope. Version 0.10.10 specifies the closed existing Go Build execute/status projection through the single fcis.connect tool; no new external callable, grant or deployment claim. Version 0.10.12 specifies the Build progress fence and bounded Host evidence-only reconciliation through existing status; no new callable or authority.",
+    "version": "0.10.13",
+    "description": "Canonical FCIS-owned OpenAPI 3.1 contract, peer to FCIS-STACK.md in the Fountain-Coach/.github organization root. Describes the proposed standalone Go HTTPS/OAuth/WebAuthn/MCP/Host HTTP protocol and inherited owner/machine administration shapes. All operations are target specifications, not evidence of a deployed or callable Go service; runtime availability, grants, instrument admission, and terminal FountainStore evidence must be observed separately. MIDI2 IDL, FCIS-KIT executable instruments, FountainStore format and Stripe's provider API retain independent owners. The complete system is prerequisite-free: a clean installation initializes its own Store, vault, owner and local UI; any existing-instance import is optional and governed by FCIS-SYSTEM.json. Version 0.5.0 adds the FCIS-owned Skill management and licensed distribution target. All new operations are specified only; the existing 0.4.0 runtime remains an independent accepted predecessor. Commercial operations are phase two. Version 0.5.1 clarifies only the read-only pairing-status Origin check for a same-origin browser; no mutation or grant authority changes. Version 0.5.2 corrects the two specified-only channel-contact responses to the existing signed channel receipt; contact is not admission, session establishment or a host.describe result. Version 0.6.0 specifies owner-native conversation custody and the subscription-only reasoning-client boundary. The new routes are target-only and make no provider entitlement or production claim. Version 0.7.0 adds optional situated domain binding to existing owner reasoning turns. No new HTTP operation, inference entitlement or execution grant. Version 0.7.1 adds a separate optional read-only instrument-observation projection to the existing owner reasoning-client page; no new operation or change to eligible clients, grants or inference. Version 0.8.0 specifies separately consented read-only owner-library discovery and exact active signed revision delivery through the existing Skill resource; no production or provider acceptance is implied. Version 0.8.1 specifies the missing MCP transport projection at the existing owner Skill resource. No new scope, issuer, custody, underlying operation, provider account or production acceptance is implied. Version 0.9.0 specifies private owner Voice arrangement, admission decisions and composition readback for the Composer. The HTTP surface is a Console projection of existing owned Voice and Host mediation, not a new instrument command plane, provider adapter, execution grant or production acceptance. Version 0.9.1 adds optional owner-authorized Voice text exchange and client-authored contribution readback to the existing private Composer projection. No new operation, grant scope, provider or native instrument contract. Version 0.9.2 adds an optional owner-selected enrolled peer for the existing Voice admission and a separately authenticated Voice session mode on the existing signed Host frame carrier. The native Voice IDL, operation set, and provider boundary remain unchanged. Version 0.9.3 specifies the single owner-authorized MCP bridge on the existing /mcp endpoint: independently consented owner Skill and admitted instrument scopes may share one resource without widening existing grants. No new HTTP operation or production claim. Version 0.9.7 separates sanitized operation definitions from actual Skill authority for an already authorized /mcp participant; no new HTTP operation or grant. Version 0.9.9 separates external fcis.connect consent from FCIS-managed mutable capability grants. Version 0.9.10 pins the adopted AuthZEN 1.0 final single-evaluation HTTPS decision projection, separate from connection and owner policy administration. Version 0.9.12 separates authenticated schema discovery from effective operation authorization and pins the resource-specific connection negotiation. Version 0.9.14 supersedes the three-definition projection with the single callable fcis.connect boundary. Version 0.9.16 specifies collaborative Golden Key-mediated Owner Admin requests inside the one existing fcis.connect relationship; first operation is connection policy update. No new identity, external tool or scope, automatic permission, runtime or deployment claim. Version 0.9.18 completes the source specification of the existing machine grant renewal operation, with exact signed predecessor and issuer receipt, bounded lease and owner authority, durable replay recovery and local verification. No new route, trust root, external scope, grant or deployment claim. Version 0.10.0 specifies FCIS-DEPLOYMENT-01, an additive owner-authorized runtime deployment lifecycle with a restart-independent local executor, exact signed manifests, durable receipts and revocation-safe rollback. Source only; no deployment or new grant is implied. Version 0.10.8 specifies exact expired Go Build replacement review through the existing owner administration. No new HTTP operation, external tool or OAuth scope. Version 0.10.10 specifies the closed existing Go Build execute/status projection through the single fcis.connect tool; no new external callable, grant or deployment claim. Version 0.10.12 specifies the Build progress fence and bounded Host evidence-only reconciliation through existing status; no new callable or authority. Version 0.10.13 specifies optional exact owner-reviewed Voice experience delivery on existing admission and native voice.read; no new operation, scope, external callable, Store or runtime acceptance.",
     "contact": {
       "name": "Fountain Coach FCIS",
       "url": "https://github.com/Fountain-Coach/.github"
@@ -11312,7 +11312,7 @@
       "post": {
         "operationId": "decideOwnerVoiceAdmission",
         "summary": "Decide Voice client admission",
-        "description": "Admit or withdraw an exact registered client, selected operations and current composition context through owner authorization. Existing OAuth consent remains separate.",
+        "description": "Admit or withdraw an exact registered client, selected operations and current composition context through owner authorization. Existing OAuth consent remains separate. Optional experienceContext is a separately selected, exact reviewed disclosure. Review returns 200 without effects; approval returns the existing 201 receipt. Existing ordinary admission semantics are unchanged.",
         "tags": [
           "Conversations"
         ],
@@ -11358,6 +11358,25 @@
           }
         ],
         "responses": {
+          "200": {
+            "description": "Owner-only reviewed exact Voice experience packet; no Store write, admission or dispatch.",
+            "headers": {
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnerVoiceExperienceReview"
+                }
+              }
+            }
+          },
           "201": {
             "description": "Verified scoped Store readback",
             "headers": {
@@ -17628,6 +17647,9 @@
             "type": "string",
             "minLength": 1,
             "description": "Exact current signed machine release authority bound by the owner Voice admission. Not an inference or Host operation grant."
+          },
+          "experienceContext": {
+            "$ref": "#/components/schemas/OwnerVoiceExperienceBinding"
           }
         }
       },
@@ -17917,9 +17939,39 @@
           "peerTargetId": {
             "$ref": "#/components/schemas/HostTargetID",
             "description": "Optional exact owner-selected enrolled Host target for native Voice peer exchange. A current signed machine release and explicit Voice owner decision are required; omission preserves client-only access. Withdrawal removes this peer authority."
+          },
+          "experienceContext": {
+            "$ref": "#/components/schemas/OwnerVoiceExperienceDecision"
           }
         },
-        "description": "Owner selects nonempty operation set to admit or empty operation set to withdraw the exact client admission. OAuth consent remains separate."
+        "description": "Owner selects nonempty operation set to admit or empty operation set to withdraw the exact client admission. OAuth consent remains separate.",
+        "allOf": [
+          {
+            "if": {
+              "required": [
+                "experienceContext"
+              ]
+            },
+            "then": {
+              "required": [
+                "contentExchange"
+              ],
+              "properties": {
+                "revoke": {
+                  "const": false
+                },
+                "contentExchange": {
+                  "const": true
+                },
+                "operations": {
+                  "contains": {
+                    "const": "voice.read"
+                  }
+                }
+              }
+            }
+          }
+        ]
       },
       "AuthZENSubject": {
         "type": "object",
@@ -19049,6 +19101,461 @@
             "pattern": "^[a-f0-9]{64}$"
           }
         }
+      },
+      "OwnerVoiceExperienceSourceSelection": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "producer",
+          "id",
+          "revision",
+          "valueSHA256"
+        ],
+        "properties": {
+          "producer": {
+            "type": "string",
+            "enum": [
+              "build-execution",
+              "owner-policy-request"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,95}$"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "valueSHA256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "description": "Owner-private selector for the currently implemented operational producers; not a closed list of uncertainty lanes. The Host resolves exact owning identity, current evidence and Store from the authenticated owner. Never sent to the Voice."
+      },
+      "OwnerVoiceExperienceSelection": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "voiceId",
+          "impulseId",
+          "memoryIds",
+          "operationalSources",
+          "authorizationEventId"
+        ],
+        "properties": {
+          "voiceId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,95}$"
+          },
+          "impulseId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,95}$"
+          },
+          "memoryIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,95}$"
+            },
+            "maxItems": 64,
+            "uniqueItems": true
+          },
+          "operationalSources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OwnerVoiceExperienceSourceSelection"
+            },
+            "maxItems": 2,
+            "uniqueItems": true,
+            "allOf": [
+              {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "producer": {
+                      "const": "build-execution"
+                    }
+                  },
+                  "required": [
+                    "producer"
+                  ]
+                },
+                "minContains": 0,
+                "maxContains": 1
+              },
+              {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "producer": {
+                      "const": "owner-policy-request"
+                    }
+                  },
+                  "required": [
+                    "producer"
+                  ]
+                },
+                "minContains": 0,
+                "maxContains": 1
+              }
+            ]
+          },
+          "authorizationEventId": {
+            "type": "string",
+            "pattern": "^event-[0-9a-f]{32}$"
+          }
+        },
+        "description": "Explicit selection only. Ordered earlier same-conversation memory IDs must already belong to the exact arrangement. Exclude the impulse from memoryIds. At most one selected record per implemented producer; no automatic lexical selection or grant."
+      },
+      "OwnerVoiceExperienceDecision": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "mode",
+          "selection"
+        ],
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "review",
+              "approve"
+            ]
+          },
+          "selection": {
+            "$ref": "#/components/schemas/OwnerVoiceExperienceSelection"
+          },
+          "expectedExperienceContextSHA256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "reviewedThrough": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "evaluatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "oneOf": [
+          {
+            "properties": {
+              "mode": {
+                "const": "review"
+              }
+            },
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "expectedExperienceContextSHA256"
+                  ]
+                },
+                {
+                  "required": [
+                    "reviewedThrough"
+                  ]
+                },
+                {
+                  "required": [
+                    "evaluatedAt"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "properties": {
+              "mode": {
+                "const": "approve"
+              }
+            },
+            "required": [
+              "expectedExperienceContextSHA256",
+              "reviewedThrough",
+              "evaluatedAt"
+            ]
+          }
+        ],
+        "description": "Review is a no-effect owner-local computation, not admission. Approve binds the exact reviewed snapshot and original selected record identities; the server reconstructs and checks the digest before committing the existing admission."
+      },
+      "VoiceExperienceMemoryRef": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "sha256"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,95}$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "description": "Approved conversation message identity and exact UTF-8 text digest. No operational record address."
+      },
+      "VoiceExperienceWant": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "answerer",
+          "action"
+        ],
+        "properties": {
+          "answerer": {
+            "type": "string",
+            "enum": [
+              "manuscript",
+              "strongerReasoning",
+              "externalSource",
+              "writer"
+            ]
+          },
+          "action": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "description": "A provider-safe, typed unresolved want; never a command, permission or grant."
+      },
+      "VoiceExperienceAssessment": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "state",
+          "detail"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,95}$"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "settled",
+              "ambiguity",
+              "thin",
+              "failure"
+            ]
+          },
+          "detail": {
+            "type": "string",
+            "minLength": 1
+          },
+          "want": {
+            "$ref": "#/components/schemas/VoiceExperienceWant"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "state": {
+                  "const": "settled"
+                }
+              }
+            },
+            "then": {
+              "not": {
+                "required": [
+                  "want"
+                ]
+              }
+            },
+            "else": {
+              "required": [
+                "want"
+              ]
+            }
+          }
+        ],
+        "description": "Packet-local address and sanitized owning-producer assessment. A missing or stale selected ledger must report failure. Preserve all nonsettled wants."
+      },
+      "VoiceExperienceLedger": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "isFailureAxis",
+          "assessments"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,95}$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isFailureAxis": {
+            "type": "boolean"
+          },
+          "assessments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VoiceExperienceAssessment"
+            }
+          }
+        },
+        "description": "Open collection of registered ledger reports, in producer order. An empty assessments array is an explicit answered ledger. IDs are packet-local and do not reveal private record identities."
+      },
+      "VoiceExperiencePacket": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schemaVersion",
+          "compositionId",
+          "voiceId",
+          "contextSHA256",
+          "evaluatedAt",
+          "impulse",
+          "memories",
+          "ledgers",
+          "evidenceBindingSHA256"
+        ],
+        "properties": {
+          "schemaVersion": {
+            "type": "integer",
+            "const": 1
+          },
+          "compositionId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,95}$"
+          },
+          "voiceId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,95}$"
+          },
+          "contextSHA256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "evaluatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "impulse": {
+            "$ref": "#/components/schemas/VoiceExperienceMemoryRef"
+          },
+          "memories": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VoiceExperienceMemoryRef"
+            },
+            "maxItems": 64,
+            "uniqueItems": true
+          },
+          "ledgers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VoiceExperienceLedger"
+            }
+          },
+          "evidenceBindingSHA256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "description": "Provider-safe immutable reviewed snapshot. ContextSHA256 is the existing arrangement digest. EvidenceBindingSHA256 commits to the private exact source/dependency binding; no raw operational identifiers, authority records, Store addresses or signatures are present."
+      },
+      "OwnerVoiceExperienceReview": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "experienceContextSHA256",
+          "reviewedThrough",
+          "packet",
+          "content",
+          "selection"
+        ],
+        "properties": {
+          "experienceContextSHA256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "reviewedThrough": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "packet": {
+            "$ref": "#/components/schemas/VoiceExperiencePacket"
+          },
+          "content": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OwnerVoiceSelectedSource"
+            },
+            "maxItems": 65,
+            "minItems": 1
+          },
+          "selection": {
+            "$ref": "#/components/schemas/OwnerVoiceExperienceSelection"
+          }
+        },
+        "description": "Owner-only no-store review; no write or authority. Content is exactly impulse then ordered selected memories, matching packet hashes. The exact packet digest and evaluatedAt/reviewedThrough are required for approval."
+      },
+      "OwnerVoiceExperienceBinding": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "experienceContextSHA256",
+          "voiceId",
+          "impulseId",
+          "authorizationEventId",
+          "evaluatedAt"
+        ],
+        "properties": {
+          "experienceContextSHA256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "voiceId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,95}$"
+          },
+          "impulseId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,95}$"
+          },
+          "authorizationEventId": {
+            "type": "string",
+            "pattern": "^event-[0-9a-f]{32}$"
+          },
+          "evaluatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "description": "Owner-only summary of the exact approved admission binding. Private full source dependencies remain in existing admission/receipt custody. Omission does not authorize experience delivery."
+      },
+      "VoiceExperienceDelivery": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "experienceContextSHA256",
+          "packet"
+        ],
+        "properties": {
+          "experienceContextSHA256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "packet": {
+            "$ref": "#/components/schemas/VoiceExperiencePacket"
+          }
+        },
+        "description": "Optional Host result extension on exact approved voice.read. Existing Content contains exactly the approved impulse and memory texts, and the normal receipt binds all delivered bytes and private lineage. No claim of model instruction use."
       }
     }
   },
@@ -19199,6 +19706,41 @@
       "mode": "optional-domain-bound-turn",
       "newOperations": [],
       "status": "specified-only-not-deployed"
+    },
+    "voiceExperienceContext": {
+      "scenarioId": "FCIS-REFRAME-VOICE-UNCERTAINTY-01-DELIVERY",
+      "status": "specified-only-not-deployed",
+      "ownerOperation": "decideOwnerVoiceAdmission",
+      "instrument": "fountaincoach.voice@0.1.0",
+      "operation": "voice.read",
+      "operationVersion": "0.1.0",
+      "invokeTopic": "reframe/capability.invoke",
+      "eventTopic": "reframe/capability.event",
+      "hostArgument": "experienceContextSHA256",
+      "hostResult": "experienceContext",
+      "requestSchema": {
+        "$ref": "#/components/schemas/OwnerVoiceExperienceDecision"
+      },
+      "reviewSchema": {
+        "$ref": "#/components/schemas/OwnerVoiceExperienceReview"
+      },
+      "deliverySchema": {
+        "$ref": "#/components/schemas/VoiceExperienceDelivery"
+      },
+      "transport": "existing protected native Voice MIDI2 carrier; Host extension beside unchanged kit arguments",
+      "externalGateway": "fcis.connect unchanged; no Voice kind in incumbent descriptor; no separate provider callable",
+      "disclosure": "explicit exact packet digest approved via the existing owner admission decision; independently intersect current client, event, voice, composition, revision, peer, scope, source and text-exchange authority",
+      "canonicalDigest": "SHA-256 of canonical compact UTF-8 JSON of packet, recursively sorted object keys, preserved array order, exact strings, no digest field; public packet contains only approved text digests and opaque private evidence binding digest Restricted to this packet's ASCII property names, strings, booleans, arrays, objects and integer schemaVersion=1. Escape quotation mark, reverse solidus and U+0000 through U+001F as JSON requires (short escapes where defined, otherwise lowercase hex); preserve other Unicode as UTF-8, no HTML escaping or Unicode normalization.",
+      "currentness": "reconstruct reviewed committed prefix and revalidate exact current selected record and evidence dependencies, applicable grant/lease and policy expiry at approval and delivery; unrelated Store advancement alone is not a changed source; refuse if unavailable, stale or changed",
+      "privacy": "only approved conversation text plus provider-safe typed summaries from explicitly selected owning ledgers; no raw operational identifiers, authority records, Store addresses, signatures, credentials, hidden reasoning or unselected history; all source lineage stays in existing private custody",
+      "replay": "existing exact request/idempotency receipt, current authorization and reviewed binding revalidated before any redelivery; changed or withdrawn source or consent refuses; ambiguous commit reconciles original receipt only",
+      "bounds": "preflight exact complete protected envelope including JSON escaping and receipt overhead against existing carrier bound; refuse before commit, never truncate",
+      "newOperations": [],
+      "newExternalTools": [],
+      "newScopes": [],
+      "newCollections": [],
+      "privateBinding": "Host-owned canonical evidence binding commits to Store instance, reviewed prefix and evaluation time, exact selected record revisions/digests, all owning source and relevant current dependency references including required absence predicates, and packet-local ledger/note address mapping. Keep the binding owner-private; it cannot authorize execution.",
+      "exclusivity": "The Host digest argument is allowed only on voice.read and cannot coexist with contentRefs or personaImpulseId. Omission returns the original result with no operational context."
     }
   },
   "x-fcis-authzen": {

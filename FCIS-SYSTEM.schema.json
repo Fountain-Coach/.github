@@ -1056,8 +1056,8 @@
         },
         "requirements": {
           "type": "array",
-          "minItems": 15,
-          "maxItems": 15,
+          "minItems": 16,
+          "maxItems": 16,
           "uniqueItems": true,
           "items": {
             "type": "object",
@@ -1080,8 +1080,8 @@
         },
         "refusals": {
           "type": "array",
-          "minItems": 6,
-          "maxItems": 6,
+          "minItems": 7,
+          "maxItems": 7,
           "uniqueItems": true,
           "items": {
             "type": "object",
