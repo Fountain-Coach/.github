@@ -1,3 +1,14 @@
+## FCIS-PROGRESS-GATE-01 — Build execution, evidence before retry (29 November 2026)
+
+Owner asks FCIS to mechanically interrupt unproductive execution loops. First bounded slice: the existing admitted Go Build operation, not a general task coordinator. An observed live Build is indeterminate; preserve its identity and do not redispatch.
+
+- Reading: 07 finite proof and scope, 08 independent evidence, 42 read existing records instead of re-deriving, 91 mechanically enforce predicates at the owning handler. Active signed Go Skill consumed; exact delivery evidence retained privately. No conflicts; excluded Reframe UI, new capabilities, new grants, production deployment and general episode-level semantic equivalence.
+- Bound the shared synchronous and asynchronous Go Build reservation under the existing issuer owner lock and native fcis.executions/receipts. Before a new effect, reject any unresolved Build for the same admitted Host and operation, even across keys, clients or manifest/lease revisions. For a completed correlation belonging to the same actor/client, reject a replacement idempotency key; exact authorized replay reads the existing receipt. A distinct intent after witnessed terminal evidence remains legal. Status does not dispatch. Persist reservation before either execution mode; lost effects remain indeterminate. Use existing typed build_execution_unavailable, with no foreign record disclosure.
+- DoD: isolated source regression proves original reservation, exact replay, different-key/connection refusal without effect, loss/restart witness, terminal evidence and distinct new intent, and synchronous/async parity. The current live unresolved execution needs independent Host/issuer reconciliation before this conservative gate can safely be promoted. No invented success or destructive cleanup. Candidate only; no production effect.
+- Validation: canonical source verifier, focused Linux Go race tests and broader Go gates. Distinguish DEV proof, reviewed release and real acceptance.
+
+**Witness slice:** independently observed original live Host reservation without a matching terminal; exact receipt identities retained privately. Do not dispatch again. Reuse existing typed status and protected carrier to retrieve a matching retained terminal; retain a bounded nonterminal observation otherwise. No new grant, endpoint, provider tool, or production change.
+
 ## FCIS-CONNECT-BUILD-INVOCATION-01 — existing Go Build through the one bridge (29 November 2026)
 
 **Goal:** invoke the already admitted Go Build operation and read its correlated status/result through the retained \`fcis.connect\`, preserving exactly one external tool and the existing protected MIDI2 Host/worker path. Live discovery after owner policy revision advance reports the Build descriptor, while the ten-kind connection contract cannot carry its arguments. Admission/discovery are not execution.
