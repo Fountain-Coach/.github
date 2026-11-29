@@ -350,10 +350,10 @@ def check_owner_chat(system: dict, api: dict) -> None:
             "native-adapter", "selection-and-consent", "durable-turn",
             "cross-provider-continuity", "instrument-evidence", "privacy-deletion",
             "owner-ux", "publication-boundary", "domain-composition",
-            "domain-grounding", "domain-situation", "domain-context-binding"],
+            "domain-grounding", "domain-situation", "domain-context-binding", "voice-experience-delivery"],
         "refusals": ["unknown-or-extra-charge", "unauthorized-context",
             "conflicting-turn", "private-disclosure", "false-history-or-learning",
-            "stale-domain-context"],
+            "stale-domain-context", "stale-voice-experience"],
     }
     for field, ids in required.items():
         if [x["id"] for x in chat[field]] != ids:
@@ -391,9 +391,74 @@ def check_owner_chat(system: dict, api: dict) -> None:
     if not {"contextMessageIds", "skillReleaseIds"}.issubset(start["required"]):
         reject("owner chat exact context binding drift")
     check_situated_context(system, api)
+    check_voice_experience_context(system, api)
     if not any("FCIS-CHAT-01" in x for x in system["acceptance"]["postGenerationTesting"]):
         reject("owner chat acceptance omitted")
 
+
+
+def check_voice_experience_context(system: dict, api: dict) -> None:
+    # Source contract consistency only. Never assert a runtime or grant.
+    x = api["x-fcis-owner-chat"]["voiceExperienceContext"]
+    required = {
+        "scenarioId": "FCIS-REFRAME-VOICE-UNCERTAINTY-01-DELIVERY",
+        "status": "specified-only-not-deployed",
+        "ownerOperation": "decideOwnerVoiceAdmission",
+        "instrument": "fountaincoach.voice@0.1.0",
+        "operation": "voice.read", "operationVersion": "0.1.0",
+        "invokeTopic": "reframe/capability.invoke", "eventTopic": "reframe/capability.event",
+        "hostArgument": "experienceContextSHA256", "hostResult": "experienceContext",
+        "newOperations": [], "newExternalTools": [], "newScopes": [], "newCollections": [],
+    }
+    if any(x.get(k) != v for k, v in required.items()):
+        reject("Voice experience authority or transport drift")
+    schemas = api["components"]["schemas"]
+    admission = schemas["OwnerVoiceAdmissionDecision"]
+    if (admission["properties"]["experienceContext"] != {"$ref": "#/components/schemas/OwnerVoiceExperienceDecision"}
+            or "experienceContext" in admission["required"]):
+        reject("experience disclosure must be a distinct optional owner decision")
+    guard = admission["allOf"][0]["then"]
+    if (guard["properties"]["revoke"] != {"const": False}
+            or guard["properties"]["contentExchange"] != {"const": True}
+            or guard["properties"]["operations"]["contains"] != {"const": "voice.read"}
+            or "contentExchange" not in guard["required"]):
+        reject("experience disclosure lacks existing read/text consent boundary")
+    op = api["paths"]["/oauth/owner/conversations/{conversationId}/voices/admissions"]["post"]
+    if (op["operationId"] != x["ownerOperation"]
+            or op["responses"]["200"]["content"]["application/json"]["schema"] != x["reviewSchema"]
+            or op["responses"]["201"]["content"]["application/json"]["schema"] != {"$ref": "#/components/schemas/OwnerConversationReceipt"}):
+        reject("experience review or original admission receipt drift")
+    packet = schemas["VoiceExperiencePacket"]
+    if set(packet["properties"]) != {"schemaVersion", "compositionId", "voiceId", "contextSHA256", "evaluatedAt", "impulse", "memories", "ledgers", "evidenceBindingSHA256"}:
+        reject("experience packet exposes unexpected fields")
+    note = schemas["VoiceExperienceAssessment"]
+    if (set(note["properties"]) != {"id", "state", "detail", "want"}
+            or note["properties"]["state"]["enum"] != ["settled", "ambiguity", "thin", "failure"]
+            or note["allOf"][0]["else"]["required"] != ["want"]
+            or note["allOf"][0]["then"]["not"]["required"] != ["want"]
+            or schemas["VoiceExperienceWant"]["properties"]["answerer"]["enum"] != ["manuscript", "strongerReasoning", "externalSource", "writer"]):
+        reject("experience uncertainty semantics drift")
+    for name in ("VoiceExperiencePacket", "VoiceExperienceAssessment", "VoiceExperienceLedger", "VoiceExperienceWant", "VoiceExperienceMemoryRef", "VoiceExperienceDelivery"):
+        if schemas[name]["additionalProperties"] is not False:
+            reject("experience packet permits undeclared fields: " + name)
+    scenario = load(ROOT / "scenarios/fcis-voice-experience-context-v1.json")
+    if scenario["scenarioId"] != x["scenarioId"] or scenario["state"] != x["status"] or scenario["runtimeProjection"] != "not-implemented":
+        reject("experience source scenario prematurely claims implementation")
+    vector = scenario["referenceVector"]
+    packet_value = vector["delivery"]["packet"]
+    payload = json.dumps(packet_value, sort_keys=True, ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode("utf-8")
+    actual = hashlib.sha256(payload).hexdigest()
+    if (actual != vector["canonicalPacketSHA256"] or actual != vector["delivery"]["experienceContextSHA256"]
+            or actual != vector["reviewResponse"]["experienceContextSHA256"]
+            or actual != vector["approvalRequest"]["experienceContext"]["expectedExperienceContextSHA256"]
+            or packet_value != vector["reviewResponse"]["packet"]):
+        reject("experience canonical digest vector drift")
+    refs = [packet_value["impulse"], *packet_value["memories"]]
+    content = vector["reviewResponse"]["content"]
+    if len(refs) != len(content) or any(r["id"] != c["id"] or r["sha256"] != c["sha256"] or c["sha256"] != hashlib.sha256(c["text"].encode("utf-8")).hexdigest() for r, c in zip(refs, content)):
+        reject("experience exact selected text vector drift")
+    if not any("FCIS-REFRAME-VOICE-UNCERTAINTY-01-DELIVERY" in v for v in system["acceptance"]["postGenerationTesting"]):
+        reject("experience delivery acceptance omitted")
 
 
 def check_situated_context(system: dict, api: dict) -> None:

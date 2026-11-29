@@ -40,17 +40,17 @@
   "specificationSources": {
     "org": {
       "repository": "Fountain-Coach/.github",
-      "ref": "d7ea478fac869b5165c5a0e3d457b3d577fc2538",
+      "ref": "fbd0aa644a39112cccef06864004529c9cb77f9f",
       "path": "FCIS-STACK.md",
-      "blobSha": "c58f5980b3c76f94c4d5036414045ea4b2484633",
-      "url": "https://github.com/Fountain-Coach/.github/blob/d7ea478fac869b5165c5a0e3d457b3d577fc2538/FCIS-STACK.md"
+      "blobSha": "a63d7092dedc5fe98c5fa4ce48fb4dd5f1816442",
+      "url": "https://github.com/Fountain-Coach/.github/blob/fbd0aa644a39112cccef06864004529c9cb77f9f/FCIS-STACK.md"
     },
     "fcisHTTP": {
       "repository": "Fountain-Coach/.github",
-      "ref": "d7ea478fac869b5165c5a0e3d457b3d577fc2538",
+      "ref": "fbd0aa644a39112cccef06864004529c9cb77f9f",
       "path": "FCIS-OPENAPI.json",
-      "blobSha": "3af19b1c705940c284e8a3df64464fc574061c99",
-      "url": "https://github.com/Fountain-Coach/.github/blob/d7ea478fac869b5165c5a0e3d457b3d577fc2538/FCIS-OPENAPI.json"
+      "blobSha": "dda9775c61f0e021c7eefc582240192a082c3f01",
+      "url": "https://github.com/Fountain-Coach/.github/blob/fbd0aa644a39112cccef06864004529c9cb77f9f/FCIS-OPENAPI.json"
     },
     "migration": {
       "repository": "Fountain-Coach/.github",
@@ -629,7 +629,7 @@
     "fcis": {
       "sourceId": "fcisHTTP",
       "openapiVersion": "3.1.0",
-      "version": "0.10.12",
+      "version": "0.10.13",
       "operations": [
         {
           "id": "readOwnerFleet",
@@ -1696,7 +1696,18 @@
         "RuntimeDeploymentReceipt",
         "FCISConnectionRefusal",
         "RuntimeDeploymentReview",
-        "OwnerAdminBuildReplacement"
+        "OwnerAdminBuildReplacement",
+        "OwnerVoiceExperienceSourceSelection",
+        "OwnerVoiceExperienceSelection",
+        "OwnerVoiceExperienceDecision",
+        "VoiceExperienceMemoryRef",
+        "VoiceExperienceWant",
+        "VoiceExperienceAssessment",
+        "VoiceExperienceLedger",
+        "VoiceExperiencePacket",
+        "OwnerVoiceExperienceReview",
+        "OwnerVoiceExperienceBinding",
+        "VoiceExperienceDelivery"
       ],
       "securitySchemes": [
         "ownerPasskeySession",
@@ -2455,9 +2466,9 @@
       "unmapped": "INCOMPLETE",
       "testsAllowedOnlyAfterGeneration": true,
       "independentReceipt": "SHA-256 of canonical source inputs, implementation map and artifact outputs",
-      "expectedRequirementCount": 466,
+      "expectedRequirementCount": 468,
       "sourceRefPolicy": "Every specificationSources ref must be a full 40-character Git commit SHA, its exact blobSha must match; no moving branch and no unreviewed downloaded source may be used.",
-      "minimumAtomicRequirementCount": 466,
+      "minimumAtomicRequirementCount": 468,
       "atomicCoverageClasses": [
         "state-machine",
         "custody-operation",
@@ -2528,7 +2539,7 @@
       }
     },
     "inputContractDigests": {
-      "fcisOpenAPI": "0.10.12",
+      "fcisOpenAPI": "0.10.13",
       "fcisOpenAPIBlob": "3af19b1c705940c284e8a3df64464fc574061c99",
       "architectureBlob": "c58f5980b3c76f94c4d5036414045ea4b2484633",
       "systemBlob": "calculated from committed FCIS-SYSTEM.json after write; cannot be self-embedded"
@@ -5713,6 +5724,20 @@
         "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/refusalResult/codes/build_execution_unavailable",
         "proofClass": "connection-refusal",
         "name": "connection-refusal: build_execution_unavailable"
+      },
+      {
+        "id": "CHAT-REQ-VOICE-EXPERIENCE-DELIVERY",
+        "mandatory": true,
+        "sourcePointer": "/reasoningAndConversationSystem/requirements/15",
+        "proofClass": "chat-requirement",
+        "name": "chat-requirement: voice-experience-delivery"
+      },
+      {
+        "id": "CHAT-REFUSAL-STALE-VOICE-EXPERIENCE",
+        "mandatory": true,
+        "sourcePointer": "/reasoningAndConversationSystem/refusals/6",
+        "proofClass": "chat-refusal",
+        "name": "chat-refusal: stale-voice-experience"
       }
     ]
   },
@@ -5741,7 +5766,8 @@
       "Exactly one external fcis.connect definition, empty/granted/withdrawn policy invariant; typed connection acknowledgement without effect; direct old names and legacy bearers refused, unknown kinds and extra arguments refused; existing typed Host and Skill paths with current policy, receipts and same-bearer withdrawal; actual provider acceptance independent of local source and runtime tests.",
       "Actual retained client inspect, request missing skills.owned.read without grant effect, explicit owner approval, same bearer status and signed Skill read; decline, stale revision, expired, conflicting replay, wrong connection, revoked bearer, wrong Origin/session and arbitrary operation refusal without effects. Source fixture is not live acceptance.",
       "FCIS-MACHINE-RENEWAL-01: Use isolated current signed authority spanning at least two leases; prove repeated pre-expiry renewal without owner interaction or executable/key/scope change, exact signed receipt and bilateral Store readback on issuer and Host, restart, loss/retry with one effect, stale/foreign/revoked/expired/ceiling refusal, and actual host.describe under the renewed lease. Production signing, deployment and real Host acceptance remain distinct.",
-      "FCIS-DEPLOYMENT-01: Two successive immutable issuer releases with no executor edits; actual exact signature/approval, invalid signature and stale state refusal, replay and lost-response one effect, crash at each transition, bounded storage and symlink/path refusal, successful independent HTTPS and Store readback, health failure rollback without rewind, incompatible rollback fail-closed, original owner, grants, revocations and signed Skills unchanged, existing retained conversational connection and signed Skill delivery independently exercised. Source, isolated Go fixture, provider exposure and real production activation are separate evidence."
+      "FCIS-DEPLOYMENT-01: Two successive immutable issuer releases with no executor edits; actual exact signature/approval, invalid signature and stale state refusal, replay and lost-response one effect, crash at each transition, bounded storage and symlink/path refusal, successful independent HTTPS and Store readback, health failure rollback without rewind, incompatible rollback fail-closed, original owner, grants, revocations and signed Skills unchanged, existing retained conversational connection and signed Skill delivery independently exercised. Source, isolated Go fixture, provider exposure and real production activation are separate evidence.",
+      "FCIS-REFRAME-VOICE-UNCERTAINTY-01-DELIVERY: verify owner-local exact review and admission, actual protected native Voice read of approved memory and uncertainty context, independent source and receipt lineage, no unauthorized disclosure or repeated effect, restart and changed/revoked-source refusal. Actual model consumption remains separately witnessed; source-only candidate is not production acceptance."
     ],
     "production": [
       "fresh-install may be deployed independently on any supported Linux host; optional current Hetzner migration is a distinct deployment profile",
@@ -5777,7 +5803,7 @@
       "deployment",
       "legacyAdoption"
     ],
-    "atomicRequirementCount": 466,
+    "atomicRequirementCount": 468,
     "atomicRequirementGroups": {
       "state-machine": 15,
       "custody-operation": 7,
@@ -5810,8 +5836,8 @@
       "learning-evidence": 5,
       "learning-refusal": 5,
       "learning-cycle": 8,
-      "chat-requirement": 15,
-      "chat-refusal": 6
+      "chat-requirement": 16,
+      "chat-refusal": 7
     }
   },
   "nonClaims": [
@@ -7063,9 +7089,9 @@
   },
   "sourcePinPolicy": {
     "immutable": "Source checkout MUST verify exact Git blob SHA for every document before code generation; source revision may differ from composition commit; no branch ref or main may be substituted for required SHA",
-    "httpContractVersion": "0.10.12",
-    "apiBlobSha": "3af19b1c705940c284e8a3df64464fc574061c99",
-    "stackBlobSha": "c58f5980b3c76f94c4d5036414045ea4b2484633",
+    "httpContractVersion": "0.10.13",
+    "apiBlobSha": "dda9775c61f0e021c7eefc582240192a082c3f01",
+    "stackBlobSha": "a63d7092dedc5fe98c5fa4ce48fb4dd5f1816442",
     "frontendPolicy": "Preserve the existing pinned Press frontend as the baseline; owner-selected React Console target uses generated canonical OpenAPI bindings and static assets in the same Go executable. No live replacement until accepted.",
     "derivedProtocolSchemas": "The built-in native Go Store and vault formats are defined in this file and are not historical Swift-compatible by default"
   },
@@ -7176,6 +7202,10 @@
       {
         "id": "domain-context-binding",
         "requirement": "On the existing startOwnerReasoningTurn, validate optional situatedContext with exact domain and Grounding references, arrangement and selection; resolve current same-tenant knowledge/source identities and content digests, current active signed Skill release IDs/digests, selected ordered message identities/digests and eligible Instrument/capability versions within grants. Owner reviews this binding through existing authorized source projections. Recompute expectedContextSHA256 from canonical UTF-8 JSON (recursively sorted object keys, compact separators, preserved array order, exact string content; exclude digest itself) and compare before any disclosure. Persist domainContextBinding (domain, Grounding and actual digest), never the Situation projection. Revalidate current rights before each effect. Resume or change provider by re-resolving current inputs; retain previous lineage. No new HTTP operation, paid fallback or automatic provider selection."
+      },
+      {
+        "id": "voice-experience-delivery",
+        "requirement": "Use the existing owner Voice admission and protected voice.read carrier for an explicitly reviewed exact selected experience packet; the Host independently resolves original sources and ledgers, binds current owner/client/event/Voice/impulse/arrangement and exact digest, and separately rechecks scope and evidence dependencies. Deliver only authorized immutable impulse and ordered memory text, provider-safe four-state assessments with typed wants, and a correlated receipt. No new callable, operation, scope, Store, inference or automatic effect."
       }
     ],
     "refusals": [
@@ -7202,9 +7232,13 @@
       {
         "id": "stale-domain-context",
         "requirement": "Refuse unavailable domain, unknown source or foreign reference, unconfirmed or stale required Grounding, stale arrangement/selection, unapproved resolved content, mismatched expected digest, invalid current Skill or capability scope before transmission or effect. No invented source fact or domain-wide permission; a previously committed historical answer retains its original lineage, not current validity."
+      },
+      {
+        "id": "stale-voice-experience",
+        "requirement": "Refuse absent explicit experience consent, foreign or stale source/dependency, wrong client/event/voice/arrangement/digest, revoked or expired authority, changed evidence, invalid replay or complete packet exceeding carrier bounds before disclosure. A want grants nothing; preserve prior verified receipts and unknown historical outcomes."
       }
     ],
-    "acceptance": "Live acceptance requires actual owner Console journey, independently committed and restarted history, genuine scoped native MIDI2 instrument work without MCP, authorization refusal and independent Store receipt readback, separate compatibility verification of retained external MCP paths, an actual native returned answer only from an independently verified eligible subscription-only adapter, distinct linked instrument proof, provider disconnect and continuity, authorized export/archive/delete/restore, and witnessed no-dispatch negative cases. If provider support is absent, native mode remains NOT_ESTABLISHED; deterministic FCIS and history remain operable. FCIS-LEARN-01 remains its separate real two-attempt proof. Situated Reframe reference subcase: resolve actual selected manuscript/passage, confirmed Grounding, exact active signed Skills, authorized source revisions and admitted operation identities; observe actual context consumption and independently source-grounded response plus separate receipts where effects occur. Change selection/Grounding, verify stale or unauthorized binding refusal, preserve historical lineage, reopen conversation, distinguish unwired and empty context, and preserve unscoped and deterministic operations while the provider is unavailable. FCIS-POLYPHONY-01 interactive subcase: ordinary eligible external reasoning, distinct persistent voice instruments independently discovered and addressed in a shared scenario, articulated by one eligible reasoning client, real scoped asynchronous MIDI2 instrument invocation and correlated retrieval/intervention, disagreement or revision, authorized contribution and evidence recovery after reconnect and physical iPad Composer observation. Native adapter or separate model-thread absence does not block independently authorized alternative work. The native polyphony subcase must independently witness actual eligible reasoning contribution, mandatory authorization, voice discovery and addressing, Composer and FountainStore communication over the owned MIDI2 plane without MCP.",
+    "acceptance": "Live acceptance requires actual owner Console journey, independently committed and restarted history, genuine scoped native MIDI2 instrument work without MCP, authorization refusal and independent Store receipt readback, separate compatibility verification of retained external MCP paths, an actual native returned answer only from an independently verified eligible subscription-only adapter, distinct linked instrument proof, provider disconnect and continuity, authorized export/archive/delete/restore, and witnessed no-dispatch negative cases. If provider support is absent, native mode remains NOT_ESTABLISHED; deterministic FCIS and history remain operable. FCIS-LEARN-01 remains its separate real two-attempt proof. Situated Reframe reference subcase: resolve actual selected manuscript/passage, confirmed Grounding, exact active signed Skills, authorized source revisions and admitted operation identities; observe actual context consumption and independently source-grounded response plus separate receipts where effects occur. Change selection/Grounding, verify stale or unauthorized binding refusal, preserve historical lineage, reopen conversation, distinguish unwired and empty context, and preserve unscoped and deterministic operations while the provider is unavailable. FCIS-POLYPHONY-01 interactive subcase: ordinary eligible external reasoning, distinct persistent voice instruments independently discovered and addressed in a shared scenario, articulated by one eligible reasoning client, real scoped asynchronous MIDI2 instrument invocation and correlated retrieval/intervention, disagreement or revision, authorized contribution and evidence recovery after reconnect and physical iPad Composer observation. Native adapter or separate model-thread absence does not block independently authorized alternative work. The native polyphony subcase must independently witness actual eligible reasoning contribution, mandatory authorization, voice discovery and addressing, Composer and FountainStore communication over the owned MIDI2 plane without MCP. FCIS-REFRAME-VOICE-UNCERTAINTY-01-DELIVERY: verify owner-local exact review and admission, actual protected native Voice read of approved memory and uncertainty context, independent source and receipt lineage, no unauthorized disclosure or repeated effect, restart and changed/revoked-source refusal. Actual model consumption remains separately witnessed; source-only candidate is not production acceptance.",
     "boundaries": "No new database, identity, billing subsystem, automatic Skill promotion, hidden provider entitlement, extra marketplace Skill, public private source, or new P0 first-install dependency. Public interface obligations are distinct from confidential implementation. Existing commercial FCIS service entitlement is separate from prohibited additional reasoning charges. Domain composition and provenance reuse existing sources and private turn custody; no new endpoint, new Store collection, registry, runtime or additional P0 gate. No mandatory MCP, native outbound provider interface, Codex/Copilot, multiple model sessions, new service, new registry or new P0 gate for FCIS-POLYPHONY-01. The native instrument requirement does not alter independent first-owner bootstrap, recovery or deterministic operation. Missing optional provider lanes do not disable other independently authorized work."
   }
 }

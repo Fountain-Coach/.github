@@ -386,3 +386,86 @@ For the Build witness, the already declared status action may make one bounded a
 The Build Host retains an independently verified unsuccessful normal worker exit as a failed terminal, not as success or as absence of effects. The exact typed response, pinned worker and released scratch lease are checked under current grants. A lost failed result uses the same protected status Witness and closes the same execution. Signals, timeouts, missing responses and claim-only historical records remain indeterminate.
 
 Operational retirement of an unknown Build is separate from its outcome. An exact owner-authorized signed offline maintenance disposition binds the issuer predecessor and independent fenced Host claim readback. Preserve the original indeterminate execution, prohibit reopening the same intention, and permit a genuinely distinct authorized intention only after that disposition is durably verified. The existing bounded pause and exclusive writer procedure is required; the Witness cannot sign its own decision.
+
+## FCIS-REFRAME-VOICE-UNCERTAINTY-01 — selected experience delivery (0.10.13; specified only)
+
+The first consumer is the existing addressed Voice, `fountaincoach.voice@0.1.0`, on
+`reframe/capability.invoke` / `reframe/capability.event`, operation `voice.read`.
+Reframe associative ranking measures relevance; the Witness and uncertainty ledgers
+measure retained evidence. A high association score is not certainty. Use only
+explicitly selected earlier human messages in the exact current arrangement and
+explicitly selected current owning operational records. A want authorizes nothing.
+
+Use the existing owner admission operation, not another authorization service.
+Its optional typed `experienceContext` has two modes: review (200, no-store,
+no write, grant, inference or reservation), and approve (the existing 201
+admission receipt). Review resolves the actual owner, client, event, composition,
+Voice, selected impulse and ordered earlier memory IDs and exact operational
+record revisions/digests. Refuse foreign, missing or incompatible source
+selection. An unavailable or stale selected evidence producer reports a
+failure assessment, rather than disappearing. Never silently widen the
+selection. The owner reviews the exact packet and its authorized text;
+approve supplies the exact reviewed digest, evaluatedAt and committed-prefix
+sequence. Reconstruct that historical prefix from native custody and compare
+the packet, revalidate relevant current source revisions/digests and owning
+evidence dependencies (including receipt/disposition absence or presence,
+grant/lease, and effective proposal expiry). Unrelated Store advancement
+alone is not evidence of changed selection; if the exact proof cannot be
+recovered, refuse without disclosure. Approval is an existing scoped admission
+decision, bound to the exact client/event/Voice/impulse and arrangement.
+It never changes the selected original records, performs an operation or
+grants additional instrument capabilities. Omission, replacement or revocation
+removes the optional disclosure authority; ordinary text or persona consent
+does not confer it.
+
+The immutable provider-safe packet holds approved impulse and ordered memory
+references with exact UTF-8 text digests, evaluation time, and registered ledger
+reports with packet-local composite addresses. Each selected ledger answers,
+including an explicit empty report; retain settled, ambiguity, thin, failure
+and typed wants (manuscript, strongerReasoning, externalSource, writer).
+Only owning-producer safe projections may cross; no copied raw operational
+record, authority record, Store address, operational ID, credential, signature
+or unselected message. The Host keeps the exact private source references,
+source revisions, evidence dependencies and their mapping to packet-local
+addresses in the existing private admission/receipt custody. The opaque
+evidence-binding digest commits to that lineage. The experience-context digest
+is SHA-256 of the compact canonical UTF-8 JSON packet with recursively sorted
+object keys, preserved array order and exact strings; no digest field in the
+hashed packet. The packet has ASCII property names and no floats; use JSON control, quotation-mark and reverse-solidus escapes only, preserving all other Unicode as UTF-8 without HTML escaping or normalization. It is distinct from the existing arrangement digest. No
+plaintext is copied into the selection binding. Content is resolved from
+the original authorized immutable messages and independently compared to its
+digest. Do not truncate the packet, drop a gap or inject a model instruction
+as a measured fact.
+
+The existing protected native Voice read carries the additional Host argument
+`experienceContextSHA256` (mutually exclusive with contentRefs and
+personaImpulseId). The pure kit arguments/version and operation remain
+unchanged. Resolve exactly the matching current admission and client/event,
+revalidate arrangement, Voice, source/evidence dependencies, scoped operation,
+content consent and protected peer/lease at the effect fence. Return only the
+approved text (impulse then ordered memories), optional `experienceContext`
+delivery packet and ordinary correlated terminal receipt through the existing
+carrier. Preflight the complete actual envelope, including escaped JSON and
+receipt overhead, before commit; refuse oversize without partial delivery.
+No new external callable, scope or Store. Existing external fcis.connect
+does not yet dispatch Voice; native protected carrier acceptance comes first.
+The ordinary read, persona delivery, and their historical receipts remain
+unchanged.
+
+The original exact request/idempotency receipt remains the recovery authority.
+Revalidate current authorization and selected binding on replay; if changed,
+withdrawn or expired, refuse redelivery, preserve historical evidence. An
+ambiguous commit is reconciled against the original receipt, never re-executed.
+A known historical approval is not present-day permission. A signed
+operational retirement does not turn an indeterminate outcome into success or
+failure. Neither delivery nor a model's statement proves actual instruction
+consumption or grants execution. No automatic evidence read, policy proposal,
+worker, provider inference or paid fallback follows from a want.
+
+Acceptance is the private selected-memory/uncertainty scenario followed by an
+actual protected native Voice read, exact digest-bound owner approval,
+independent committed receipt/source readback, restart, replay, changed or
+withdrawn source refusal, and proof of no additional operations. Separately
+witness actual eligible reasoning consumption and any attributed response.
+The current declaration is source-only, not released, admitted, deployed or
+proof of a provider connection.
