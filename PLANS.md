@@ -1,3 +1,14 @@
+## FCIS-CONNECT-BUILD-INVOCATION-01 — existing Go Build through the one bridge (29 November 2026)
+
+**Goal:** invoke the already admitted Go Build operation and read its correlated status/result through the retained \`fcis.connect\`, preserving exactly one external tool and the existing protected MIDI2 Host/worker path. Live discovery after owner policy revision advance reports the Build descriptor, while the ten-kind connection contract cannot carry its arguments. Admission/discovery are not execution.
+
+- Chapters read: 07 (finite task, plan before change), 08 (independent effect evidence), 81 (one typed MIDI2 operation plane), 91 (admitted instrument and mechanical fences), 161 (current resource/client consent). Active owner-authorized production Go procedure retrieved through FCIS; private delivery evidence stays in private custody.
+- Forbidden: direct per-instrument external tool, arbitrary dispatch, new grant or signer, bypass of existing Build manifest, scope, lease, source, peer, revocation or receipt checks. No private source/tenant data in this public contract.
+- Conflicts: none; the explicit closed connection vocabulary expands by exactly the already owned operation identity. The static provider descriptor requires supported in-place review before actual new-kind invocation; do not add a plugin or reconnect.
+- Excluded: Host/worker release, new HTTP endpoint, policy change, new worker workflow, new execution/status implementation, billing and unrelated deployment work.
+
+**DoD:** source-defined closed \`workstation.go.verify\` message with the existing action/workflow/source/correlation/idempotency and optional async fields; exact source/manifest binding and authenticated registry selection; execute and status reuse the existing owning handler. Test same valid bearer with missing grant, owner grant, discovery, direct tool refusal, async reservation/status/terminal receipt/replay, wrong workflow/source, invalid fields, foreign request, revocation and unchanged Store on refusal; distinguish uncertain effect from known no-effect refusal. Source/DEV verification precede separate signed issuer release, in-place provider descriptor review and actual retained-client Build terminal acceptance.
+
 ## FCIS-DEPLOYMENT-HANDOFF-01 — prepared review, not a blank form
 
 Owner acceptance: issue midi2-gpu-fabric#316, 28 November 2026. Complete the existing future single-connection projection: agent prepares a staged activation candidate, reads its own exact request and terminal receipt; owner reviews actual URL and alone decides and activates.
