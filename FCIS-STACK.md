@@ -368,3 +368,7 @@ This is a **second-priority specification seam**, not permission to start or dep
 - [Governance publication](https://governance.fountain.coach/) — independent public edition; no automatic publication from this Git file
 
 **Single-source rule:** An update to an external provider adapter, instrument release or hosted FCIS service is not an amendment of this document unless it changes the adopted stack contract. Conversely, editing this file never deploys a service or authorizes an instrument.
+
+## Exact expired Build replacement review (0.10.8)
+
+Reuse the single FCIS connection, Owner Admin request and Golden Key decision. The closed build.admission.replace variant binds the verified expired predecessor and exact canonical unsigned successor; existing connection policy is unchanged. Approval is a decision, not signing or admission. Existing offline pinned root signs only the approved exact successor and separately bound replacement proof; atomic native issuer admission and application receipt are independently verified. Independent Host import, current routing and client grant remain separate. See the source-only x-fcis-connect.connectionMessage.ownerAdmin.buildReplacement contract. No new root, external callable, route or publication effect.
