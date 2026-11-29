@@ -40,17 +40,17 @@
   "specificationSources": {
     "org": {
       "repository": "Fountain-Coach/.github",
-      "ref": "29a6bf682fdd9cc467574174a8a83af41dfbf9d1",
+      "ref": "0bce859b37d0e32cd9426c922e873fbbfdf54e9c",
       "path": "FCIS-STACK.md",
-      "blobSha": "9fead59699ca7434700ab07b7e148e3ba5f1cfa8",
-      "url": "https://github.com/Fountain-Coach/.github/blob/29a6bf682fdd9cc467574174a8a83af41dfbf9d1/FCIS-STACK.md"
+      "blobSha": "60fa05e073b25c504edac5478d45844b81f885ec",
+      "url": "https://github.com/Fountain-Coach/.github/blob/0bce859b37d0e32cd9426c922e873fbbfdf54e9c/FCIS-STACK.md"
     },
     "fcisHTTP": {
       "repository": "Fountain-Coach/.github",
-      "ref": "29a6bf682fdd9cc467574174a8a83af41dfbf9d1",
+      "ref": "0bce859b37d0e32cd9426c922e873fbbfdf54e9c",
       "path": "FCIS-OPENAPI.json",
-      "blobSha": "43e09647df22bd3969d75bd6c6e1cac6bada4868",
-      "url": "https://github.com/Fountain-Coach/.github/blob/29a6bf682fdd9cc467574174a8a83af41dfbf9d1/FCIS-OPENAPI.json"
+      "blobSha": "39f9a5e5dadeb3b8a5df155f9faef47daa90a834",
+      "url": "https://github.com/Fountain-Coach/.github/blob/0bce859b37d0e32cd9426c922e873fbbfdf54e9c/FCIS-OPENAPI.json"
     },
     "migration": {
       "repository": "Fountain-Coach/.github",
@@ -629,7 +629,7 @@
     "fcis": {
       "sourceId": "fcisHTTP",
       "openapiVersion": "3.1.0",
-      "version": "0.10.8",
+      "version": "0.10.10",
       "operations": [
         {
           "id": "readOwnerFleet",
@@ -2455,9 +2455,9 @@
       "unmapped": "INCOMPLETE",
       "testsAllowedOnlyAfterGeneration": true,
       "independentReceipt": "SHA-256 of canonical source inputs, implementation map and artifact outputs",
-      "expectedRequirementCount": 455,
+      "expectedRequirementCount": 466,
       "sourceRefPolicy": "Every specificationSources ref must be a full 40-character Git commit SHA, its exact blobSha must match; no moving branch and no unreviewed downloaded source may be used.",
-      "minimumAtomicRequirementCount": 455,
+      "minimumAtomicRequirementCount": 466,
       "atomicCoverageClasses": [
         "state-machine",
         "custody-operation",
@@ -2468,6 +2468,7 @@
         "connection-discovery",
         "owner-admin",
         "build-review",
+        "build-execution",
         "connection-result",
         "connection-refusal",
         "host-wire",
@@ -2527,9 +2528,9 @@
       }
     },
     "inputContractDigests": {
-      "fcisOpenAPI": "0.10.0",
-      "fcisOpenAPIBlob": "130c1ba9eb8a96214bcbe35ecae1a3e30cdf5f93",
-      "architectureBlob": "ed35f4d15fe37177c51900fba5620af98d20fdb2",
+      "fcisOpenAPI": "0.10.10",
+      "fcisOpenAPIBlob": "39f9a5e5dadeb3b8a5df155f9faef47daa90a834",
+      "architectureBlob": "60fa05e073b25c504edac5478d45844b81f885ec",
       "systemBlob": "calculated from committed FCIS-SYSTEM.json after write; cannot be self-embedded"
     },
     "requirementCatalog": [
@@ -5635,6 +5636,83 @@
         "sourcePointer": "/reasoningAndConversationSystem/refusals/5",
         "proofClass": "chat-refusal",
         "name": "chat-refusal: stale-domain-context"
+      },
+      {
+        "id": "BUILD-EXECUTION-SCENARIOID",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/buildExecution/scenarioId",
+        "proofClass": "build-execution",
+        "name": "build-execution: scenarioId"
+      },
+      {
+        "id": "BUILD-EXECUTION-STATUS",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/buildExecution/status",
+        "proofClass": "build-execution",
+        "name": "build-execution: status"
+      },
+      {
+        "id": "BUILD-EXECUTION-OPERATION",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/buildExecution/operation",
+        "proofClass": "build-execution",
+        "name": "build-execution: operation"
+      },
+      {
+        "id": "BUILD-EXECUTION-INSTRUMENT",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/buildExecution/instrument",
+        "proofClass": "build-execution",
+        "name": "build-execution: instrument"
+      },
+      {
+        "id": "BUILD-EXECUTION-AUTHORITY",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/buildExecution/authority",
+        "proofClass": "build-execution",
+        "name": "build-execution: authority"
+      },
+      {
+        "id": "BUILD-EXECUTION-DISPATCH",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/buildExecution/dispatch",
+        "proofClass": "build-execution",
+        "name": "build-execution: dispatch"
+      },
+      {
+        "id": "BUILD-EXECUTION-RESULT",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/buildExecution/result",
+        "proofClass": "build-execution",
+        "name": "build-execution: result"
+      },
+      {
+        "id": "BUILD-EXECUTION-REFUSAL",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/buildExecution/refusal",
+        "proofClass": "build-execution",
+        "name": "build-execution: refusal"
+      },
+      {
+        "id": "BUILD-EXECUTION-ACCEPTANCE",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/buildExecution/acceptance",
+        "proofClass": "build-execution",
+        "name": "build-execution: acceptance"
+      },
+      {
+        "id": "CONNECTION-REFUSAL-BUILD-REQUEST-NOT-CURRENT",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/refusalResult/codes/build_request_not_current",
+        "proofClass": "connection-refusal",
+        "name": "connection-refusal: build_request_not_current"
+      },
+      {
+        "id": "CONNECTION-REFUSAL-BUILD-EXECUTION-UNAVAILABLE",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/refusalResult/codes/build_execution_unavailable",
+        "proofClass": "connection-refusal",
+        "name": "connection-refusal: build_execution_unavailable"
       }
     ]
   },
@@ -5699,7 +5777,7 @@
       "deployment",
       "legacyAdoption"
     ],
-    "atomicRequirementCount": 455,
+    "atomicRequirementCount": 466,
     "atomicRequirementGroups": {
       "state-machine": 15,
       "custody-operation": 7,
@@ -5710,8 +5788,9 @@
       "connection-discovery": 6,
       "owner-admin": 16,
       "build-review": 9,
+      "build-execution": 9,
       "connection-result": 8,
-      "connection-refusal": 12,
+      "connection-refusal": 14,
       "host-wire": 13,
       "host-receipt": 10,
       "store-wire": 6,
@@ -6207,7 +6286,7 @@
         },
         "connectionMessage": {
           "name": "fcis.connect",
-          "description": "Connect to FCIS and exchange a typed message through its current owner-authorized internal flow. Connect alone has no effect. Host inspection and signed Skill delivery may record audit receipts. No arbitrary execution. Owner administration can inspect the current connection and prepare or observe a bounded policy proposal; proposals do not grant rights. Only explicit Golden Key owner approval may change policy. With separately approved capability grants, prepare an immutable staged runtime release for owner review, inspect that connection’s own deployment, or read its terminal receipt. No approval, activation or rollback authority. The exact build.admission.replace proposal changes no authority; Golden Key approval is recorded separately from offline root signing, issuer admission and Host routing.",
+          "description": "Connect to FCIS and exchange a typed message through its current owner-authorized internal flow. Connect alone has no effect. Host inspection and signed Skill delivery may record audit receipts. No arbitrary execution. Owner administration can inspect the current connection and prepare or observe a bounded policy proposal; proposals do not grant rights. Only explicit Golden Key owner approval may change policy. With separately approved capability grants, prepare an immutable staged runtime release for owner review, inspect that connection’s own deployment, or read its terminal receipt. No approval, activation or rollback authority. The exact build.admission.replace proposal changes no authority; Golden Key approval is recorded separately from offline root signing, issuer admission and Host routing. The separately authorized workstation.go.verify message invokes or reads status for the currently admitted typed Go Build workflow; no arbitrary command, source, Host, or new grant.",
           "inputSchema": {
             "type": "object",
             "properties": {
@@ -6223,7 +6302,8 @@
                   "owner.admin.status",
                   "deployment.prepare",
                   "deployment.inspect",
-                  "deployment.receipt"
+                  "deployment.receipt",
+                  "workstation.go.verify"
                 ],
                 "description": "Typed connection message kind; not an external tool or grant."
               },
@@ -6310,6 +6390,31 @@
                 "maxLength": 5464,
                 "pattern": "^[A-Za-z0-9+/]+={0,2}$",
                 "description": "Canonical unsigned GoBuildManifest UTF-8 JSON bytes, standard padded base64. Exact complete known manifest; signature must be empty. Candidate data, never signing or execution authority."
+              },
+              "action": {
+                "type": "string",
+                "enum": [
+                  "execute",
+                  "status"
+                ]
+              },
+              "workflow": {
+                "type": "string",
+                "enum": [
+                  "fcis.verify",
+                  "estatepublisher.verify"
+                ],
+                "description": "Must equal the workflow of the current admitted Build manifest and discovered descriptor."
+              },
+              "sourceRevision": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$",
+                "description": "Exact currently admitted source revision."
+              },
+              "async": {
+                "type": "boolean",
+                "default": false,
+                "description": "Execute may return a durable running reservation; status never executes and must not set async=true."
               }
             },
             "required": [
@@ -6409,6 +6514,18 @@
                 "deploymentId"
               ],
               "optional": []
+            },
+            "workstation.go.verify": {
+              "required": [
+                "action",
+                "workflow",
+                "sourceRevision",
+                "correlationID",
+                "idempotencyKey"
+              ],
+              "optional": [
+                "async"
+              ]
             }
           },
           "securitySchemes": [
@@ -6512,6 +6629,14 @@
               "deployment_refused": {
                 "message": "The staged release could not be prepared under the current deployment rules. Review the staged release and deployment status.",
                 "nextAction": "review_staged_release"
+              },
+              "build_request_not_current": {
+                "message": "The requested workflow or source does not match the currently admitted Build profile. No Build was dispatched.",
+                "nextAction": "inspect_capability_admission"
+              },
+              "build_execution_unavailable": {
+                "message": "This Build execution is not available under the exact current connection and request identity. Status did not dispatch a Build.",
+                "nextAction": "inspect_build_execution"
               }
             },
             "authority": "Only an authenticated, resource-bound current connection and well-formed admitted message vocabulary can receive a normal refusal. Existing protected-operation authorization and disclosure checks are unchanged. Recheck the base connection before projecting a capability denial. Never disclose private content, grant rights, or report a terminal execution receipt in a refusal.",
@@ -6605,6 +6730,17 @@
             "admission": "Three exact internal capability names, separately owner-granted, never external OAuth scopes. Preparation requires admitted fixed deployment adapter; inspect and receipt require current Store and verified retained record. No grant or effect from discovery or proposal. Preserve incumbent permissions when proposing policy changes.",
             "handoff": "Return actual verified persisted RuntimeDeploymentState plus server-derived same-issuer reviewUrl. Manifest, digest, phase, expiry and ID belong to state. Review link locates only. No synthetic deployment, GET mutation, or automated owner decision. Receipt requires independent terminal record; nonterminal state returns typed pending refusal.",
             "acceptance": "Same bearer empty grant refuses, explicit owner policy approval, exact staged candidate prepare, replay one record, conflicting replay, foreign connection and ordinary owner request refused, owner-only decision/activation through existing routes, valid review link and correlated terminal receipt. Deny malformed, revoked, owner-only kinds and unexpected fields. Predecessor/executor compatibility and live provider descriptor acceptance separate."
+          },
+          "buildExecution": {
+            "scenarioId": "FCIS-CONNECT-BUILD-INVOCATION-01",
+            "status": "specified-only-not-deployed",
+            "operation": "workstation.go.verify",
+            "instrument": "fountaincoach.go-build@0.1.0",
+            "authority": "The one current fcis.connect bearer must independently authorize workstation.go.verify; resolve the currently admitted Build descriptor from the existing registry under the issuer lock. No caller-selected Host, grant, executor, path, command or identity. Recheck the existing manifest, exact workflow/source, signed lease, peer admission, policy and effect fences in the owning Build handler.",
+            "dispatch": "Reuse callGoBuild and its existing synchronous and asynchronous execution/status paths; no new worker or carrier. action execute may use async=true; action status cannot use async=true. Status is current-client, authorization-event, manifest, correlation and idempotency bound and creates no new execution.",
+            "result": "Preserve the existing Go Build result: synchronous execute returns the native terminal receipt; asynchronous execute and status return the existing execution interaction (executionID, lifecycle, terminal, execution, optional verified terminal receipt). A running or indeterminate reservation is not terminal success. Replays never redispatch an existing reservation.",
+            "refusal": "Malformed input and invalid/revoked bearer retain protocol errors. A current valid connection denied the scope receives capability_refused; an admitted scope with no current selected descriptor receives capability_not_admitted; a changed workflow/source receives build_request_not_current before dispatch. Status without a matching own execution (including a conflicting identity) receives build_execution_unavailable with no new effect or foreign disclosure. Uncertain-effect failures retain errors, never imply no execution; inspect the existing durable reservation before retry.",
+            "acceptance": "Existing single-tool discovery and actual same-bearer typed execute, async status and independently persisted terminal receipt; ungranted, revoked, wrong source/workflow, unexpected fields, direct tool name, foreign/missing status and conflicting replay refuse; same request never repeats the worker. Source fixture and live acceptance remain separate."
           }
         }
       }
@@ -6927,9 +7063,9 @@
   },
   "sourcePinPolicy": {
     "immutable": "Source checkout MUST verify exact Git blob SHA for every document before code generation; source revision may differ from composition commit; no branch ref or main may be substituted for required SHA",
-    "httpContractVersion": "0.10.8",
-    "apiBlobSha": "43e09647df22bd3969d75bd6c6e1cac6bada4868",
-    "stackBlobSha": "9fead59699ca7434700ab07b7e148e3ba5f1cfa8",
+    "httpContractVersion": "0.10.10",
+    "apiBlobSha": "39f9a5e5dadeb3b8a5df155f9faef47daa90a834",
+    "stackBlobSha": "60fa05e073b25c504edac5478d45844b81f885ec",
     "frontendPolicy": "Preserve the existing pinned Press frontend as the baseline; owner-selected React Console target uses generated canonical OpenAPI bindings and static assets in the same Go executable. No live replacement until accepted.",
     "derivedProtocolSchemas": "The built-in native Go Store and vault formats are defined in this file and are not historical Swift-compatible by default"
   },

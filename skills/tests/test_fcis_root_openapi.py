@@ -207,7 +207,7 @@ class FCISRootOpenAPITests(unittest.TestCase):
             return hashlib.sha256(json.dumps(value, sort_keys=True,
                 separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
         a = self.api
-        self.assertEqual(a["info"]["version"], "0.10.8")
+        self.assertEqual(a["info"]["version"], "0.10.10")
         page = a["components"]["schemas"]["OwnerReasoningClientPage"]
         self.assertNotIn("instrumentObservations", page["required"])
         self.assertEqual(page["properties"]["items"]["items"], {"$ref": "#/components/schemas/OwnerReasoningClient"})
@@ -495,6 +495,10 @@ class FCISRootOpenAPITests(unittest.TestCase):
         self.assertEqual(c["schemaDiscovery"]["otherDefinitions"], "never externally exposed on /mcp")
         m = c["connectionMessage"]
         self.assertEqual(m["name"], "fcis.connect")
+        self.assertIn("workstation.go.verify", m["inputSchema"]["properties"]["kind"]["enum"])
+        self.assertEqual(m["inputSchema"]["properties"]["action"]["enum"], ["execute", "status"])
+        self.assertEqual(set(m["fieldsByKind"]["workstation.go.verify"]["required"]),
+                         {"action", "workflow", "sourceRevision", "correlationID", "idempotencyKey"})
         self.assertFalse(m["directInstrumentCalls"])
         self.assertFalse(m["legacyBearerCalls"])
         self.assertTrue(m["currentPolicyAtDispatchAndEffect"])
