@@ -40,17 +40,17 @@
   "specificationSources": {
     "org": {
       "repository": "Fountain-Coach/.github",
-      "ref": "25bf0a10259f48d42a96f324927bcc7a3159c251",
+      "ref": "29a6bf682fdd9cc467574174a8a83af41dfbf9d1",
       "path": "FCIS-STACK.md",
-      "blobSha": "9d3a8fe9571f0efee5c44c3878c2b3fc7d86c99f",
-      "url": "https://github.com/Fountain-Coach/.github/blob/25bf0a10259f48d42a96f324927bcc7a3159c251/FCIS-STACK.md"
+      "blobSha": "9fead59699ca7434700ab07b7e148e3ba5f1cfa8",
+      "url": "https://github.com/Fountain-Coach/.github/blob/29a6bf682fdd9cc467574174a8a83af41dfbf9d1/FCIS-STACK.md"
     },
     "fcisHTTP": {
       "repository": "Fountain-Coach/.github",
-      "ref": "25bf0a10259f48d42a96f324927bcc7a3159c251",
+      "ref": "29a6bf682fdd9cc467574174a8a83af41dfbf9d1",
       "path": "FCIS-OPENAPI.json",
-      "blobSha": "bbc31e33c4566ec44715d46dc4f4e8828dfaf1da",
-      "url": "https://github.com/Fountain-Coach/.github/blob/25bf0a10259f48d42a96f324927bcc7a3159c251/FCIS-OPENAPI.json"
+      "blobSha": "43e09647df22bd3969d75bd6c6e1cac6bada4868",
+      "url": "https://github.com/Fountain-Coach/.github/blob/29a6bf682fdd9cc467574174a8a83af41dfbf9d1/FCIS-OPENAPI.json"
     },
     "migration": {
       "repository": "Fountain-Coach/.github",
@@ -629,7 +629,7 @@
     "fcis": {
       "sourceId": "fcisHTTP",
       "openapiVersion": "3.1.0",
-      "version": "0.10.4",
+      "version": "0.10.8",
       "operations": [
         {
           "id": "readOwnerFleet",
@@ -1695,7 +1695,8 @@
         "RuntimeDeploymentEvidence",
         "RuntimeDeploymentReceipt",
         "FCISConnectionRefusal",
-        "RuntimeDeploymentReview"
+        "RuntimeDeploymentReview",
+        "OwnerAdminBuildReplacement"
       ],
       "securitySchemes": [
         "ownerPasskeySession",
@@ -2454,9 +2455,9 @@
       "unmapped": "INCOMPLETE",
       "testsAllowedOnlyAfterGeneration": true,
       "independentReceipt": "SHA-256 of canonical source inputs, implementation map and artifact outputs",
-      "expectedRequirementCount": 445,
+      "expectedRequirementCount": 455,
       "sourceRefPolicy": "Every specificationSources ref must be a full 40-character Git commit SHA, its exact blobSha must match; no moving branch and no unreviewed downloaded source may be used.",
-      "minimumAtomicRequirementCount": 445,
+      "minimumAtomicRequirementCount": 455,
       "atomicCoverageClasses": [
         "state-machine",
         "custody-operation",
@@ -2466,6 +2467,7 @@
         "mcp-transport",
         "connection-discovery",
         "owner-admin",
+        "build-review",
         "connection-result",
         "connection-refusal",
         "host-wire",
@@ -3339,6 +3341,132 @@
         "source": "FCIS-OPENAPI.json"
       },
       {
+        "id": "HTTP-listOwnedActiveSkills",
+        "name": "/oauth/skills/owned GET",
+        "mandatory": true,
+        "pointer": "/paths/~1oauth~1skills~1owned/get",
+        "source": "FCIS-OPENAPI.json"
+      },
+      {
+        "id": "HTTP-readOwnedActiveSkill",
+        "name": "/oauth/skills/owned/{skillName} GET",
+        "mandatory": true,
+        "pointer": "/paths/~1oauth~1skills~1owned~1{skillName}/get",
+        "source": "FCIS-OPENAPI.json"
+      },
+      {
+        "id": "HTTP-readOwnedActiveSkillRelease",
+        "name": "/oauth/skills/owned/{skillName}/releases/{releaseId} GET",
+        "mandatory": true,
+        "pointer": "/paths/~1oauth~1skills~1owned~1{skillName}~1releases~1{releaseId}/get",
+        "source": "FCIS-OPENAPI.json"
+      },
+      {
+        "id": "HTTP-invokeOwnedSkillMCPProtocol",
+        "name": "/oauth/skills POST",
+        "mandatory": true,
+        "pointer": "/paths/~1oauth~1skills/post",
+        "source": "FCIS-OPENAPI.json"
+      },
+      {
+        "id": "HTTP-readOwnerVoiceComposition",
+        "name": "/oauth/owner/conversations/{conversationId}/voices GET",
+        "mandatory": true,
+        "pointer": "/paths/~1oauth~1owner~1conversations~1{conversationId}~1voices/get",
+        "source": "FCIS-OPENAPI.json"
+      },
+      {
+        "id": "HTTP-arrangeOwnerVoices",
+        "name": "/oauth/owner/conversations/{conversationId}/voices POST",
+        "mandatory": true,
+        "pointer": "/paths/~1oauth~1owner~1conversations~1{conversationId}~1voices/post",
+        "source": "FCIS-OPENAPI.json"
+      },
+      {
+        "id": "HTTP-decideOwnerVoiceAdmission",
+        "name": "/oauth/owner/conversations/{conversationId}/voices/admissions POST",
+        "mandatory": true,
+        "pointer": "/paths/~1oauth~1owner~1conversations~1{conversationId}~1voices~1admissions/post",
+        "source": "FCIS-OPENAPI.json"
+      },
+      {
+        "id": "HTTP-decideOwnerConnectionPolicy",
+        "name": "/oauth/owner/grants POST",
+        "mandatory": true,
+        "pointer": "/paths/~1oauth~1owner~1grants/post",
+        "source": "FCIS-OPENAPI.json"
+      },
+      {
+        "id": "HTTP-evaluateAuthZENAccess",
+        "name": "/access/v1/evaluation POST",
+        "mandatory": true,
+        "pointer": "/paths/~1access~1v1~1evaluation/post",
+        "source": "FCIS-OPENAPI.json"
+      },
+      {
+        "id": "HTTP-readAuthZENMetadata",
+        "name": "/.well-known/authzen-configuration GET",
+        "mandatory": true,
+        "pointer": "/paths/~1.well-known~1authzen-configuration/get",
+        "source": "FCIS-OPENAPI.json"
+      },
+      {
+        "id": "HTTP-discoverMCPConnectionResource",
+        "name": "/.well-known/oauth-protected-resource/mcp GET",
+        "mandatory": true,
+        "pointer": "/paths/~1.well-known~1oauth-protected-resource~1mcp/get",
+        "source": "FCIS-OPENAPI.json"
+      },
+      {
+        "id": "HTTP-readOwnerAdminRequest",
+        "name": "/oauth/owner/admin/requests/{requestId} GET",
+        "mandatory": true,
+        "pointer": "/paths/~1oauth~1owner~1admin~1requests~1{requestId}/get",
+        "source": "FCIS-OPENAPI.json"
+      },
+      {
+        "id": "HTTP-decideOwnerAdminRequest",
+        "name": "/oauth/owner/admin/requests/{requestId}/decision POST",
+        "mandatory": true,
+        "pointer": "/paths/~1oauth~1owner~1admin~1requests~1{requestId}~1decision/post",
+        "source": "FCIS-OPENAPI.json"
+      },
+      {
+        "id": "HTTP-prepareRuntimeDeployment",
+        "name": "/oauth/owner/deployments POST",
+        "mandatory": true,
+        "pointer": "/paths/~1oauth~1owner~1deployments/post",
+        "source": "FCIS-OPENAPI.json"
+      },
+      {
+        "id": "HTTP-readRuntimeDeployment",
+        "name": "/oauth/owner/deployments/{deploymentId} GET",
+        "mandatory": true,
+        "pointer": "/paths/~1oauth~1owner~1deployments~1{deploymentId}/get",
+        "source": "FCIS-OPENAPI.json"
+      },
+      {
+        "id": "HTTP-decideRuntimeDeployment",
+        "name": "/oauth/owner/deployments/{deploymentId}/decision POST",
+        "mandatory": true,
+        "pointer": "/paths/~1oauth~1owner~1deployments~1{deploymentId}~1decision/post",
+        "source": "FCIS-OPENAPI.json"
+      },
+      {
+        "id": "HTTP-activateRuntimeDeployment",
+        "name": "/oauth/owner/deployments/{deploymentId}/activate POST",
+        "mandatory": true,
+        "pointer": "/paths/~1oauth~1owner~1deployments~1{deploymentId}~1activate/post",
+        "source": "FCIS-OPENAPI.json"
+      },
+      {
+        "id": "HTTP-readRuntimeDeploymentReceipt",
+        "name": "/oauth/owner/deployments/{deploymentId}/receipt GET",
+        "mandatory": true,
+        "pointer": "/paths/~1oauth~1owner~1deployments~1{deploymentId}~1receipt/get",
+        "source": "FCIS-OPENAPI.json"
+      },
+      {
         "id": "INIT-TRANSITION-01",
         "mandatory": true,
         "sourcePointer": "/initialization/stateMachine/0",
@@ -3724,6 +3852,20 @@
         "name": "FountainStore collection fcis.reasoning-turns"
       },
       {
+        "id": "COLLECTION-FCIS-OWNER-ADMIN-REQUESTS",
+        "mandatory": true,
+        "sourcePointer": "/persistence/logicalCollections/21",
+        "proofClass": "store-schema",
+        "name": "FountainStore collection fcis.owner-admin-requests"
+      },
+      {
+        "id": "COLLECTION-FCIS-DEPLOYMENTS",
+        "mandatory": true,
+        "sourcePointer": "/persistence/logicalCollections/22",
+        "proofClass": "store-schema",
+        "name": "FountainStore collection fcis.deployments"
+      },
+      {
         "id": "MCP-METHOD-INITIALIZE",
         "mandatory": true,
         "sourcePointer": "/capabilitySystem/mcp/methods/0",
@@ -3750,6 +3892,363 @@
         "sourcePointer": "/capabilitySystem/mcp/methods/3",
         "proofClass": "mcp-transport",
         "name": "MCP method tools/call"
+      },
+      {
+        "id": "MCP-PROFILE-RESOURCEMETADATAPATH",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/resourceMetadataPath",
+        "proofClass": "connection-discovery",
+        "name": "connection-discovery: resourceMetadataPath"
+      },
+      {
+        "id": "MCP-PROFILE-ADVERTISEDRESOURCESCOPES",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/advertisedResourceScopes",
+        "proofClass": "connection-discovery",
+        "name": "connection-discovery: advertisedResourceScopes"
+      },
+      {
+        "id": "MCP-PROFILE-AUTHENTICATIONCHALLENGESCOPE",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/authenticationChallengeScope",
+        "proofClass": "connection-discovery",
+        "name": "connection-discovery: authenticationChallengeScope"
+      },
+      {
+        "id": "MCP-PROFILE-SCHEMADISCOVERY",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/schemaDiscovery",
+        "proofClass": "connection-discovery",
+        "name": "connection-discovery: schemaDiscovery"
+      },
+      {
+        "id": "MCP-PROFILE-LEGACYSCOPETRANSITION",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/legacyScopeTransition",
+        "proofClass": "connection-discovery",
+        "name": "connection-discovery: legacyScopeTransition"
+      },
+      {
+        "id": "MCP-PROFILE-CONNECTIONMESSAGE",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage",
+        "proofClass": "connection-discovery",
+        "name": "connection-discovery: connectionMessage"
+      },
+      {
+        "id": "OWNER-ADMIN-SCENARIOID",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/ownerAdmin/scenarioId",
+        "proofClass": "owner-admin",
+        "name": "owner-admin: scenarioId"
+      },
+      {
+        "id": "OWNER-ADMIN-STATUS",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/ownerAdmin/status",
+        "proofClass": "owner-admin",
+        "name": "owner-admin: status"
+      },
+      {
+        "id": "OWNER-ADMIN-OWNERAUTHORITY",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/ownerAdmin/ownerAuthority",
+        "proofClass": "owner-admin",
+        "name": "owner-admin: ownerAuthority"
+      },
+      {
+        "id": "OWNER-ADMIN-TRANSPORT",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/ownerAdmin/transport",
+        "proofClass": "owner-admin",
+        "name": "owner-admin: transport"
+      },
+      {
+        "id": "OWNER-ADMIN-OPERATION",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/ownerAdmin/operation",
+        "proofClass": "owner-admin",
+        "name": "owner-admin: operation"
+      },
+      {
+        "id": "OWNER-ADMIN-INSPECT",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/ownerAdmin/inspect",
+        "proofClass": "owner-admin",
+        "name": "owner-admin: inspect"
+      },
+      {
+        "id": "OWNER-ADMIN-REQUEST",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/ownerAdmin/request",
+        "proofClass": "owner-admin",
+        "name": "owner-admin: request"
+      },
+      {
+        "id": "OWNER-ADMIN-REQUESTIDENTITY",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/ownerAdmin/requestIdentity",
+        "proofClass": "owner-admin",
+        "name": "owner-admin: requestIdentity"
+      },
+      {
+        "id": "OWNER-ADMIN-LIFECYCLE",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/ownerAdmin/lifecycle",
+        "proofClass": "owner-admin",
+        "name": "owner-admin: lifecycle"
+      },
+      {
+        "id": "OWNER-ADMIN-APPROVAL",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/ownerAdmin/approval",
+        "proofClass": "owner-admin",
+        "name": "owner-admin: approval"
+      },
+      {
+        "id": "OWNER-ADMIN-ATOMICITY",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/ownerAdmin/atomicity",
+        "proofClass": "owner-admin",
+        "name": "owner-admin: atomicity"
+      },
+      {
+        "id": "OWNER-ADMIN-CUSTODY",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/ownerAdmin/custody",
+        "proofClass": "owner-admin",
+        "name": "owner-admin: custody"
+      },
+      {
+        "id": "OWNER-ADMIN-RESULT",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/ownerAdmin/result",
+        "proofClass": "owner-admin",
+        "name": "owner-admin: result"
+      },
+      {
+        "id": "OWNER-ADMIN-ACCEPTANCE",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/ownerAdmin/acceptance",
+        "proofClass": "owner-admin",
+        "name": "owner-admin: acceptance"
+      },
+      {
+        "id": "OWNER-ADMIN-RESULTSBYKIND",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/ownerAdmin/resultsByKind",
+        "proofClass": "owner-admin",
+        "name": "owner-admin: resultsByKind"
+      },
+      {
+        "id": "OWNER-ADMIN-BUILDREPLACEMENT",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/ownerAdmin/buildReplacement",
+        "proofClass": "owner-admin",
+        "name": "owner-admin: buildReplacement"
+      },
+      {
+        "id": "BUILD-REVIEW-SCENARIOID",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/ownerAdmin/buildReplacement/scenarioId",
+        "proofClass": "build-review",
+        "name": "build-review: scenarioId"
+      },
+      {
+        "id": "BUILD-REVIEW-STATUS",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/ownerAdmin/buildReplacement/status",
+        "proofClass": "build-review",
+        "name": "build-review: status"
+      },
+      {
+        "id": "BUILD-REVIEW-OPERATION",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/ownerAdmin/buildReplacement/operation",
+        "proofClass": "build-review",
+        "name": "build-review: operation"
+      },
+      {
+        "id": "BUILD-REVIEW-SCOPE",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/ownerAdmin/buildReplacement/scope",
+        "proofClass": "build-review",
+        "name": "build-review: scope"
+      },
+      {
+        "id": "BUILD-REVIEW-REQUEST",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/ownerAdmin/buildReplacement/request",
+        "proofClass": "build-review",
+        "name": "build-review: request"
+      },
+      {
+        "id": "BUILD-REVIEW-REVIEW",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/ownerAdmin/buildReplacement/review",
+        "proofClass": "build-review",
+        "name": "build-review: review"
+      },
+      {
+        "id": "BUILD-REVIEW-APPLICATION",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/ownerAdmin/buildReplacement/application",
+        "proofClass": "build-review",
+        "name": "build-review: application"
+      },
+      {
+        "id": "BUILD-REVIEW-RESULT",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/ownerAdmin/buildReplacement/result",
+        "proofClass": "build-review",
+        "name": "build-review: result"
+      },
+      {
+        "id": "BUILD-REVIEW-ACCEPTANCE",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/ownerAdmin/buildReplacement/acceptance",
+        "proofClass": "build-review",
+        "name": "build-review: acceptance"
+      },
+      {
+        "id": "CONNECTION-RESULT-SCENARIOID",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/refusalResult/scenarioId",
+        "proofClass": "connection-result",
+        "name": "connection-result: scenarioId"
+      },
+      {
+        "id": "CONNECTION-RESULT-SCHEMA",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/refusalResult/schema",
+        "proofClass": "connection-result",
+        "name": "connection-result: schema"
+      },
+      {
+        "id": "CONNECTION-RESULT-TRANSPORT",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/refusalResult/transport",
+        "proofClass": "connection-result",
+        "name": "connection-result: transport"
+      },
+      {
+        "id": "CONNECTION-RESULT-CODES",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/refusalResult/codes",
+        "proofClass": "connection-result",
+        "name": "connection-result: codes"
+      },
+      {
+        "id": "CONNECTION-RESULT-AUTHORITY",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/refusalResult/authority",
+        "proofClass": "connection-result",
+        "name": "connection-result: authority"
+      },
+      {
+        "id": "CONNECTION-RESULT-PROTOCOLBOUNDARY",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/refusalResult/protocolBoundary",
+        "proofClass": "connection-result",
+        "name": "connection-result: protocolBoundary"
+      },
+      {
+        "id": "CONNECTION-RESULT-COMPATIBILITY",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/refusalResult/compatibility",
+        "proofClass": "connection-result",
+        "name": "connection-result: compatibility"
+      },
+      {
+        "id": "CONNECTION-RESULT-ACCEPTANCE",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/refusalResult/acceptance",
+        "proofClass": "connection-result",
+        "name": "connection-result: acceptance"
+      },
+      {
+        "id": "CONNECTION-REFUSAL-CAPABILITY-REFUSED",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/refusalResult/codes/capability_refused",
+        "proofClass": "connection-refusal",
+        "name": "connection-refusal: capability_refused"
+      },
+      {
+        "id": "CONNECTION-REFUSAL-SKILL-REVISION-CONFLICT",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/refusalResult/codes/skill_revision_conflict",
+        "proofClass": "connection-refusal",
+        "name": "connection-refusal: skill_revision_conflict"
+      },
+      {
+        "id": "CONNECTION-REFUSAL-SKILL-UNAVAILABLE",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/refusalResult/codes/skill_unavailable",
+        "proofClass": "connection-refusal",
+        "name": "connection-refusal: skill_unavailable"
+      },
+      {
+        "id": "CONNECTION-REFUSAL-CAPABILITY-NOT-ADMITTED",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/refusalResult/codes/capability_not_admitted",
+        "proofClass": "connection-refusal",
+        "name": "connection-refusal: capability_not_admitted"
+      },
+      {
+        "id": "CONNECTION-REFUSAL-ADMIN-POLICY-CONFLICT",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/refusalResult/codes/admin_policy_conflict",
+        "proofClass": "connection-refusal",
+        "name": "connection-refusal: admin_policy_conflict"
+      },
+      {
+        "id": "CONNECTION-REFUSAL-ADMIN-IDEMPOTENCY-CONFLICT",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/refusalResult/codes/admin_idempotency_conflict",
+        "proofClass": "connection-refusal",
+        "name": "connection-refusal: admin_idempotency_conflict"
+      },
+      {
+        "id": "CONNECTION-REFUSAL-ADMIN-REQUEST-NOT-FOUND",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/refusalResult/codes/admin_request_not_found",
+        "proofClass": "connection-refusal",
+        "name": "connection-refusal: admin_request_not_found"
+      },
+      {
+        "id": "CONNECTION-REFUSAL-ADMIN-REQUEST-CAPACITY",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/refusalResult/codes/admin_request_capacity",
+        "proofClass": "connection-refusal",
+        "name": "connection-refusal: admin_request_capacity"
+      },
+      {
+        "id": "CONNECTION-REFUSAL-DEPLOYMENT-NOT-FOUND",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/refusalResult/codes/deployment_not_found",
+        "proofClass": "connection-refusal",
+        "name": "connection-refusal: deployment_not_found"
+      },
+      {
+        "id": "CONNECTION-REFUSAL-DEPLOYMENT-CONFLICT",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/refusalResult/codes/deployment_conflict",
+        "proofClass": "connection-refusal",
+        "name": "connection-refusal: deployment_conflict"
+      },
+      {
+        "id": "CONNECTION-REFUSAL-DEPLOYMENT-RECEIPT-PENDING",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/refusalResult/codes/deployment_receipt_pending",
+        "proofClass": "connection-refusal",
+        "name": "connection-refusal: deployment_receipt_pending"
+      },
+      {
+        "id": "CONNECTION-REFUSAL-DEPLOYMENT-REFUSED",
+        "mandatory": true,
+        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/refusalResult/codes/deployment_refused",
+        "proofClass": "connection-refusal",
+        "name": "connection-refusal: deployment_refused"
       },
       {
         "id": "HOST-CONTROL-CORRELATIONID",
@@ -4221,6 +4720,13 @@
         "name": "skill-distribution: phases"
       },
       {
+        "id": "SKILL-DISTRIBUTION-OWNERCLIENTACCEPTANCE",
+        "mandatory": true,
+        "sourcePointer": "/skillAndScenarioSystem/distribution/ownerClientAcceptance",
+        "proofClass": "skill-distribution",
+        "name": "skill-distribution: ownerClientAcceptance"
+      },
+      {
         "id": "OWNER-POLICY-INITIALMODE",
         "mandatory": true,
         "sourcePointer": "/ownerAndTenancy/initialMode",
@@ -4289,6 +4795,461 @@
         "sourcePointer": "/ownerAndTenancy/billing",
         "proofClass": "owner-policy",
         "name": "owner-policy: billing"
+      },
+      {
+        "id": "OWNER-POLICY-AUTHORIZATIONSTANDARDS",
+        "mandatory": true,
+        "sourcePointer": "/ownerAndTenancy/authorizationStandards",
+        "proofClass": "owner-policy",
+        "name": "owner-policy: authorizationStandards"
+      },
+      {
+        "id": "AUTHZEN-STATUS",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/authorizationDecision/status",
+        "proofClass": "authorization-decision",
+        "name": "authorization-decision: status"
+      },
+      {
+        "id": "AUTHZEN-NORMATIVESOURCE",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/authorizationDecision/normativeSource",
+        "proofClass": "authorization-decision",
+        "name": "authorization-decision: normativeSource"
+      },
+      {
+        "id": "AUTHZEN-EDITION",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/authorizationDecision/edition",
+        "proofClass": "authorization-decision",
+        "name": "authorization-decision: edition"
+      },
+      {
+        "id": "AUTHZEN-SECTIONS",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/authorizationDecision/sections",
+        "proofClass": "authorization-decision",
+        "name": "authorization-decision: sections"
+      },
+      {
+        "id": "AUTHZEN-PEP",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/authorizationDecision/pep",
+        "proofClass": "authorization-decision",
+        "name": "authorization-decision: pep"
+      },
+      {
+        "id": "AUTHZEN-PDP",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/authorizationDecision/pdp",
+        "proofClass": "authorization-decision",
+        "name": "authorization-decision: pdp"
+      },
+      {
+        "id": "AUTHZEN-SUPPORTEDTARGET",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/authorizationDecision/supportedTarget",
+        "proofClass": "authorization-decision",
+        "name": "authorization-decision: supportedTarget"
+      },
+      {
+        "id": "AUTHZEN-NOTADVERTISED",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/authorizationDecision/notAdvertised",
+        "proofClass": "authorization-decision",
+        "name": "authorization-decision: notAdvertised"
+      },
+      {
+        "id": "AUTHZEN-OWNERADMINISTRATION",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/authorizationDecision/ownerAdministration",
+        "proofClass": "authorization-decision",
+        "name": "authorization-decision: ownerAdministration"
+      },
+      {
+        "id": "AUTHZEN-PAYMENT",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/authorizationDecision/payment",
+        "proofClass": "authorization-decision",
+        "name": "authorization-decision: payment"
+      },
+      {
+        "id": "AUTHZEN-POLICYMODEL",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/authorizationDecision/policyModel",
+        "proofClass": "authorization-decision",
+        "name": "authorization-decision: policyModel"
+      },
+      {
+        "id": "AUTHZEN-RIGHTSMODEL",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/authorizationDecision/rightsModel",
+        "proofClass": "authorization-decision",
+        "name": "authorization-decision: rightsModel"
+      },
+      {
+        "id": "AUTHZEN-EXTERNALCONNECTIONSCOPE",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/authorizationDecision/externalConnectionScope",
+        "proofClass": "authorization-decision",
+        "name": "authorization-decision: externalConnectionScope"
+      },
+      {
+        "id": "AUTHZEN-DEFAULTCAPABILITIES",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/authorizationDecision/defaultCapabilities",
+        "proofClass": "authorization-decision",
+        "name": "authorization-decision: defaultCapabilities"
+      },
+      {
+        "id": "AUTHZEN-REQUIRECURRENTPOLICY",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/authorizationDecision/requireCurrentPolicy",
+        "proofClass": "authorization-decision",
+        "name": "authorization-decision: requireCurrentPolicy"
+      },
+      {
+        "id": "AUTHZEN-UNKNOWNFIELDS",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/authorizationDecision/unknownFields",
+        "proofClass": "authorization-decision",
+        "name": "authorization-decision: unknownFields"
+      },
+      {
+        "id": "AUTHZEN-DENYSTATUS",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/authorizationDecision/denyStatus",
+        "proofClass": "authorization-decision",
+        "name": "authorization-decision: denyStatus"
+      },
+      {
+        "id": "AUTHZEN-DECISIONEVIDENCE",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/authorizationDecision/decisionEvidence",
+        "proofClass": "authorization-decision",
+        "name": "authorization-decision: decisionEvidence"
+      },
+      {
+        "id": "AUTHZEN-NOCONFORMANCECLAIM",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/authorizationDecision/noConformanceClaim",
+        "proofClass": "authorization-decision",
+        "name": "authorization-decision: noConformanceClaim"
+      },
+      {
+        "id": "AUTHZEN-PEPOAUTH",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/authorizationDecision/pepOAuth",
+        "proofClass": "authorization-decision",
+        "name": "authorization-decision: pepOAuth"
+      },
+      {
+        "id": "AUTHZEN-CONNECTIONEVALUATIONPROFILE",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/authorizationDecision/connectionEvaluationProfile",
+        "proofClass": "authorization-decision",
+        "name": "authorization-decision: connectionEvaluationProfile"
+      },
+      {
+        "id": "MACHINE-RENEWAL-SCENARIOID",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/hosts/machineGrantRenewal/scenarioId",
+        "proofClass": "machine-renewal",
+        "name": "machine-renewal: scenarioId"
+      },
+      {
+        "id": "MACHINE-RENEWAL-STATUS",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/hosts/machineGrantRenewal/status",
+        "proofClass": "machine-renewal",
+        "name": "machine-renewal: status"
+      },
+      {
+        "id": "MACHINE-RENEWAL-OPERATIONID",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/hosts/machineGrantRenewal/operationId",
+        "proofClass": "machine-renewal",
+        "name": "machine-renewal: operationId"
+      },
+      {
+        "id": "MACHINE-RENEWAL-OWNERCEILING",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/hosts/machineGrantRenewal/ownerCeiling",
+        "proofClass": "machine-renewal",
+        "name": "machine-renewal: ownerCeiling"
+      },
+      {
+        "id": "MACHINE-RENEWAL-MAXIMUMLEASEMILLISECONDS",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/hosts/machineGrantRenewal/maximumLeaseMilliseconds",
+        "proofClass": "machine-renewal",
+        "name": "machine-renewal: maximumLeaseMilliseconds"
+      },
+      {
+        "id": "MACHINE-RENEWAL-PROOFFRESHNESSMILLISECONDS",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/hosts/machineGrantRenewal/proofFreshnessMilliseconds",
+        "proofClass": "machine-renewal",
+        "name": "machine-renewal: proofFreshnessMilliseconds"
+      },
+      {
+        "id": "MACHINE-RENEWAL-REQUESTTRANSCRIPT",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/hosts/machineGrantRenewal/requestTranscript",
+        "proofClass": "machine-renewal",
+        "name": "machine-renewal: requestTranscript"
+      },
+      {
+        "id": "MACHINE-RENEWAL-AUTHORITY",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/hosts/machineGrantRenewal/authority",
+        "proofClass": "machine-renewal",
+        "name": "machine-renewal: authority"
+      },
+      {
+        "id": "MACHINE-RENEWAL-TRANSITION",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/hosts/machineGrantRenewal/transition",
+        "proofClass": "machine-renewal",
+        "name": "machine-renewal: transition"
+      },
+      {
+        "id": "MACHINE-RENEWAL-RECEIPTTRANSCRIPT",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/hosts/machineGrantRenewal/receiptTranscript",
+        "proofClass": "machine-renewal",
+        "name": "machine-renewal: receiptTranscript"
+      },
+      {
+        "id": "MACHINE-RENEWAL-ATOMICITY",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/hosts/machineGrantRenewal/atomicity",
+        "proofClass": "machine-renewal",
+        "name": "machine-renewal: atomicity"
+      },
+      {
+        "id": "MACHINE-RENEWAL-REPLAY",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/hosts/machineGrantRenewal/replay",
+        "proofClass": "machine-renewal",
+        "name": "machine-renewal: replay"
+      },
+      {
+        "id": "MACHINE-RENEWAL-HOSTIMPORT",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/hosts/machineGrantRenewal/hostImport",
+        "proofClass": "machine-renewal",
+        "name": "machine-renewal: hostImport"
+      },
+      {
+        "id": "MACHINE-RENEWAL-SUPERVISION",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/hosts/machineGrantRenewal/supervision",
+        "proofClass": "machine-renewal",
+        "name": "machine-renewal: supervision"
+      },
+      {
+        "id": "MACHINE-RENEWAL-INDEPENDENTINSTRUMENTS",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/hosts/machineGrantRenewal/independentInstruments",
+        "proofClass": "machine-renewal",
+        "name": "machine-renewal: independentInstruments"
+      },
+      {
+        "id": "MACHINE-RENEWAL-ACCEPTANCE",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/hosts/machineGrantRenewal/acceptance",
+        "proofClass": "machine-renewal",
+        "name": "machine-renewal: acceptance"
+      },
+      {
+        "id": "RUNTIME-DEPLOYMENT-SCENARIOID",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/runtimeDeployment/scenarioId",
+        "proofClass": "runtime-deployment",
+        "name": "runtime-deployment: scenarioId"
+      },
+      {
+        "id": "RUNTIME-DEPLOYMENT-STATUS",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/runtimeDeployment/status",
+        "proofClass": "runtime-deployment",
+        "name": "runtime-deployment: status"
+      },
+      {
+        "id": "RUNTIME-DEPLOYMENT-OPERATIONIDS",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/runtimeDeployment/operationIds",
+        "proofClass": "runtime-deployment",
+        "name": "runtime-deployment: operationIds"
+      },
+      {
+        "id": "RUNTIME-DEPLOYMENT-AUTHORITY",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/runtimeDeployment/authority",
+        "proofClass": "runtime-deployment",
+        "name": "runtime-deployment: authority"
+      },
+      {
+        "id": "RUNTIME-DEPLOYMENT-MANIFEST",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/runtimeDeployment/manifest",
+        "proofClass": "runtime-deployment",
+        "name": "runtime-deployment: manifest"
+      },
+      {
+        "id": "RUNTIME-DEPLOYMENT-APPROVAL",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/runtimeDeployment/approval",
+        "proofClass": "runtime-deployment",
+        "name": "runtime-deployment: approval"
+      },
+      {
+        "id": "RUNTIME-DEPLOYMENT-STATEFENCE",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/runtimeDeployment/stateFence",
+        "proofClass": "runtime-deployment",
+        "name": "runtime-deployment: stateFence"
+      },
+      {
+        "id": "RUNTIME-DEPLOYMENT-EXECUTOR",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/runtimeDeployment/executor",
+        "proofClass": "runtime-deployment",
+        "name": "runtime-deployment: executor"
+      },
+      {
+        "id": "RUNTIME-DEPLOYMENT-TRANSITIONS",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/runtimeDeployment/transitions",
+        "proofClass": "runtime-deployment",
+        "name": "runtime-deployment: transitions"
+      },
+      {
+        "id": "RUNTIME-DEPLOYMENT-CUSTODY",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/runtimeDeployment/custody",
+        "proofClass": "runtime-deployment",
+        "name": "runtime-deployment: custody"
+      },
+      {
+        "id": "RUNTIME-DEPLOYMENT-REPLAY",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/runtimeDeployment/replay",
+        "proofClass": "runtime-deployment",
+        "name": "runtime-deployment: replay"
+      },
+      {
+        "id": "RUNTIME-DEPLOYMENT-VERIFICATION",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/runtimeDeployment/verification",
+        "proofClass": "runtime-deployment",
+        "name": "runtime-deployment: verification"
+      },
+      {
+        "id": "RUNTIME-DEPLOYMENT-ROLLBACK",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/runtimeDeployment/rollback",
+        "proofClass": "runtime-deployment",
+        "name": "runtime-deployment: rollback"
+      },
+      {
+        "id": "RUNTIME-DEPLOYMENT-PROJECTION",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/runtimeDeployment/projection",
+        "proofClass": "runtime-deployment",
+        "name": "runtime-deployment: projection"
+      },
+      {
+        "id": "RUNTIME-DEPLOYMENT-ACCEPTANCE",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/runtimeDeployment/acceptance",
+        "proofClass": "runtime-deployment",
+        "name": "runtime-deployment: acceptance"
+      },
+      {
+        "id": "DEPLOYMENT-HANDOFF-EXTERNALTOOL",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/runtimeDeployment/projection/externalTool",
+        "proofClass": "deployment-handoff",
+        "name": "deployment-handoff: externalTool"
+      },
+      {
+        "id": "DEPLOYMENT-HANDOFF-EXTERNALSCOPE",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/runtimeDeployment/projection/externalScope",
+        "proofClass": "deployment-handoff",
+        "name": "deployment-handoff: externalScope"
+      },
+      {
+        "id": "DEPLOYMENT-HANDOFF-STATUS",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/runtimeDeployment/projection/status",
+        "proofClass": "deployment-handoff",
+        "name": "deployment-handoff: status"
+      },
+      {
+        "id": "DEPLOYMENT-HANDOFF-MESSAGEKINDS",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/runtimeDeployment/projection/messageKinds",
+        "proofClass": "deployment-handoff",
+        "name": "deployment-handoff: messageKinds"
+      },
+      {
+        "id": "DEPLOYMENT-HANDOFF-BOUNDARY",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/runtimeDeployment/projection/boundary",
+        "proofClass": "deployment-handoff",
+        "name": "deployment-handoff: boundary"
+      },
+      {
+        "id": "DEPLOYMENT-HANDOFF-BINDING",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/runtimeDeployment/projection/binding",
+        "proofClass": "deployment-handoff",
+        "name": "deployment-handoff: binding"
+      },
+      {
+        "id": "DEPLOYMENT-HANDOFF-ADMISSION",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/runtimeDeployment/projection/admission",
+        "proofClass": "deployment-handoff",
+        "name": "deployment-handoff: admission"
+      },
+      {
+        "id": "DEPLOYMENT-HANDOFF-HANDOFF",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/runtimeDeployment/projection/handoff",
+        "proofClass": "deployment-handoff",
+        "name": "deployment-handoff: handoff"
+      },
+      {
+        "id": "DEPLOYMENT-HANDOFF-ACCEPTANCE",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/runtimeDeployment/projection/acceptance",
+        "proofClass": "deployment-handoff",
+        "name": "deployment-handoff: acceptance"
+      },
+      {
+        "id": "DEPLOYMENT-MESSAGE-DEPLOYMENT-PREPARE",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/runtimeDeployment/projection/messageKinds/deployment.prepare",
+        "proofClass": "deployment-message",
+        "name": "deployment-message: deployment.prepare"
+      },
+      {
+        "id": "DEPLOYMENT-MESSAGE-DEPLOYMENT-INSPECT",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/runtimeDeployment/projection/messageKinds/deployment.inspect",
+        "proofClass": "deployment-message",
+        "name": "deployment-message: deployment.inspect"
+      },
+      {
+        "id": "DEPLOYMENT-MESSAGE-DEPLOYMENT-RECEIPT",
+        "mandatory": true,
+        "sourcePointer": "/authorityAndIdentity/runtimeDeployment/projection/messageKinds/deployment.receipt",
+        "proofClass": "deployment-message",
+        "name": "deployment-message: deployment.receipt"
       },
       {
         "id": "BOOTSTRAP-ALGORITHM",
@@ -4473,6 +5434,62 @@
         "name": "learning-refusal: privacy-or-scope"
       },
       {
+        "id": "LEARN-CYCLE-EPISODE-CLOSURE",
+        "mandatory": true,
+        "sourcePointer": "/skillAndScenarioSystem/learningAcceptance/continuousBehavior/0",
+        "proofClass": "learning-cycle",
+        "name": "learning-cycle: episode-closure"
+      },
+      {
+        "id": "LEARN-CYCLE-DEFAULT-ASSESSMENT",
+        "mandatory": true,
+        "sourcePointer": "/skillAndScenarioSystem/learningAcceptance/continuousBehavior/1",
+        "proofClass": "learning-cycle",
+        "name": "learning-cycle: default-assessment"
+      },
+      {
+        "id": "LEARN-CYCLE-DOMAIN-INDEPENDENCE",
+        "mandatory": true,
+        "sourcePointer": "/skillAndScenarioSystem/learningAcceptance/continuousBehavior/2",
+        "proofClass": "learning-cycle",
+        "name": "learning-cycle: domain-independence"
+      },
+      {
+        "id": "LEARN-CYCLE-POLYPHONIC-REFLECTION",
+        "mandatory": true,
+        "sourcePointer": "/skillAndScenarioSystem/learningAcceptance/continuousBehavior/3",
+        "proofClass": "learning-cycle",
+        "name": "learning-cycle: polyphonic-reflection"
+      },
+      {
+        "id": "LEARN-CYCLE-DURABLE-DISPOSITION",
+        "mandatory": true,
+        "sourcePointer": "/skillAndScenarioSystem/learningAcceptance/continuousBehavior/4",
+        "proofClass": "learning-cycle",
+        "name": "learning-cycle: durable-disposition"
+      },
+      {
+        "id": "LEARN-CYCLE-PROPOSAL-BEFORE-PROMOTION",
+        "mandatory": true,
+        "sourcePointer": "/skillAndScenarioSystem/learningAcceptance/continuousBehavior/5",
+        "proofClass": "learning-cycle",
+        "name": "learning-cycle: proposal-before-promotion"
+      },
+      {
+        "id": "LEARN-CYCLE-NEXT-ATTEMPT-CONSUMPTION",
+        "mandatory": true,
+        "sourcePointer": "/skillAndScenarioSystem/learningAcceptance/continuousBehavior/6",
+        "proofClass": "learning-cycle",
+        "name": "learning-cycle: next-attempt-consumption"
+      },
+      {
+        "id": "LEARN-CYCLE-GENERAL-ACCEPTANCE",
+        "mandatory": true,
+        "sourcePointer": "/skillAndScenarioSystem/learningAcceptance/continuousBehavior/7",
+        "proofClass": "learning-cycle",
+        "name": "learning-cycle: general-acceptance"
+      },
+      {
         "id": "CHAT-REQ-OWNER-HISTORY",
         "mandatory": true,
         "sourcePointer": "/reasoningAndConversationSystem/requirements/0",
@@ -4618,951 +5635,6 @@
         "sourcePointer": "/reasoningAndConversationSystem/refusals/5",
         "proofClass": "chat-refusal",
         "name": "chat-refusal: stale-domain-context"
-      },
-      {
-        "id": "HTTP-listOwnedActiveSkills",
-        "name": "/oauth/skills/owned GET",
-        "mandatory": true,
-        "pointer": "/paths/~1oauth~1skills~1owned/get",
-        "source": "FCIS-OPENAPI.json"
-      },
-      {
-        "id": "HTTP-readOwnedActiveSkill",
-        "name": "/oauth/skills/owned/{skillName} GET",
-        "mandatory": true,
-        "pointer": "/paths/~1oauth~1skills~1owned~1{skillName}/get",
-        "source": "FCIS-OPENAPI.json"
-      },
-      {
-        "id": "HTTP-readOwnedActiveSkillRelease",
-        "name": "/oauth/skills/owned/{skillName}/releases/{releaseId} GET",
-        "mandatory": true,
-        "pointer": "/paths/~1oauth~1skills~1owned~1{skillName}~1releases~1{releaseId}/get",
-        "source": "FCIS-OPENAPI.json"
-      },
-      {
-        "id": "SKILL-DISTRIBUTION-OWNERCLIENTACCEPTANCE",
-        "mandatory": true,
-        "sourcePointer": "/skillAndScenarioSystem/distribution/ownerClientAcceptance",
-        "proofClass": "skill-distribution",
-        "name": "skill-distribution: ownerClientAcceptance"
-      },
-      {
-        "id": "HTTP-invokeOwnedSkillMCPProtocol",
-        "name": "/oauth/skills POST",
-        "mandatory": true,
-        "pointer": "/paths/~1oauth~1skills/post",
-        "source": "FCIS-OPENAPI.json"
-      },
-      {
-        "id": "HTTP-readOwnerVoiceComposition",
-        "name": "/oauth/owner/conversations/{conversationId}/voices GET",
-        "mandatory": true,
-        "pointer": "/paths/~1oauth~1owner~1conversations~1{conversationId}~1voices/get",
-        "source": "FCIS-OPENAPI.json"
-      },
-      {
-        "id": "HTTP-arrangeOwnerVoices",
-        "name": "/oauth/owner/conversations/{conversationId}/voices POST",
-        "mandatory": true,
-        "pointer": "/paths/~1oauth~1owner~1conversations~1{conversationId}~1voices/post",
-        "source": "FCIS-OPENAPI.json"
-      },
-      {
-        "id": "HTTP-decideOwnerVoiceAdmission",
-        "name": "/oauth/owner/conversations/{conversationId}/voices/admissions POST",
-        "mandatory": true,
-        "pointer": "/paths/~1oauth~1owner~1conversations~1{conversationId}~1voices~1admissions/post",
-        "source": "FCIS-OPENAPI.json"
-      },
-      {
-        "id": "LEARN-CYCLE-EPISODE-CLOSURE",
-        "mandatory": true,
-        "sourcePointer": "/skillAndScenarioSystem/learningAcceptance/continuousBehavior/0",
-        "proofClass": "learning-cycle",
-        "name": "learning-cycle: episode-closure"
-      },
-      {
-        "id": "LEARN-CYCLE-DEFAULT-ASSESSMENT",
-        "mandatory": true,
-        "sourcePointer": "/skillAndScenarioSystem/learningAcceptance/continuousBehavior/1",
-        "proofClass": "learning-cycle",
-        "name": "learning-cycle: default-assessment"
-      },
-      {
-        "id": "LEARN-CYCLE-DOMAIN-INDEPENDENCE",
-        "mandatory": true,
-        "sourcePointer": "/skillAndScenarioSystem/learningAcceptance/continuousBehavior/2",
-        "proofClass": "learning-cycle",
-        "name": "learning-cycle: domain-independence"
-      },
-      {
-        "id": "LEARN-CYCLE-POLYPHONIC-REFLECTION",
-        "mandatory": true,
-        "sourcePointer": "/skillAndScenarioSystem/learningAcceptance/continuousBehavior/3",
-        "proofClass": "learning-cycle",
-        "name": "learning-cycle: polyphonic-reflection"
-      },
-      {
-        "id": "LEARN-CYCLE-DURABLE-DISPOSITION",
-        "mandatory": true,
-        "sourcePointer": "/skillAndScenarioSystem/learningAcceptance/continuousBehavior/4",
-        "proofClass": "learning-cycle",
-        "name": "learning-cycle: durable-disposition"
-      },
-      {
-        "id": "LEARN-CYCLE-PROPOSAL-BEFORE-PROMOTION",
-        "mandatory": true,
-        "sourcePointer": "/skillAndScenarioSystem/learningAcceptance/continuousBehavior/5",
-        "proofClass": "learning-cycle",
-        "name": "learning-cycle: proposal-before-promotion"
-      },
-      {
-        "id": "LEARN-CYCLE-NEXT-ATTEMPT-CONSUMPTION",
-        "mandatory": true,
-        "sourcePointer": "/skillAndScenarioSystem/learningAcceptance/continuousBehavior/6",
-        "proofClass": "learning-cycle",
-        "name": "learning-cycle: next-attempt-consumption"
-      },
-      {
-        "id": "LEARN-CYCLE-GENERAL-ACCEPTANCE",
-        "mandatory": true,
-        "sourcePointer": "/skillAndScenarioSystem/learningAcceptance/continuousBehavior/7",
-        "proofClass": "learning-cycle",
-        "name": "learning-cycle: general-acceptance"
-      },
-      {
-        "id": "HTTP-decideOwnerConnectionPolicy",
-        "name": "/oauth/owner/grants POST",
-        "mandatory": true,
-        "pointer": "/paths/~1oauth~1owner~1grants/post",
-        "source": "FCIS-OPENAPI.json"
-      },
-      {
-        "id": "HTTP-evaluateAuthZENAccess",
-        "name": "/access/v1/evaluation POST",
-        "mandatory": true,
-        "pointer": "/paths/~1access~1v1~1evaluation/post",
-        "source": "FCIS-OPENAPI.json"
-      },
-      {
-        "id": "HTTP-readAuthZENMetadata",
-        "name": "/.well-known/authzen-configuration GET",
-        "mandatory": true,
-        "pointer": "/paths/~1.well-known~1authzen-configuration/get",
-        "source": "FCIS-OPENAPI.json"
-      },
-      {
-        "id": "OWNER-POLICY-AUTHORIZATIONSTANDARDS",
-        "mandatory": true,
-        "sourcePointer": "/ownerAndTenancy/authorizationStandards",
-        "proofClass": "owner-policy",
-        "name": "owner-policy: authorizationStandards"
-      },
-      {
-        "id": "AUTHZEN-STATUS",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/authorizationDecision/status",
-        "proofClass": "authorization-decision",
-        "name": "authorization-decision: status"
-      },
-      {
-        "id": "AUTHZEN-NORMATIVESOURCE",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/authorizationDecision/normativeSource",
-        "proofClass": "authorization-decision",
-        "name": "authorization-decision: normativeSource"
-      },
-      {
-        "id": "AUTHZEN-EDITION",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/authorizationDecision/edition",
-        "proofClass": "authorization-decision",
-        "name": "authorization-decision: edition"
-      },
-      {
-        "id": "AUTHZEN-SECTIONS",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/authorizationDecision/sections",
-        "proofClass": "authorization-decision",
-        "name": "authorization-decision: sections"
-      },
-      {
-        "id": "AUTHZEN-PEP",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/authorizationDecision/pep",
-        "proofClass": "authorization-decision",
-        "name": "authorization-decision: pep"
-      },
-      {
-        "id": "AUTHZEN-PDP",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/authorizationDecision/pdp",
-        "proofClass": "authorization-decision",
-        "name": "authorization-decision: pdp"
-      },
-      {
-        "id": "AUTHZEN-SUPPORTEDTARGET",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/authorizationDecision/supportedTarget",
-        "proofClass": "authorization-decision",
-        "name": "authorization-decision: supportedTarget"
-      },
-      {
-        "id": "AUTHZEN-NOTADVERTISED",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/authorizationDecision/notAdvertised",
-        "proofClass": "authorization-decision",
-        "name": "authorization-decision: notAdvertised"
-      },
-      {
-        "id": "AUTHZEN-OWNERADMINISTRATION",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/authorizationDecision/ownerAdministration",
-        "proofClass": "authorization-decision",
-        "name": "authorization-decision: ownerAdministration"
-      },
-      {
-        "id": "AUTHZEN-PAYMENT",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/authorizationDecision/payment",
-        "proofClass": "authorization-decision",
-        "name": "authorization-decision: payment"
-      },
-      {
-        "id": "AUTHZEN-POLICYMODEL",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/authorizationDecision/policyModel",
-        "proofClass": "authorization-decision",
-        "name": "authorization-decision: policyModel"
-      },
-      {
-        "id": "AUTHZEN-RIGHTSMODEL",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/authorizationDecision/rightsModel",
-        "proofClass": "authorization-decision",
-        "name": "authorization-decision: rightsModel"
-      },
-      {
-        "id": "AUTHZEN-EXTERNALCONNECTIONSCOPE",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/authorizationDecision/externalConnectionScope",
-        "proofClass": "authorization-decision",
-        "name": "authorization-decision: externalConnectionScope"
-      },
-      {
-        "id": "AUTHZEN-DEFAULTCAPABILITIES",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/authorizationDecision/defaultCapabilities",
-        "proofClass": "authorization-decision",
-        "name": "authorization-decision: defaultCapabilities"
-      },
-      {
-        "id": "AUTHZEN-REQUIRECURRENTPOLICY",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/authorizationDecision/requireCurrentPolicy",
-        "proofClass": "authorization-decision",
-        "name": "authorization-decision: requireCurrentPolicy"
-      },
-      {
-        "id": "AUTHZEN-UNKNOWNFIELDS",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/authorizationDecision/unknownFields",
-        "proofClass": "authorization-decision",
-        "name": "authorization-decision: unknownFields"
-      },
-      {
-        "id": "AUTHZEN-DENYSTATUS",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/authorizationDecision/denyStatus",
-        "proofClass": "authorization-decision",
-        "name": "authorization-decision: denyStatus"
-      },
-      {
-        "id": "AUTHZEN-DECISIONEVIDENCE",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/authorizationDecision/decisionEvidence",
-        "proofClass": "authorization-decision",
-        "name": "authorization-decision: decisionEvidence"
-      },
-      {
-        "id": "AUTHZEN-NOCONFORMANCECLAIM",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/authorizationDecision/noConformanceClaim",
-        "proofClass": "authorization-decision",
-        "name": "authorization-decision: noConformanceClaim"
-      },
-      {
-        "id": "AUTHZEN-PEPOAUTH",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/authorizationDecision/pepOAuth",
-        "proofClass": "authorization-decision",
-        "name": "authorization-decision: pepOAuth"
-      },
-      {
-        "id": "AUTHZEN-CONNECTIONEVALUATIONPROFILE",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/authorizationDecision/connectionEvaluationProfile",
-        "proofClass": "authorization-decision",
-        "name": "authorization-decision: connectionEvaluationProfile"
-      },
-      {
-        "id": "HTTP-discoverMCPConnectionResource",
-        "name": "/.well-known/oauth-protected-resource/mcp GET",
-        "mandatory": true,
-        "pointer": "/paths/~1.well-known~1oauth-protected-resource~1mcp/get",
-        "source": "FCIS-OPENAPI.json"
-      },
-      {
-        "id": "MCP-PROFILE-RESOURCEMETADATAPATH",
-        "mandatory": true,
-        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/resourceMetadataPath",
-        "proofClass": "connection-discovery",
-        "name": "connection-discovery: resourceMetadataPath"
-      },
-      {
-        "id": "MCP-PROFILE-ADVERTISEDRESOURCESCOPES",
-        "mandatory": true,
-        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/advertisedResourceScopes",
-        "proofClass": "connection-discovery",
-        "name": "connection-discovery: advertisedResourceScopes"
-      },
-      {
-        "id": "MCP-PROFILE-AUTHENTICATIONCHALLENGESCOPE",
-        "mandatory": true,
-        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/authenticationChallengeScope",
-        "proofClass": "connection-discovery",
-        "name": "connection-discovery: authenticationChallengeScope"
-      },
-      {
-        "id": "MCP-PROFILE-SCHEMADISCOVERY",
-        "mandatory": true,
-        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/schemaDiscovery",
-        "proofClass": "connection-discovery",
-        "name": "connection-discovery: schemaDiscovery"
-      },
-      {
-        "id": "MCP-PROFILE-LEGACYSCOPETRANSITION",
-        "mandatory": true,
-        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/legacyScopeTransition",
-        "proofClass": "connection-discovery",
-        "name": "connection-discovery: legacyScopeTransition"
-      },
-      {
-        "id": "MCP-PROFILE-CONNECTIONMESSAGE",
-        "mandatory": true,
-        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage",
-        "proofClass": "connection-discovery",
-        "name": "connection-discovery: connectionMessage"
-      },
-      {
-        "id": "HTTP-readOwnerAdminRequest",
-        "name": "/oauth/owner/admin/requests/{requestId} GET",
-        "mandatory": true,
-        "pointer": "/paths/~1oauth~1owner~1admin~1requests~1{requestId}/get",
-        "source": "FCIS-OPENAPI.json"
-      },
-      {
-        "id": "HTTP-decideOwnerAdminRequest",
-        "name": "/oauth/owner/admin/requests/{requestId}/decision POST",
-        "mandatory": true,
-        "pointer": "/paths/~1oauth~1owner~1admin~1requests~1{requestId}~1decision/post",
-        "source": "FCIS-OPENAPI.json"
-      },
-      {
-        "id": "COLLECTION-FCIS-OWNER-ADMIN-REQUESTS",
-        "mandatory": true,
-        "sourcePointer": "/persistence/logicalCollections/21",
-        "proofClass": "store-schema",
-        "name": "FountainStore collection fcis.owner-admin-requests"
-      },
-      {
-        "id": "OWNER-ADMIN-SCENARIOID",
-        "mandatory": true,
-        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/ownerAdmin/scenarioId",
-        "proofClass": "owner-admin",
-        "name": "owner-admin: scenarioId"
-      },
-      {
-        "id": "OWNER-ADMIN-STATUS",
-        "mandatory": true,
-        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/ownerAdmin/status",
-        "proofClass": "owner-admin",
-        "name": "owner-admin: status"
-      },
-      {
-        "id": "OWNER-ADMIN-OWNERAUTHORITY",
-        "mandatory": true,
-        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/ownerAdmin/ownerAuthority",
-        "proofClass": "owner-admin",
-        "name": "owner-admin: ownerAuthority"
-      },
-      {
-        "id": "OWNER-ADMIN-TRANSPORT",
-        "mandatory": true,
-        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/ownerAdmin/transport",
-        "proofClass": "owner-admin",
-        "name": "owner-admin: transport"
-      },
-      {
-        "id": "OWNER-ADMIN-OPERATION",
-        "mandatory": true,
-        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/ownerAdmin/operation",
-        "proofClass": "owner-admin",
-        "name": "owner-admin: operation"
-      },
-      {
-        "id": "OWNER-ADMIN-INSPECT",
-        "mandatory": true,
-        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/ownerAdmin/inspect",
-        "proofClass": "owner-admin",
-        "name": "owner-admin: inspect"
-      },
-      {
-        "id": "OWNER-ADMIN-REQUEST",
-        "mandatory": true,
-        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/ownerAdmin/request",
-        "proofClass": "owner-admin",
-        "name": "owner-admin: request"
-      },
-      {
-        "id": "OWNER-ADMIN-REQUESTIDENTITY",
-        "mandatory": true,
-        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/ownerAdmin/requestIdentity",
-        "proofClass": "owner-admin",
-        "name": "owner-admin: requestIdentity"
-      },
-      {
-        "id": "OWNER-ADMIN-LIFECYCLE",
-        "mandatory": true,
-        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/ownerAdmin/lifecycle",
-        "proofClass": "owner-admin",
-        "name": "owner-admin: lifecycle"
-      },
-      {
-        "id": "OWNER-ADMIN-APPROVAL",
-        "mandatory": true,
-        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/ownerAdmin/approval",
-        "proofClass": "owner-admin",
-        "name": "owner-admin: approval"
-      },
-      {
-        "id": "OWNER-ADMIN-ATOMICITY",
-        "mandatory": true,
-        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/ownerAdmin/atomicity",
-        "proofClass": "owner-admin",
-        "name": "owner-admin: atomicity"
-      },
-      {
-        "id": "OWNER-ADMIN-CUSTODY",
-        "mandatory": true,
-        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/ownerAdmin/custody",
-        "proofClass": "owner-admin",
-        "name": "owner-admin: custody"
-      },
-      {
-        "id": "OWNER-ADMIN-RESULT",
-        "mandatory": true,
-        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/ownerAdmin/result",
-        "proofClass": "owner-admin",
-        "name": "owner-admin: result"
-      },
-      {
-        "id": "OWNER-ADMIN-ACCEPTANCE",
-        "mandatory": true,
-        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/ownerAdmin/acceptance",
-        "proofClass": "owner-admin",
-        "name": "owner-admin: acceptance"
-      },
-      {
-        "id": "OWNER-ADMIN-RESULTSBYKIND",
-        "mandatory": true,
-        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/ownerAdmin/resultsByKind",
-        "proofClass": "owner-admin",
-        "name": "owner-admin: resultsByKind"
-      },
-      {
-        "id": "MACHINE-RENEWAL-SCENARIOID",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/hosts/machineGrantRenewal/scenarioId",
-        "proofClass": "machine-renewal",
-        "name": "machine-renewal: scenarioId"
-      },
-      {
-        "id": "MACHINE-RENEWAL-STATUS",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/hosts/machineGrantRenewal/status",
-        "proofClass": "machine-renewal",
-        "name": "machine-renewal: status"
-      },
-      {
-        "id": "MACHINE-RENEWAL-OPERATIONID",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/hosts/machineGrantRenewal/operationId",
-        "proofClass": "machine-renewal",
-        "name": "machine-renewal: operationId"
-      },
-      {
-        "id": "MACHINE-RENEWAL-OWNERCEILING",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/hosts/machineGrantRenewal/ownerCeiling",
-        "proofClass": "machine-renewal",
-        "name": "machine-renewal: ownerCeiling"
-      },
-      {
-        "id": "MACHINE-RENEWAL-MAXIMUMLEASEMILLISECONDS",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/hosts/machineGrantRenewal/maximumLeaseMilliseconds",
-        "proofClass": "machine-renewal",
-        "name": "machine-renewal: maximumLeaseMilliseconds"
-      },
-      {
-        "id": "MACHINE-RENEWAL-PROOFFRESHNESSMILLISECONDS",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/hosts/machineGrantRenewal/proofFreshnessMilliseconds",
-        "proofClass": "machine-renewal",
-        "name": "machine-renewal: proofFreshnessMilliseconds"
-      },
-      {
-        "id": "MACHINE-RENEWAL-REQUESTTRANSCRIPT",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/hosts/machineGrantRenewal/requestTranscript",
-        "proofClass": "machine-renewal",
-        "name": "machine-renewal: requestTranscript"
-      },
-      {
-        "id": "MACHINE-RENEWAL-AUTHORITY",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/hosts/machineGrantRenewal/authority",
-        "proofClass": "machine-renewal",
-        "name": "machine-renewal: authority"
-      },
-      {
-        "id": "MACHINE-RENEWAL-TRANSITION",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/hosts/machineGrantRenewal/transition",
-        "proofClass": "machine-renewal",
-        "name": "machine-renewal: transition"
-      },
-      {
-        "id": "MACHINE-RENEWAL-RECEIPTTRANSCRIPT",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/hosts/machineGrantRenewal/receiptTranscript",
-        "proofClass": "machine-renewal",
-        "name": "machine-renewal: receiptTranscript"
-      },
-      {
-        "id": "MACHINE-RENEWAL-ATOMICITY",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/hosts/machineGrantRenewal/atomicity",
-        "proofClass": "machine-renewal",
-        "name": "machine-renewal: atomicity"
-      },
-      {
-        "id": "MACHINE-RENEWAL-REPLAY",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/hosts/machineGrantRenewal/replay",
-        "proofClass": "machine-renewal",
-        "name": "machine-renewal: replay"
-      },
-      {
-        "id": "MACHINE-RENEWAL-HOSTIMPORT",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/hosts/machineGrantRenewal/hostImport",
-        "proofClass": "machine-renewal",
-        "name": "machine-renewal: hostImport"
-      },
-      {
-        "id": "MACHINE-RENEWAL-SUPERVISION",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/hosts/machineGrantRenewal/supervision",
-        "proofClass": "machine-renewal",
-        "name": "machine-renewal: supervision"
-      },
-      {
-        "id": "MACHINE-RENEWAL-INDEPENDENTINSTRUMENTS",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/hosts/machineGrantRenewal/independentInstruments",
-        "proofClass": "machine-renewal",
-        "name": "machine-renewal: independentInstruments"
-      },
-      {
-        "id": "MACHINE-RENEWAL-ACCEPTANCE",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/hosts/machineGrantRenewal/acceptance",
-        "proofClass": "machine-renewal",
-        "name": "machine-renewal: acceptance"
-      },
-      {
-        "id": "HTTP-prepareRuntimeDeployment",
-        "name": "/oauth/owner/deployments POST",
-        "mandatory": true,
-        "pointer": "/paths/~1oauth~1owner~1deployments/post",
-        "source": "FCIS-OPENAPI.json"
-      },
-      {
-        "id": "HTTP-readRuntimeDeployment",
-        "name": "/oauth/owner/deployments/{deploymentId} GET",
-        "mandatory": true,
-        "pointer": "/paths/~1oauth~1owner~1deployments~1{deploymentId}/get",
-        "source": "FCIS-OPENAPI.json"
-      },
-      {
-        "id": "HTTP-decideRuntimeDeployment",
-        "name": "/oauth/owner/deployments/{deploymentId}/decision POST",
-        "mandatory": true,
-        "pointer": "/paths/~1oauth~1owner~1deployments~1{deploymentId}~1decision/post",
-        "source": "FCIS-OPENAPI.json"
-      },
-      {
-        "id": "HTTP-activateRuntimeDeployment",
-        "name": "/oauth/owner/deployments/{deploymentId}/activate POST",
-        "mandatory": true,
-        "pointer": "/paths/~1oauth~1owner~1deployments~1{deploymentId}~1activate/post",
-        "source": "FCIS-OPENAPI.json"
-      },
-      {
-        "id": "HTTP-readRuntimeDeploymentReceipt",
-        "name": "/oauth/owner/deployments/{deploymentId}/receipt GET",
-        "mandatory": true,
-        "pointer": "/paths/~1oauth~1owner~1deployments~1{deploymentId}~1receipt/get",
-        "source": "FCIS-OPENAPI.json"
-      },
-      {
-        "id": "COLLECTION-FCIS-DEPLOYMENTS",
-        "mandatory": true,
-        "sourcePointer": "/persistence/logicalCollections/22",
-        "proofClass": "store-schema",
-        "name": "FountainStore collection fcis.deployments"
-      },
-      {
-        "id": "RUNTIME-DEPLOYMENT-SCENARIOID",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/runtimeDeployment/scenarioId",
-        "proofClass": "runtime-deployment",
-        "name": "runtime-deployment: scenarioId"
-      },
-      {
-        "id": "RUNTIME-DEPLOYMENT-STATUS",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/runtimeDeployment/status",
-        "proofClass": "runtime-deployment",
-        "name": "runtime-deployment: status"
-      },
-      {
-        "id": "RUNTIME-DEPLOYMENT-OPERATIONIDS",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/runtimeDeployment/operationIds",
-        "proofClass": "runtime-deployment",
-        "name": "runtime-deployment: operationIds"
-      },
-      {
-        "id": "RUNTIME-DEPLOYMENT-AUTHORITY",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/runtimeDeployment/authority",
-        "proofClass": "runtime-deployment",
-        "name": "runtime-deployment: authority"
-      },
-      {
-        "id": "RUNTIME-DEPLOYMENT-MANIFEST",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/runtimeDeployment/manifest",
-        "proofClass": "runtime-deployment",
-        "name": "runtime-deployment: manifest"
-      },
-      {
-        "id": "RUNTIME-DEPLOYMENT-APPROVAL",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/runtimeDeployment/approval",
-        "proofClass": "runtime-deployment",
-        "name": "runtime-deployment: approval"
-      },
-      {
-        "id": "RUNTIME-DEPLOYMENT-STATEFENCE",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/runtimeDeployment/stateFence",
-        "proofClass": "runtime-deployment",
-        "name": "runtime-deployment: stateFence"
-      },
-      {
-        "id": "RUNTIME-DEPLOYMENT-EXECUTOR",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/runtimeDeployment/executor",
-        "proofClass": "runtime-deployment",
-        "name": "runtime-deployment: executor"
-      },
-      {
-        "id": "RUNTIME-DEPLOYMENT-TRANSITIONS",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/runtimeDeployment/transitions",
-        "proofClass": "runtime-deployment",
-        "name": "runtime-deployment: transitions"
-      },
-      {
-        "id": "RUNTIME-DEPLOYMENT-CUSTODY",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/runtimeDeployment/custody",
-        "proofClass": "runtime-deployment",
-        "name": "runtime-deployment: custody"
-      },
-      {
-        "id": "RUNTIME-DEPLOYMENT-REPLAY",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/runtimeDeployment/replay",
-        "proofClass": "runtime-deployment",
-        "name": "runtime-deployment: replay"
-      },
-      {
-        "id": "RUNTIME-DEPLOYMENT-VERIFICATION",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/runtimeDeployment/verification",
-        "proofClass": "runtime-deployment",
-        "name": "runtime-deployment: verification"
-      },
-      {
-        "id": "RUNTIME-DEPLOYMENT-ROLLBACK",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/runtimeDeployment/rollback",
-        "proofClass": "runtime-deployment",
-        "name": "runtime-deployment: rollback"
-      },
-      {
-        "id": "RUNTIME-DEPLOYMENT-PROJECTION",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/runtimeDeployment/projection",
-        "proofClass": "runtime-deployment",
-        "name": "runtime-deployment: projection"
-      },
-      {
-        "id": "RUNTIME-DEPLOYMENT-ACCEPTANCE",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/runtimeDeployment/acceptance",
-        "proofClass": "runtime-deployment",
-        "name": "runtime-deployment: acceptance"
-      },
-      {
-        "id": "CONNECTION-RESULT-SCENARIOID",
-        "mandatory": true,
-        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/refusalResult/scenarioId",
-        "proofClass": "connection-result",
-        "name": "connection-result: scenarioId"
-      },
-      {
-        "id": "CONNECTION-RESULT-SCHEMA",
-        "mandatory": true,
-        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/refusalResult/schema",
-        "proofClass": "connection-result",
-        "name": "connection-result: schema"
-      },
-      {
-        "id": "CONNECTION-RESULT-TRANSPORT",
-        "mandatory": true,
-        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/refusalResult/transport",
-        "proofClass": "connection-result",
-        "name": "connection-result: transport"
-      },
-      {
-        "id": "CONNECTION-RESULT-CODES",
-        "mandatory": true,
-        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/refusalResult/codes",
-        "proofClass": "connection-result",
-        "name": "connection-result: codes"
-      },
-      {
-        "id": "CONNECTION-RESULT-AUTHORITY",
-        "mandatory": true,
-        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/refusalResult/authority",
-        "proofClass": "connection-result",
-        "name": "connection-result: authority"
-      },
-      {
-        "id": "CONNECTION-RESULT-PROTOCOLBOUNDARY",
-        "mandatory": true,
-        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/refusalResult/protocolBoundary",
-        "proofClass": "connection-result",
-        "name": "connection-result: protocolBoundary"
-      },
-      {
-        "id": "CONNECTION-RESULT-COMPATIBILITY",
-        "mandatory": true,
-        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/refusalResult/compatibility",
-        "proofClass": "connection-result",
-        "name": "connection-result: compatibility"
-      },
-      {
-        "id": "CONNECTION-RESULT-ACCEPTANCE",
-        "mandatory": true,
-        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/refusalResult/acceptance",
-        "proofClass": "connection-result",
-        "name": "connection-result: acceptance"
-      },
-      {
-        "id": "CONNECTION-REFUSAL-CAPABILITY-REFUSED",
-        "mandatory": true,
-        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/refusalResult/codes/capability_refused",
-        "proofClass": "connection-refusal",
-        "name": "connection-refusal: capability_refused"
-      },
-      {
-        "id": "CONNECTION-REFUSAL-SKILL-REVISION-CONFLICT",
-        "mandatory": true,
-        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/refusalResult/codes/skill_revision_conflict",
-        "proofClass": "connection-refusal",
-        "name": "connection-refusal: skill_revision_conflict"
-      },
-      {
-        "id": "CONNECTION-REFUSAL-SKILL-UNAVAILABLE",
-        "mandatory": true,
-        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/refusalResult/codes/skill_unavailable",
-        "proofClass": "connection-refusal",
-        "name": "connection-refusal: skill_unavailable"
-      },
-      {
-        "id": "CONNECTION-REFUSAL-CAPABILITY-NOT-ADMITTED",
-        "mandatory": true,
-        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/refusalResult/codes/capability_not_admitted",
-        "proofClass": "connection-refusal",
-        "name": "connection-refusal: capability_not_admitted"
-      },
-      {
-        "id": "CONNECTION-REFUSAL-ADMIN-POLICY-CONFLICT",
-        "mandatory": true,
-        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/refusalResult/codes/admin_policy_conflict",
-        "proofClass": "connection-refusal",
-        "name": "connection-refusal: admin_policy_conflict"
-      },
-      {
-        "id": "CONNECTION-REFUSAL-ADMIN-IDEMPOTENCY-CONFLICT",
-        "mandatory": true,
-        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/refusalResult/codes/admin_idempotency_conflict",
-        "proofClass": "connection-refusal",
-        "name": "connection-refusal: admin_idempotency_conflict"
-      },
-      {
-        "id": "CONNECTION-REFUSAL-ADMIN-REQUEST-NOT-FOUND",
-        "mandatory": true,
-        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/refusalResult/codes/admin_request_not_found",
-        "proofClass": "connection-refusal",
-        "name": "connection-refusal: admin_request_not_found"
-      },
-      {
-        "id": "CONNECTION-REFUSAL-ADMIN-REQUEST-CAPACITY",
-        "mandatory": true,
-        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/refusalResult/codes/admin_request_capacity",
-        "proofClass": "connection-refusal",
-        "name": "connection-refusal: admin_request_capacity"
-      },
-      {
-        "id": "CONNECTION-REFUSAL-DEPLOYMENT-NOT-FOUND",
-        "mandatory": true,
-        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/refusalResult/codes/deployment_not_found",
-        "proofClass": "connection-refusal",
-        "name": "connection-refusal: deployment_not_found"
-      },
-      {
-        "id": "CONNECTION-REFUSAL-DEPLOYMENT-CONFLICT",
-        "mandatory": true,
-        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/refusalResult/codes/deployment_conflict",
-        "proofClass": "connection-refusal",
-        "name": "connection-refusal: deployment_conflict"
-      },
-      {
-        "id": "CONNECTION-REFUSAL-DEPLOYMENT-RECEIPT-PENDING",
-        "mandatory": true,
-        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/refusalResult/codes/deployment_receipt_pending",
-        "proofClass": "connection-refusal",
-        "name": "connection-refusal: deployment_receipt_pending"
-      },
-      {
-        "id": "CONNECTION-REFUSAL-DEPLOYMENT-REFUSED",
-        "mandatory": true,
-        "sourcePointer": "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/refusalResult/codes/deployment_refused",
-        "proofClass": "connection-refusal",
-        "name": "connection-refusal: deployment_refused"
-      },
-      {
-        "id": "DEPLOYMENT-HANDOFF-EXTERNALTOOL",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/runtimeDeployment/projection/externalTool",
-        "proofClass": "deployment-handoff",
-        "name": "deployment-handoff: externalTool"
-      },
-      {
-        "id": "DEPLOYMENT-HANDOFF-EXTERNALSCOPE",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/runtimeDeployment/projection/externalScope",
-        "proofClass": "deployment-handoff",
-        "name": "deployment-handoff: externalScope"
-      },
-      {
-        "id": "DEPLOYMENT-HANDOFF-STATUS",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/runtimeDeployment/projection/status",
-        "proofClass": "deployment-handoff",
-        "name": "deployment-handoff: status"
-      },
-      {
-        "id": "DEPLOYMENT-HANDOFF-MESSAGEKINDS",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/runtimeDeployment/projection/messageKinds",
-        "proofClass": "deployment-handoff",
-        "name": "deployment-handoff: messageKinds"
-      },
-      {
-        "id": "DEPLOYMENT-HANDOFF-BOUNDARY",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/runtimeDeployment/projection/boundary",
-        "proofClass": "deployment-handoff",
-        "name": "deployment-handoff: boundary"
-      },
-      {
-        "id": "DEPLOYMENT-HANDOFF-BINDING",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/runtimeDeployment/projection/binding",
-        "proofClass": "deployment-handoff",
-        "name": "deployment-handoff: binding"
-      },
-      {
-        "id": "DEPLOYMENT-HANDOFF-ADMISSION",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/runtimeDeployment/projection/admission",
-        "proofClass": "deployment-handoff",
-        "name": "deployment-handoff: admission"
-      },
-      {
-        "id": "DEPLOYMENT-HANDOFF-HANDOFF",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/runtimeDeployment/projection/handoff",
-        "proofClass": "deployment-handoff",
-        "name": "deployment-handoff: handoff"
-      },
-      {
-        "id": "DEPLOYMENT-HANDOFF-ACCEPTANCE",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/runtimeDeployment/projection/acceptance",
-        "proofClass": "deployment-handoff",
-        "name": "deployment-handoff: acceptance"
-      },
-      {
-        "id": "DEPLOYMENT-MESSAGE-DEPLOYMENT-PREPARE",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/runtimeDeployment/projection/messageKinds/deployment.prepare",
-        "proofClass": "deployment-message",
-        "name": "deployment-message: deployment.prepare"
-      },
-      {
-        "id": "DEPLOYMENT-MESSAGE-DEPLOYMENT-INSPECT",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/runtimeDeployment/projection/messageKinds/deployment.inspect",
-        "proofClass": "deployment-message",
-        "name": "deployment-message: deployment.inspect"
-      },
-      {
-        "id": "DEPLOYMENT-MESSAGE-DEPLOYMENT-RECEIPT",
-        "mandatory": true,
-        "sourcePointer": "/authorityAndIdentity/runtimeDeployment/projection/messageKinds/deployment.receipt",
-        "proofClass": "deployment-message",
-        "name": "deployment-message: deployment.receipt"
       }
     ]
   },
@@ -5627,7 +5699,7 @@
       "deployment",
       "legacyAdoption"
     ],
-    "atomicRequirementCount": 445,
+    "atomicRequirementCount": 455,
     "atomicRequirementGroups": {
       "state-machine": 15,
       "custody-operation": 7,
@@ -5636,7 +5708,8 @@
       "store-schema": 23,
       "mcp-transport": 4,
       "connection-discovery": 6,
-      "owner-admin": 15,
+      "owner-admin": 16,
+      "build-review": 9,
       "connection-result": 8,
       "connection-refusal": 12,
       "host-wire": 13,
@@ -6134,7 +6207,7 @@
         },
         "connectionMessage": {
           "name": "fcis.connect",
-          "description": "Connect to FCIS and exchange a typed message through its current owner-authorized internal flow. Connect alone has no effect. Host inspection and signed Skill delivery may record audit receipts. No arbitrary execution. Owner administration can inspect the current connection and prepare or observe a bounded policy proposal; proposals do not grant rights. Only explicit Golden Key owner approval may change policy. With separately approved capability grants, prepare an immutable staged runtime release for owner review, inspect that connection’s own deployment, or read its terminal receipt. No approval, activation or rollback authority.",
+          "description": "Connect to FCIS and exchange a typed message through its current owner-authorized internal flow. Connect alone has no effect. Host inspection and signed Skill delivery may record audit receipts. No arbitrary execution. Owner administration can inspect the current connection and prepare or observe a bounded policy proposal; proposals do not grant rights. Only explicit Golden Key owner approval may change policy. With separately approved capability grants, prepare an immutable staged runtime release for owner review, inspect that connection’s own deployment, or read its terminal receipt. No approval, activation or rollback authority. The exact build.admission.replace proposal changes no authority; Golden Key approval is recorded separately from offline root signing, issuer admission and Host routing.",
           "inputSchema": {
             "type": "object",
             "properties": {
@@ -6185,7 +6258,10 @@
               },
               "adminOperation": {
                 "type": "string",
-                "const": "connection.policy.update"
+                "enum": [
+                  "connection.policy.update",
+                  "build.admission.replace"
+                ]
               },
               "expectedPolicyRevision": {
                 "type": "integer",
@@ -6218,6 +6294,22 @@
               "deploymentId": {
                 "type": "string",
                 "pattern": "^[0-9a-f]{64}$"
+              },
+              "expectedAdmissionRevision": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740990
+              },
+              "expectedAdmissionSHA256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "buildManifest": {
+                "type": "string",
+                "minLength": 4,
+                "maxLength": 5464,
+                "pattern": "^[A-Za-z0-9+/]+={0,2}$",
+                "description": "Canonical unsigned GoBuildManifest UTF-8 JSON bytes, standard padded base64. Exact complete known manifest; signature must be empty. Candidate data, never signing or execution authority."
               }
             },
             "required": [
@@ -6259,11 +6351,37 @@
               "required": [
                 "adminOperation",
                 "expectedPolicyRevision",
-                "capabilityScopes",
                 "reason",
                 "idempotencyKey"
               ],
-              "optional": []
+              "optional": [
+                "capabilityScopes",
+                "expectedAdmissionRevision",
+                "expectedAdmissionSHA256",
+                "buildManifest"
+              ],
+              "variants": {
+                "connection.policy.update": {
+                  "required": [
+                    "capabilityScopes"
+                  ],
+                  "forbidden": [
+                    "expectedAdmissionRevision",
+                    "expectedAdmissionSHA256",
+                    "buildManifest"
+                  ]
+                },
+                "build.admission.replace": {
+                  "required": [
+                    "expectedAdmissionRevision",
+                    "expectedAdmissionSHA256",
+                    "buildManifest"
+                  ],
+                  "forbidden": [
+                    "capabilityScopes"
+                  ]
+                }
+              }
             },
             "owner.admin.status": {
               "required": [
@@ -6329,6 +6447,17 @@
               "owner.admin.inspect": "OwnerAdminConnectionSnapshot",
               "owner.admin.request": "OwnerAdminRequestState",
               "owner.admin.status": "OwnerAdminRequestState"
+            },
+            "buildReplacement": {
+              "scenarioId": "FCIS-BUILD-REPLACEMENT-REVIEW-01",
+              "status": "specified-only-not-deployed",
+              "operation": "build.admission.replace",
+              "scope": "Only the existing expired, non-revoked fcis.verify admission on one enrolled machine may be replaced by estatepublisher.verify; no arbitrary workflow, principal, command, signer or new external tool.",
+              "request": "Current requesting connection and expected current policy revision; exact predecessor revision/digest and canonical unsigned manifest. Derive old source, worker, expiry and candidate SHA-256 from current verified Store and complete decoded candidate bytes. Validate current machine and publisher policy, unchanged owner/issuer/operation/authority/runtime/sandbox/scratch and only the allowed worker/source/module transition. No grant or execution effect. No caller-supplied prior record or approval.",
+              "review": "Reuse existing no-store owner GET and explicit same-origin Golden Key POST, exact RFC 8785 request digest, explicit approval/decline, idempotency, bounded expiry and current predecessor. Render the complete exact successor and previous source/worker/digest/expiry; independently hash decoded manifest. Approval records decision only; unchanged connection policy and no signing or execution.",
+              "application": "Separate existing offline pinned owner signer consumes the exact recorded approved unexpired request and decision receipt. Recheck current connection policy and exact expired predecessor, current machine policy and candidate; sign the exact successor and domain-separated proof binding request digest, decision receipt, predecessor and successor digests. Atomic native issuer admission plus both peer grants, predecessor history and application receipt. Refuse changed/revoked/stale/expired/declined input. The Host independently verifies root signature, exact successor and its own predecessor before import. No key exposed to browser or bearer.",
+              "result": "Pending, approved (decision only), declined, expired, stale. An applicationReceiptId is present only after verified atomic issuer commit, not Host installation/routing, client grant, build or publication. Old policy requests have no application receipt. Existing connection policy approval semantics remain unchanged.",
+              "acceptance": "Fixture owner passkey and current connection, exact source/worker review; anonymous/bearer-only/wrong-origin/invalid-digest/decline/stale/replay refusal. No grant change on approval. Offline exact owner custody signing and independent issuer/Host Store readback, history and Describe continuity; no live claim."
             }
           },
           "refusalResult": {
@@ -6790,13 +6919,17 @@
       "scope": "0.10.4 source-only prepared deployment handoff; no new live authority",
       "sourceRevision": "25bf0a10259f48d42a96f324927bcc7a3159c251",
       "status": "source candidate; native generation and live acceptance separately unestablished"
+    },
+    "currentBuildReplacementReview": {
+      "sourceRevision": "29a6bf682fdd9cc467574174a8a83af41dfbf9d1",
+      "status": "source candidate; actual owner approval and release admission not established"
     }
   },
   "sourcePinPolicy": {
     "immutable": "Source checkout MUST verify exact Git blob SHA for every document before code generation; source revision may differ from composition commit; no branch ref or main may be substituted for required SHA",
-    "httpContractVersion": "0.10.4",
-    "apiBlobSha": "bbc31e33c4566ec44715d46dc4f4e8828dfaf1da",
-    "stackBlobSha": "9d3a8fe9571f0efee5c44c3878c2b3fc7d86c99f",
+    "httpContractVersion": "0.10.8",
+    "apiBlobSha": "43e09647df22bd3969d75bd6c6e1cac6bada4868",
+    "stackBlobSha": "9fead59699ca7434700ab07b7e148e3ba5f1cfa8",
     "frontendPolicy": "Preserve the existing pinned Press frontend as the baseline; owner-selected React Console target uses generated canonical OpenAPI bindings and static assets in the same Go executable. No live replacement until accepted.",
     "derivedProtocolSchemas": "The built-in native Go Store and vault formats are defined in this file and are not historical Swift-compatible by default"
   },
