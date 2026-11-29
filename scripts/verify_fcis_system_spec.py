@@ -193,6 +193,7 @@ def expected_atomic(system: dict) -> dict[str, dict[str, str]]:
     fields("MCP-PROFILE-", "/capabilitySystem/mcp/connectionDiscovery", "connection-discovery")
     fields("OWNER-ADMIN-", "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/ownerAdmin", "owner-admin")
     fields("BUILD-REVIEW-", "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/ownerAdmin/buildReplacement", "build-review")
+    fields("BUILD-EXECUTION-", "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/buildExecution", "build-execution")
     fields("CONNECTION-RESULT-", "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/refusalResult", "connection-result")
     fields("CONNECTION-REFUSAL-", "/capabilitySystem/mcp/connectionDiscovery/connectionMessage/refusalResult/codes", "connection-refusal")
     array("HOST-CONTROL-", "/capabilitySystem/hostTransport/control/required",
@@ -493,13 +494,31 @@ def check_connection_discovery(system: dict, api: dict) -> None:
             or set(message["inputSchema"]["properties"]["kind"]["enum"]) != set(message["fieldsByKind"])
             or discovery["otherDefinitions"] != "never externally exposed on /mcp"):
         reject("FCIS single callable connection boundary drift")
+    build = message["buildExecution"]
+    props = message["inputSchema"]["properties"]
+    if (build["operation"] != "workstation.go.verify"
+            or build["instrument"] != "fountaincoach.go-build@0.1.0"
+            or build["status"] != "specified-only-not-deployed"
+            or message["fieldsByKind"]["workstation.go.verify"] != {
+                "required": ["action", "workflow", "sourceRevision", "correlationID", "idempotencyKey"],
+                "optional": ["async"]}
+            or props["action"] != {"type": "string", "enum": ["execute", "status"]}
+            or props["workflow"]["enum"] != ["fcis.verify", "estatepublisher.verify"]
+            or props["sourceRevision"]["pattern"] != "^[0-9a-f]{40}$"
+            or props["async"]["type"] != "boolean" or props["async"]["default"] is not False
+            or "Reuse callGoBuild" not in build["dispatch"]
+            or "current-client" not in build["dispatch"]
+            or "never redispatch" not in build["result"]
+            or "Uncertain-effect" not in build["refusal"]):
+        reject("FCIS single-connection Build invocation boundary drift")
     refusal = message["refusalResult"]
     schema = api["components"]["schemas"]["FCISConnectionRefusal"]
     codes = refusal["codes"]
     expected = {"capability_refused", "skill_revision_conflict", "skill_unavailable",
                 "capability_not_admitted", "admin_policy_conflict", "admin_idempotency_conflict",
                 "admin_request_not_found", "admin_request_capacity", "deployment_not_found",
-                "deployment_conflict", "deployment_receipt_pending", "deployment_refused"}
+                "deployment_conflict", "deployment_receipt_pending", "deployment_refused",
+                "build_request_not_current", "build_execution_unavailable"}
     if (refusal["scenarioId"] != "FCIS-CONNECTION-RESULT-01"
             or refusal["schema"] != "#/components/schemas/FCISConnectionRefusal"
             or set(codes) != expected or schema["additionalProperties"] is not False
@@ -533,7 +552,7 @@ def check_owner_admin(system: dict, api: dict) -> None:
         reject("owner-admin source projection drift")
     kinds = {"connect", "host.describe", "skills.inventory", "skills.read-active",
              "owner.admin.inspect", "owner.admin.request", "owner.admin.status",
-             "deployment.prepare", "deployment.inspect", "deployment.receipt"}
+             "deployment.prepare", "deployment.inspect", "deployment.receipt", "workstation.go.verify"}
     fields = message["fieldsByKind"]
     props = message["inputSchema"]["properties"]
     if set(fields) != kinds or set(props["kind"]["enum"]) != kinds:
@@ -549,7 +568,8 @@ def check_owner_admin(system: dict, api: dict) -> None:
             or set(props["adminOperation"].get("enum", [])) != {"connection.policy.update","build.admission.replace"}
             or set(props) != {"kind", "correlationID", "idempotencyKey", "limit", "cursor",
                               "skillName", "releaseId", "adminOperation", "expectedPolicyRevision",
-                              "capabilityScopes", "reason", "requestId", "mode", "deploymentId", "expectedAdmissionRevision", "expectedAdmissionSHA256", "buildManifest"}):
+                              "capabilityScopes", "reason", "requestId", "mode", "deploymentId", "expectedAdmissionRevision", "expectedAdmissionSHA256", "buildManifest",
+                              "action", "workflow", "sourceRevision", "async"}):
         reject("owner-admin request must not carry caller authority or arbitrary operation")
     if (profile["status"] != "specified-only-not-deployed"
             or profile["scenarioId"] != "FCIS-OWNER-ADMIN-01"
