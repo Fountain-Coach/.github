@@ -207,7 +207,7 @@ class FCISRootOpenAPITests(unittest.TestCase):
             return hashlib.sha256(json.dumps(value, sort_keys=True,
                 separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
         a = self.api
-        self.assertEqual(a["info"]["version"], "0.10.12")
+        self.assertEqual(a["info"]["version"], "0.10.13")
         page = a["components"]["schemas"]["OwnerReasoningClientPage"]
         self.assertNotIn("instrumentObservations", page["required"])
         self.assertEqual(page["properties"]["items"]["items"], {"$ref": "#/components/schemas/OwnerReasoningClient"})
@@ -331,7 +331,31 @@ class FCISRootOpenAPITests(unittest.TestCase):
         schemas = a["components"]["schemas"]
         for name in ("OwnerVoiceComposition", "OwnerVoiceArrangementCreate", "OwnerVoiceAdmissionDecision"):
             self.assertFalse(schemas[name]["additionalProperties"])
-            self.assertEqual(set(schemas[name]["required"]), set(schemas[name]["properties"]) - ({"contentExchange", "peerTargetId"} if name == "OwnerVoiceAdmissionDecision" else set()))
+            self.assertEqual(set(schemas[name]["required"]), set(schemas[name]["properties"]) - ({"contentExchange", "peerTargetId", "experienceContext"} if name == "OwnerVoiceAdmissionDecision" else set()))
+
+    def test_voice_experience_is_optional_and_separately_owner_consented(self):
+        a = self.api
+        schemas = a["components"]["schemas"]
+        for name, target in (("OwnerVoiceAdmissionDecision", "OwnerVoiceExperienceDecision"),
+                             ("OwnerVoiceAdmission", "OwnerVoiceExperienceBinding")):
+            schema = schemas[name]
+            self.assertNotIn("experienceContext", schema["required"])
+            self.assertEqual(schema["properties"]["experienceContext"],
+                             {"$ref": "#/components/schemas/" + target})
+        self.assertEqual(schemas["OwnerVoiceAdmissionDecision"]["allOf"], [{
+            "if": {"required": ["experienceContext"]},
+            "then": {"required": ["contentExchange"], "properties": {
+                "revoke": {"const": False}, "contentExchange": {"const": True},
+                "operations": {"contains": {"const": "voice.read"}},
+            }},
+        }])
+        op = a["paths"]["/oauth/owner/conversations/{conversationId}/voices/admissions"]["post"]
+        for status, target in (("200", "OwnerVoiceExperienceReview"),
+                               ("201", "OwnerConversationReceipt")):
+            response = op["responses"][status]
+            self.assertEqual(response["headers"]["Cache-Control"]["schema"]["const"], "no-store")
+            self.assertEqual(response["content"]["application/json"]["schema"],
+                             {"$ref": "#/components/schemas/" + target})
 
     def test_native_voice_carrier_does_not_widen_legacy_machine_authority(self):
         a = self.api
