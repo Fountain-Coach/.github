@@ -4,6 +4,8 @@ This repository is the **canonical Git owner of Fountain Coach's organization-wi
 
 ## Start here
 
+**[FCIS — The Fountain Coach Instrument System](FCIS-PLATFORM.md)** is the owner-directed canonical platform definition. Copy. Discover. Play. Read it first for the intended application and instrument experience; the technical contracts below continue to own exact implementation and protocol behavior.
+
 | Authority | Canonical source | What it owns |
 | --- | --- | --- |
 | **FCIS whole-system specification** | [FCIS-SYSTEM.json](FCIS-SYSTEM.json) · [validation schema](FCIS-SYSTEM.schema.json) | Prerequisite-free FCIS composition: bootstrap, Go Store/vault, owner/customer, OAuth/MCP, Host/MIDI2, Skills/scenarios, frontend, generation coverage and deployment profiles |

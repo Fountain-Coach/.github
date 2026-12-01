@@ -1,0 +1,228 @@
+# FCIS
+## The Fountain Coach Instrument System
+
+*Platform Definition — December 2026*
+
+**Status:** Owner-directed canonical platform target, 1 December 2026. This is the official product and architectural direction, not evidence that the dynamic installation mechanism is deployed. The existing typed runtime, authorization and security contracts remain binding until their reconciled replacements are implemented and independently accepted. The owner directs this public high-level platform definition to the central organization repository. No private implementation, credentials, tenant evidence or rights change is included.
+
+### 1. Purpose
+
+FCIS is an open, extensible environment for the creation, discovery, composition and performance of MIDI 2.0 instruments.
+
+An instrument may embody a computational capability, an artistic process, a reasoning faculty, an interactive application, a physical device or a relationship with an external service.
+
+FCIS provides the common environment in which these instruments become available, communicate, retain their knowledge and participate in compositions.
+
+Humans and artificial intelligence participate in the same instrument environment. Neither a particular model provider nor a particular application host defines the boundaries of the system.
+
+The fundamental principle is:
+
+**Copy. Discover. Play.**
+
+### 2. The Instrument
+
+The instrument is the elementary functional entity of FCIS.
+
+Every software instrument conforms to a common FCIS-KIT instrument template. It is self-contained, independently versioned and machine-readable.
+
+The template describes:
+
+- Identity and version.
+- Executable entry point and runtime requirements.
+- MIDI 2.0 communication and MIDI-CI capabilities.
+- Available operations, parameters, results and events.
+- Required permissions and external dependencies.
+- Persistent state and compatibility requirements.
+- Optional interactive presentation resources.
+
+An instrument describes how it can be played. Its capabilities must not depend upon prior knowledge of its particular implementation within the FCIS runtime.
+
+The same template serves as the development foundation, the distribution format and the installation contract.
+
+### 3. The Instrument Location
+
+Every FCIS installation provides one authoritative, owner-controlled location for installable instruments.
+
+Placing a complete, compatible and trusted instrument package into this location is sufficient to make it available within the running environment, subject to established authorization.
+
+FCIS automatically detects the package, verifies its integrity and compatibility, loads it, establishes communication and makes its capabilities discoverable.
+
+No separate registration, recompilation, application restart or manual integration is required.
+
+Incomplete or incompatible packages are isolated without interrupting the existing environment.
+
+Removing an instrument withdraws its availability. Replacing an instrument with a compatible successor updates its capabilities while preserving its identity, persistent knowledge and application state.
+
+A failed replacement leaves the previously functioning instrument available.
+
+Installation is an ordinary operation, not a software release of FCIS itself.
+
+### 4. MIDI 2.0 as the Native Language
+
+MIDI 2.0 provides the native communication foundation of FCIS.
+
+MIDI-CI enables instruments to identify supported capabilities, establish compatible configurations and exchange descriptive information through Profiles, Property Exchange and other applicable standardized mechanisms.
+
+FCIS extends this foundation through explicitly defined Fountain Coach contracts for typed computational operations, lifecycle events, semantic state and instrument interaction.
+
+These extensions remain distinguishable from the normative MIDI Association specifications.
+
+MIDI-CI governs communication between discoverable peers. FCIS supplies the software installation, execution and persistence environment in which those peers become available.
+
+All instrument communication follows this common native architecture. No external reasoning provider or MCP connection is required for native FCIS operation.
+
+### 5. The FCIS Host
+
+The FCIS Host is the stable executable foundation of the platform.
+
+It provides instrument discovery, execution, communication, authorization, lifecycle management and access to persistent state.
+
+Its responsibility is to understand the universal instrument contract, not the particular purpose of every instrument.
+
+Consequently, a newly developed instrument can become operational without modification of the Host.
+
+The Host automatically maintains the available instrument inventory from discovered capabilities. This inventory is not a separately maintained administrative catalogue.
+
+Operations are typed and bounded. Execution results, failures, progress and cancellations are observable through the same instrument environment.
+
+The Host may itself be composed of instruments. Its development follows the same principles wherever technically applicable.
+
+### 6. MCP and External Participation
+
+FCIS exposes its native instrument environment through one stable Model Context Protocol bridge.
+
+ChatGPT and other compatible MCP hosts may discover, describe and invoke authorized FCIS instruments through this connection.
+
+The existing `fcis.connect` interface remains the single external gateway. Behind it, instrument descriptions and invocation capabilities are resolved dynamically from the running FCIS environment.
+
+The gateway does not require a separately implemented MCP tool or individually coded message kind for every instrument.
+
+Newly installed instruments become available through the established connection without requiring another plugin registration or provider-specific integration.
+
+MCP is a projection of FCIS, not its native execution architecture.
+
+An external reasoning environment may be replaced without affecting the identity, knowledge, composition or persistent state of the instruments themselves.
+
+### 7. The Canvas
+
+FCIS provides a living application canvas.
+
+Instruments may contribute interactive surfaces, semantic representations, controls, visual compositions and other forms of expression to this canvas.
+
+An instrument may supply its own presentation resources or use the shared presentation capabilities of the environment.
+
+Compatible MCP app hosts may present these interactive surfaces through their supported application interfaces. Where interactive rendering is unavailable, the instrument retains its machine-readable operational interface.
+
+The canvas evolves through ordinary application operations.
+
+Changing typography, arranging a spatial composition, creating a Voice or modifying an ensemble does not constitute a release of FCIS.
+
+The executable provides the vocabulary of possible actions. The canvas expresses their evolving composition.
+
+### 8. Voices and Polyphony
+
+A Voice is a persistent, independently addressable MIDI 2.0 instrument instance that embodies a particular perspective, competence or mode of reasoning.
+
+Its identity is independent of the model, process or external provider through which it articulates.
+
+Voices may be created, developed, composed and dissolved within the running application.
+
+They may acquire knowledge, possess Skills, operate authorized instruments and develop relationships with other Voices.
+
+The Moderator, Setzerin, Composer, Witness and Inspizient are examples of such personified responsibilities.
+
+An ensemble is a composition of Voices and instruments, not a hierarchy of administrative authorities.
+
+Polyphonic reasoning emerges through their interaction.
+
+### 9. FountainStore
+
+FountainStore provides the persistent memory of FCIS.
+
+It retains instrument identities, application state, compositions, knowledge, Skills, authorized contributions and evidence of performed operations.
+
+Persistent identity is independent of executable version.
+
+Restarting an application, replacing an instrument or changing a reasoning provider must not unnecessarily interrupt this continuity.
+
+The human retains ownership and control of the environment and its accumulated knowledge.
+
+Evidence is produced naturally through operation. It is not a separate activity imposed upon the user.
+
+### 10. Authorization and Trust
+
+Authorization is an intrinsic instrument of FCIS.
+
+The owner establishes the trusted installation boundary and the permitted scope of operation.
+
+Within that boundary, compatible instruments are installed and made available automatically under standing authority.
+
+Discovery does not itself grant permission. The authorization instrument applies established policy when protected capabilities are invoked.
+
+An instrument cannot grant itself additional privileges, alter its trust boundary or conceal external costs and data movement.
+
+Owner intervention is reserved for genuinely new authority, material changes of risk or exceptional conditions that cannot be resolved within existing policy.
+
+Routine validation, integrity checks, admission, lifecycle recording and recovery are performed automatically.
+
+The owner is not required to administer the machinery of trust.
+
+### 11. Der Inspizient
+
+The Inspizient personifies operational continuity.
+
+He observes the relationship between intention, action and result. He recognizes interruption, unnecessary repetition, lost continuity and disproportionate procedural effort.
+
+He coordinates recovery and preserves the functioning performance wherever possible.
+
+He is not another approval authority. His presence must reduce administrative activity rather than generate it.
+
+His governing sentence is:
+
+*Die Vorstellung ist der Zweck. Nicht ihre Verwaltung.*
+
+### 12. Development and Evolution
+
+FCIS is developed through the creation and improvement of instruments.
+
+An implementing agent begins with the common instrument template, realizes the intended capability, performs its focused validation and places the resulting package into the designated installation location.
+
+The agent is responsible for reaching the actual operational result. The human is not required to supervise deterministic technical steps.
+
+The development of a new instrument must not routinely require modifications to the FCIS Host, the MCP bridge or the application canvas.
+
+Instrument updates are independent of platform releases.
+
+A platform release is necessary only when the executable foundation or universal platform contract itself changes. Even then, validation, installation, verification and recovery should be automatic within the owner's established authority.
+
+FCIS must progressively become capable of developing itself through its own authorized instruments.
+
+### 13. Platform Acceptance
+
+The decisive proof of FCIS is the introduction of a new instrument whose identity and capabilities were unknown when the running platform was compiled.
+
+The instrument is developed using the common template and copied into the designated location.
+
+Without further intervention, it becomes discoverable through MIDI-CI, appears within FCIS and can be invoked from an already connected, authorized MCP host.
+
+Its actual result is observable. Its persistent state survives reconnection and compatible replacement. Its removal withdraws the capability without disrupting the remaining ensemble.
+
+No Host rebuild. No restart. No plugin refresh. No separate registration. No redundant authorization.
+
+A functioning result achieved only through disproportionate procedural effort does not satisfy this acceptance criterion.
+
+### Governing Principle
+
+FCIS places complexity within the instruments and simplicity at their surfaces.
+
+The system exists to enable expression, composition and performance.
+
+Its machinery serves that purpose and must never become the purpose itself.
+
+**Copy. Discover. Play.**
+
+---
+
+### Relationship to existing contracts
+
+The platform definition establishes the target and acceptance of FCIS. [FCIS-STACK.md](FCIS-STACK.md), [FCIS-SYSTEM.json](FCIS-SYSTEM.json), [FCIS-OPENAPI.json](FCIS-OPENAPI.json) and the [FCIS-KIT standard](docs/FCIS-KIT-Standard.md) retain their existing implementation and wire-contract responsibilities. The current closed per-operation gateway vocabulary and individually administered installation/admission are the transition boundary: reconcile them once into the universal typed instrument contract and owner-controlled installation location, without bypassing existing signature, trust, authorization, revocation or receipt predicates. This is not a new approval gate, automatic execution grant, arbitrary command executor, release authorization or assertion of live acceptance. Preserve the existing working path until its replacement is proven. Read the [founding conduct rule](docs/FCIS-Non-Invention-and-Goal-Fidelity.md); operational economy is part of the platform's acceptance. The concrete package encoding and physical path remain to be resolved from existing source-owned contracts and infrastructure, not invented here.
