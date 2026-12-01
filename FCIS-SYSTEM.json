@@ -32,7 +32,7 @@
       "Commercial distribution, customer admission beyond the initial owner, and payment-enabled acquisition are priority two; no additional first-release or P0 prerequisite."
     ],
     "developmentHost": "headless Ubuntu Mac mini isolated unprivileged workspace, no production credentials",
-    "productionHost": "Deployment adapter selected by operator; Hetzner + Caddy is one optional profile, not an environment dependency",
+    "productionHost": "Customer-selected and customer-controlled computing environment; no Fountain Coach managed hosting. Hetzner + Caddy is one optional deployment profile, not an environment dependency.",
     "canonicalGit": "Git owns organization law, engineering plans, contracts and source; the native tenant FountainStore owns private Skills and revisions. Public Git/provider Skill projections are explicit exceptions.",
     "defaultInstallation": "Any supported Linux host (amd64 or arm64); process may serve loopback without DNS, SSH or reverse proxy",
     "currentFountainCoachMigration": "Optional adopt-existing production instance at fcis.fountain.coach; preserve prior identities/grants only in that profile"
@@ -5860,7 +5860,7 @@
       "adopt-existing"
     ],
     "defaultProfile": "fresh-install",
-    "externalProviderPolicy": "external models, payment providers, MIDI2 hardware, Git servers and deployment targets are optional adapters; unavailable adapters cannot prevent the core system starting",
+    "externalProviderPolicy": "External models, payment providers, MIDI2 hardware, Git servers and deployment targets remain optional; unavailable adapters cannot prevent the core system starting. Customers establish, own and authorize their infrastructure, provider accounts, contracts, credentials and billing; Fountain Coach is not their managed hosting or central provider-credential custodian. Generic provider and infrastructure guidance is ordinary model knowledge, supplemented by authoritative current documentation when necessary, not a required instrument, fixed provider configuration or new Voice. Optional provider instruments perform actual typed, authorized effects within the customer-controlled environment.",
     "nonAssumption": "Any name, address, credential, grant, source repository or hostname discovered in an existing installation is instance input, not an architectural precondition",
     "securityBoundary": "Voraussetzungslos does NOT permit self-authorizing an already claimed owner, bypassing WebAuthn, manufacturing grants or escaping verified custody during optional migration"
   },
@@ -7247,10 +7247,10 @@
     "principle": "Copy. Discover. Play.",
     "source": {
       "repository": "Fountain-Coach/.github",
-      "ref": "e25caf2b2701c40254d0f04687d3156d43b37a6b",
+      "ref": "995653283c55cb8618ddef8779328af9001ebc58",
       "path": "FCIS-PLATFORM.md",
-      "blobSha": "af84ee83e974e5bd3817f74ca56d929a004b616c",
-      "url": "https://github.com/Fountain-Coach/.github/blob/e25caf2b2701c40254d0f04687d3156d43b37a6b/FCIS-PLATFORM.md"
+      "blobSha": "b8eabbdd47c97e7f4218da5a2bfc9611b7cb7460",
+      "url": "https://github.com/Fountain-Coach/.github/blob/995653283c55cb8618ddef8779328af9001ebc58/FCIS-PLATFORM.md"
     },
     "instrument": {
       "manifestSchema": "FCIS-INSTRUMENT.schema.json",
