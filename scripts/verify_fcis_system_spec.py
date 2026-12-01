@@ -909,7 +909,37 @@ def check_platform_manifest(manifest: dict, schema: dict) -> None:
         reject("platform manifest unbound payload reference")
 
 
+def check_platform_reference_host(system: dict) -> None:
+    target = system["platformTarget"]
+    ref = target["acceptance"]["referenceHost"]
+    if (ref["host"], ref["client"], ref["device"], ref["role"]) != (
+            "ChatGPT", "native-iPadOS-app", "owner-physical-iPad",
+            "mandatory-reference-host-and-end-to-end-proof"):
+        reject("platform reference host must be the native ChatGPT iPad app")
+    if (not ref["requiredLive"] or not ref["alreadyConnected"]
+            or not ref["stableToolAndAppResourceAcrossInstrumentChanges"]
+            or not ref["providerIndependentNativeRuntime"]
+            or ref["existingMCPTool"] != "fcis.connect"
+            or ref["status"] != "NOT_LIVE_ACCEPTED"
+            or any(value != 0 for value in ref["requiredCounts"].values())
+            or not {"browser", "desktop-app", "synthetic-host", "screenshot-only"}.issubset(ref["notSubstitutableBy"])
+            or not {"actual-native-iPad-app-and-version-observation", "actual-MCP-resource-delivery-and-rendered-interaction",
+                    "independent-FountainStore-before-after-readback"}.issubset(ref["evidence"])):
+        reject("platform native iPad proof boundary drift")
+    if [step["step"] for step in ref["scenario"]] != ["baseline","install","discover","play","surface","continuity","replace","remove"]:
+        reject("platform reference journey incomplete")
+    c = target["protocol"]["packageProof"]["continuity"]
+    if (c["installationBoundToProviderSession"] or not c["existingVerifiedOwnerDecisionRequired"]
+            or not c["existingAuthorizationInstrumentIsEvaluator"]
+            or not c["standingInvocationMayCoverFutureConformingOperations"]
+            or c["discoveryMutatesGrants"] or c["renewalRequiresNewConsentWithinValidAuthority"]
+            or not c["revocationAndExpiryFailClosed"] or c["differentPrincipalInheritsAuthority"]
+            or c["perPackageOwnerApprovalRequiredWithinAuthority"]):
+        reject("platform standing authority continuity drift")
+
+
 def check_platform_protocol(system: dict) -> None:
+    check_platform_reference_host(system)
     p = system["platformTarget"]["protocol"]
     e = p["external"]
     if set(e["messages"]) != {"instrument.discover", "instrument.invoke", "instrument.status", "instrument.cancel"}:
