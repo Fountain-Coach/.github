@@ -7247,10 +7247,10 @@
     "principle": "Copy. Discover. Play.",
     "source": {
       "repository": "Fountain-Coach/.github",
-      "ref": "1795ca1cdae118f79ab17327542df0c77307db25",
+      "ref": "e25caf2b2701c40254d0f04687d3156d43b37a6b",
       "path": "FCIS-PLATFORM.md",
-      "blobSha": "110902db53c2aaf72ceb48c5289abef344de77cf",
-      "url": "https://github.com/Fountain-Coach/.github/blob/1795ca1cdae118f79ab17327542df0c77307db25/FCIS-PLATFORM.md"
+      "blobSha": "af84ee83e974e5bd3817f74ca56d929a004b616c",
+      "url": "https://github.com/Fountain-Coach/.github/blob/e25caf2b2701c40254d0f04687d3156d43b37a6b/FCIS-PLATFORM.md"
     },
     "instrument": {
       "manifestSchema": "FCIS-INSTRUMENT.schema.json",
@@ -9395,6 +9395,30 @@
         "accessibility": "Named controls and visible state, keyboard and touch, correct resizing and focus, no simulated receipt, errors/uncertainty observable. Actual native iPad proof required.",
         "requiredReferenceSurface": "package-owned HTML with real Play control, result and count plus a live visual response to observed count",
         "noPerInstrumentAppRegistration": true
+      }
+    },
+    "rights": {
+      "classification": "proprietary",
+      "maintainer": "Fountain Coach",
+      "copyrightNotice": "Copyright © 2026 Fountain Coach, to the extent it holds rights in the original Fountain Coach materials.",
+      "specificationAccess": "public-read",
+      "rightsNotice": "NOTICE.md",
+      "publicationPolicy": "docs/FCIS-Intellectual-Property-and-Publication.md",
+      "blanketOpenSourceLicence": false,
+      "platformRedistributionGranted": false,
+      "privateImplementationRemainsPrivate": true,
+      "preserveExistingLicencesAndMandatoryRights": true,
+      "claimsOwnershipOfThirdPartyStandards": false,
+      "claimsRightsInCustomerOrIndependentDeveloperWork": false,
+      "instrumentDevelopment": {
+        "licence": "LicenseRef-FCIS-Instrument-Development-1.0",
+        "licencePath": "FCIS-INSTRUMENT-DEVELOPMENT-LICENSE.md",
+        "scope": [
+          "FCIS-INSTRUMENT.template.json",
+          "examples/fcis-instrument/"
+        ],
+        "compatibleCommercialInstrumentsPermitted": true,
+        "grantsPlatformAccessOrSigningAuthority": false
       }
     }
   }

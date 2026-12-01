@@ -488,6 +488,24 @@ class FCISWholeSystemContractTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 verifier.check_platform_manifest(candidate,schema)
 
+    def test_proprietary_platform_and_scoped_development_rights(self):
+        verifier, doc, _ = self._atomic_fixture()
+        target = doc["platformTarget"]
+        verifier.check_platform_rights(target)
+        for edit in (
+            lambda x:x.update(classification="open-source"),
+            lambda x:x.update(blanketOpenSourceLicence=True),
+            lambda x:x.update(platformRedistributionGranted=True),
+            lambda x:x.update(preserveExistingLicencesAndMandatoryRights=False),
+            lambda x:x.update(claimsRightsInCustomerOrIndependentDeveloperWork=True),
+            lambda x:x["instrumentDevelopment"]["scope"].append("FCIS-SYSTEM.json"),
+            lambda x:x["instrumentDevelopment"].update(grantsPlatformAccessOrSigningAuthority=True),
+        ):
+            candidate=copy.deepcopy(target)
+            edit(candidate["rights"])
+            with self.assertRaises(ValueError):
+                verifier.check_platform_rights(candidate)
+
     def test_exact_spec_and_http_contract_consistency(self):
         completed = subprocess.run(
             [sys.executable, str(ROOT / "scripts/verify_fcis_system_spec.py")],

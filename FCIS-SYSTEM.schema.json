@@ -1134,7 +1134,8 @@
         "development",
         "acceptance",
         "transition",
-        "protocol"
+        "protocol",
+        "rights"
       ],
       "properties": {
         "contractVersion": {
@@ -2933,6 +2934,102 @@
                 },
                 "hostMessage": {
                   "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "rights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "classification",
+            "maintainer",
+            "copyrightNotice",
+            "specificationAccess",
+            "rightsNotice",
+            "publicationPolicy",
+            "blanketOpenSourceLicence",
+            "platformRedistributionGranted",
+            "privateImplementationRemainsPrivate",
+            "preserveExistingLicencesAndMandatoryRights",
+            "claimsOwnershipOfThirdPartyStandards",
+            "claimsRightsInCustomerOrIndependentDeveloperWork",
+            "instrumentDevelopment"
+          ],
+          "properties": {
+            "classification": {
+              "const": "proprietary"
+            },
+            "maintainer": {
+              "const": "Fountain Coach"
+            },
+            "copyrightNotice": {
+              "const": "Copyright © 2026 Fountain Coach, to the extent it holds rights in the original Fountain Coach materials."
+            },
+            "specificationAccess": {
+              "const": "public-read"
+            },
+            "rightsNotice": {
+              "const": "NOTICE.md"
+            },
+            "publicationPolicy": {
+              "const": "docs/FCIS-Intellectual-Property-and-Publication.md"
+            },
+            "blanketOpenSourceLicence": {
+              "type": "boolean",
+              "const": false
+            },
+            "platformRedistributionGranted": {
+              "type": "boolean",
+              "const": false
+            },
+            "privateImplementationRemainsPrivate": {
+              "type": "boolean",
+              "const": true
+            },
+            "preserveExistingLicencesAndMandatoryRights": {
+              "type": "boolean",
+              "const": true
+            },
+            "claimsOwnershipOfThirdPartyStandards": {
+              "type": "boolean",
+              "const": false
+            },
+            "claimsRightsInCustomerOrIndependentDeveloperWork": {
+              "type": "boolean",
+              "const": false
+            },
+            "instrumentDevelopment": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "licence",
+                "licencePath",
+                "scope",
+                "compatibleCommercialInstrumentsPermitted",
+                "grantsPlatformAccessOrSigningAuthority"
+              ],
+              "properties": {
+                "licence": {
+                  "const": "LicenseRef-FCIS-Instrument-Development-1.0"
+                },
+                "licencePath": {
+                  "const": "FCIS-INSTRUMENT-DEVELOPMENT-LICENSE.md"
+                },
+                "scope": {
+                  "const": [
+                    "FCIS-INSTRUMENT.template.json",
+                    "examples/fcis-instrument/"
+                  ]
+                },
+                "compatibleCommercialInstrumentsPermitted": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "grantsPlatformAccessOrSigningAuthority": {
+                  "type": "boolean",
+                  "const": false
                 }
               }
             }

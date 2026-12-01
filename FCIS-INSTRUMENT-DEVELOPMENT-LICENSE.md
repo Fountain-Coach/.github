@@ -3,7 +3,7 @@
 **Effective:** 1 December 2026
 **Identifier:** LicenseRef-FCIS-Instrument-Development-1.0
 
-Copyright © 2026 Fountain Coach, to the extent it holds the relevant rights. This limited permission applies only to original Fountain Coach material in the published authoring template \`FCIS-INSTRUMENT.template.json\` and the synthetic reference instrument under \`examples/fcis-instrument/\`, excluding third-party material and material governed by another express licence (the Covered Materials).
+Copyright © 2026 Fountain Coach, to the extent it holds the relevant rights. This limited permission applies only to original Fountain Coach material in the published authoring template `FCIS-INSTRUMENT.template.json` and the synthetic reference instrument under `examples/fcis-instrument/`, excluding third-party material and material governed by another express licence (the Covered Materials).
 
 ## Permission
 
