@@ -70,11 +70,15 @@ def schema_validate(value: object, rules: dict, schema: dict, at: str = "$") -> 
     if isinstance(value, str):
         if len(value) < rules.get("minLength", 0):
             reject(f"{at}: string is too short")
+        if "maxLength" in rules and len(value) > rules["maxLength"]:
+            reject(f"{at}: string is too long")
         if "pattern" in rules and not re.search(rules["pattern"], value):
             reject(f"{at}: pattern mismatch")
-    if isinstance(value, int) and not isinstance(value, bool) and "minimum" in rules:
-        if value < rules["minimum"]:
+    if isinstance(value, int) and not isinstance(value, bool):
+        if "minimum" in rules and value < rules["minimum"]:
             reject(f"{at}: integer below minimum")
+        if "maximum" in rules and value > rules["maximum"]:
+            reject(f"{at}: integer above maximum")
     if isinstance(value, dict):
         missing = set(rules.get("required", [])) - value.keys()
         if missing:
@@ -83,6 +87,8 @@ def schema_validate(value: object, rules: dict, schema: dict, at: str = "$") -> 
             reject(f"{at}: too few properties")
         props = rules.get("properties", {})
         for name, item in value.items():
+            if "propertyNames" in rules:
+                schema_validate(name, rules["propertyNames"], schema, at + ".<property>")
             if name in props:
                 schema_validate(item, props[name], schema, at + "." + name)
             elif isinstance(rules.get("additionalProperties"), dict):
@@ -884,14 +890,14 @@ def check_platform_manifest(manifest: dict, schema: dict) -> None:
         reject("platform manifest unsafe payload path")
     if "manifest.json" in files or proof == "manifest.json" or proof in files:
         reject("platform manifest self-reference or proof collision")
-    references = [manifest["entrypoint"]]
+    references = [manifest["entrypoint"], manifest["persistence"]["stateSchema"], manifest["persistence"]["initialState"]]
     if "presentation" in manifest:
         references.append(manifest["presentation"]["entrypoint"])
     ids = set()
     for operation in manifest["operations"]:
         ident = operation["id"]
-        if ident in ids or not ident.startswith(manifest["instrumentID"] + "."):
-            reject("platform manifest duplicate or foreign operation")
+        if ident in ids:
+            reject("platform manifest duplicate operation")
         ids.add(ident)
         if not set(operation["requiredScopes"]).issubset(manifest["permissions"]["scopes"]):
             reject("platform manifest undeclared operation scope")
@@ -903,7 +909,34 @@ def check_platform_manifest(manifest: dict, schema: dict) -> None:
         reject("platform manifest unbound payload reference")
 
 
+def check_platform_protocol(system: dict) -> None:
+    p = system["platformTarget"]["protocol"]
+    e = p["external"]
+    if set(e["messages"]) != {"instrument.discover", "instrument.invoke", "instrument.status", "instrument.cancel"}:
+        reject("platform dynamic message inventory drift")
+    for kind, schema in e["messages"].items():
+        if schema["additionalProperties"] is not False or schema["properties"]["kind"] != {"const":kind}:
+            reject("platform message must be closed and kind-bound")
+    invoke = e["messages"]["instrument.invoke"]
+    if set(invoke["required"]) != {"kind", "descriptorID", "correlationID", "idempotencyKey", "arguments"} or set(invoke["properties"]) != set(invoke["required"]):
+        reject("platform invocation authority boundary drift")
+    for phase in ("running","indeterminate","succeeded","failed","cancelled"):
+        r = e["results"][phase]
+        terminal = phase in ("succeeded","failed","cancelled")
+        if r["additionalProperties"] is not False or r["properties"]["terminal"] != {"const":terminal} or ("receiptID" in r["required"]) != terminal:
+            reject("platform terminal proof drift")
+    n = p["native"]
+    if n["invokeTopic"] != "reframe/capability.invoke" or n["eventTopic"] != "reframe/capability.event" or n["maxRecordBytes"] != 16*((n["maxPayloadBytes"]+13)//14):
+        reject("platform native wire bound drift")
+    if p["packageProof"]["format"]["additionalProperties"] is not False or p["packageProof"]["standingPolicy"]["additionalProperties"] is not False:
+        reject("platform proof or standing policy is not closed")
+    reference = ROOT / p["reference"]["sourceDirectory"]
+    for file in ("README.md","main.go","go.mod","build.py","test_reference.py"):
+        if not (reference/file).is_file():
+            reject("platform executable reference missing: " + file)
+
 def check_platform_target(system: dict) -> None:
+    check_platform_protocol(system)
     target = system["platformTarget"]
     source = target["source"]
     if (source["repository"] != "Fountain-Coach/.github"

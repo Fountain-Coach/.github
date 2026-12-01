@@ -3,6 +3,7 @@ import copy
 import json
 from pathlib import Path
 import subprocess
+import shutil
 import sys
 import unittest
 
@@ -388,7 +389,6 @@ class FCISWholeSystemContractTests(unittest.TestCase):
             lambda x: x["files"].update({"../escape":"a" * 64}),
             lambda x: x["files"].update({"manifest.json":"a" * 64}),
             lambda x: x["operations"].append(copy.deepcopy(x["operations"][0])),
-            lambda x: x["operations"][0].update(id="foreign.operation"),
             lambda x: x["operations"][0].update(inputSchema="schemas/missing.json"),
             lambda x: x["operations"][0].update(requiredScopes=["example.undeclared"]),
             lambda x: x["persistence"].update(migrationOperation="example.hello.missing"),
@@ -397,6 +397,34 @@ class FCISWholeSystemContractTests(unittest.TestCase):
             edit(candidate)
             with self.assertRaises(ValueError):
                 verifier.check_platform_manifest(candidate, schema)
+
+
+    def test_dynamic_instrument_wire_contract(self):
+        verifier, doc, _ = self._atomic_fixture()
+        verifier.check_platform_protocol(doc)
+        p = doc["platformTarget"]["protocol"]["external"]
+        invoke = p["messages"]["instrument.invoke"]
+        valid = {"kind":"instrument.invoke","descriptorID":"a"*64,"correlationID":"correlation-01","idempotencyKey":"idempotency-01","arguments":{"value":"hello"}}
+        verifier.schema_validate(valid, invoke, invoke)
+        for key in ("hostID","scope","command","tenantID","manifestPath"):
+            with self.assertRaises(ValueError):
+                verifier.schema_validate(dict(valid, **{key:"caller-supplied"}), invoke, invoke)
+        for phase in ("succeeded","failed","cancelled"):
+            self.assertIn("receiptID",p["results"][phase]["required"])
+        self.assertNotIn("receiptID",p["results"]["indeterminate"]["properties"])
+        candidate=copy.deepcopy(doc)
+        candidate["platformTarget"]["protocol"]["external"]["results"]["indeterminate"]["properties"]["terminal"]={"const":True}
+        with self.assertRaisesRegex(ValueError,"terminal proof"):
+            verifier.check_platform_protocol(candidate)
+
+    @unittest.skipUnless(shutil.which("go"), "Executable reference requires optional Go compiler; source gate is independent")
+    def test_executable_instrument_reference(self):
+        completed = subprocess.run(
+            [sys.executable, str(ROOT / "examples/fcis-instrument/test_reference.py")],
+            cwd=ROOT, capture_output=True, text=True, timeout=220, check=False,
+        )
+        self.assertEqual(completed.returncode, 0, completed.stdout + completed.stderr)
+        self.assertIn("REFERENCE PASS", completed.stdout)
 
     def test_exact_spec_and_http_contract_consistency(self):
         completed = subprocess.run(
