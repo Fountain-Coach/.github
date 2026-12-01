@@ -1094,7 +1094,29 @@ def check_platform_protocol(system: dict) -> None:
         if not (reference/file).is_file():
             reject("platform executable reference missing: " + file)
 
+def check_platform_rights(target: dict) -> None:
+    rights = target["rights"]
+    dev = rights["instrumentDevelopment"]
+    if (rights["classification"] != "proprietary" or rights["specificationAccess"] != "public-read"
+            or rights["blanketOpenSourceLicence"] or rights["platformRedistributionGranted"]
+            or not rights["privateImplementationRemainsPrivate"]
+            or not rights["preserveExistingLicencesAndMandatoryRights"]
+            or rights["claimsOwnershipOfThirdPartyStandards"]
+            or rights["claimsRightsInCustomerOrIndependentDeveloperWork"]
+            or dev["scope"] != ["FCIS-INSTRUMENT.template.json","examples/fcis-instrument/"]
+            or not dev["compatibleCommercialInstrumentsPermitted"]
+            or dev["grantsPlatformAccessOrSigningAuthority"]):
+        reject("platform rights boundary drift")
+    for path in (rights["rightsNotice"], rights["publicationPolicy"], dev["licencePath"]):
+        if not (ROOT / path).is_file():
+            reject("platform rights source missing: " + path)
+    licence = (ROOT / dev["licencePath"]).read_text(encoding="utf-8")
+    if dev["licence"] not in licence or not all(path in licence for path in dev["scope"]):
+        reject("platform instrument development permission scope mismatch")
+
+
 def check_platform_target(system: dict) -> None:
+    check_platform_rights(system["platformTarget"])
     check_platform_protocol(system)
     target = system["platformTarget"]
     source = target["source"]
