@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Executable wire proof using a synthetic Host; never a production loader."""
+import copy
 import hashlib
 import json
 import os
@@ -99,6 +100,44 @@ def main():
         verifier.schema_validate(profile,protocol["native"]["profile"],protocol["native"]["profile"])
         assert profile["identity"]==IDENTITY and profile["operations"]==[OP] and profile["manifestSHA256"]==hashlib.sha256((package/"manifest.json").read_bytes()).hexdigest()
         first=proposal(replies[-1],0,1,"Ada")
+        wire=json.loads(replies[-1][1:])
+        emitted=json.loads(wire["body"]["payload"]["portEvents"])
+        assert emitted==[{"portID":"greeting","payload":first["result"]}]
+        ui=package/manifest["presentation"]["entrypoint"]
+        assert hashlib.sha256(ui.read_bytes()).hexdigest()==manifest["files"][manifest["presentation"]["entrypoint"]]
+        assert "fcis.mount.v1" in ui.read_text()
+        # Two actual separately built processes. The fixture explicitly models
+        # a committed sender result; it is not the native graph/Store runtime.
+        subprocess.run([sys.executable,str(HERE/"build.py"),"--output",str(target),"--source-revision",revision,"--instrument-id","example.reference-receiver","--receiver"],check=True,timeout=90)
+        receiver=target/"example.reference-receiver.fcis"
+        recv_manifest=verifier.load(receiver/"manifest.json")
+        verifier.check_platform_manifest(recv_manifest,schema)
+        assert recv_manifest["ports"][0]["direction"]=="input"
+        assert manifest["files"][manifest["ports"][0]["schema"]]==recv_manifest["files"][recv_manifest["ports"][0]["schema"]]
+        bound={"sender":{"manifest":manifest,"manifestSHA256":hashlib.sha256((package/"manifest.json").read_bytes()).hexdigest()},"receiver":{"manifest":recv_manifest,"manifestSHA256":hashlib.sha256((receiver/"manifest.json").read_bytes()).hexdigest()}}
+        def endpoint(node):
+            entry=bound[node];port=entry["manifest"]["ports"][0]
+            return {"instanceID":node,"portID":port["id"],"manifestSHA256":entry["manifestSHA256"],"schemaSHA256":entry["manifest"]["files"][port["schema"]]}
+        graph={"compositionID":"reference-composition","revision":0,"nodes":["sender","receiver"],"edges":[{"edgeID":"a"*64,"from":endpoint("sender"),"to":endpoint("receiver"),"queueLimit":8,"overflow":"backpressure","deadlineMilliseconds":1000}]}
+        verifier.check_platform_graph(graph,protocol,bound)
+        for edit in (lambda x:x["edges"][0]["to"].update(portID="undeclared"),lambda x:x["edges"][0]["to"].update(schemaSHA256="0"*64),lambda x:x["edges"][0].update(overflow="drop-transient-latest"),lambda x:x["edges"][0].update(queueLimit=17)):
+            candidate=copy.deepcopy(graph);edit(candidate)
+            try:
+                verifier.check_platform_graph(candidate,protocol,bound)
+            except ValueError:
+                pass
+            else:
+                raise AssertionError("invalid graph edge accepted")
+        receiver_wire=json.loads(invoke("Ada",0,0)[1:])
+        body=receiver_wire["body"]
+        body["payload"].update(service="example.reference-receiver@0.1.0",operation="example.reference-receiver.receive")
+        body["arguments"]={"greeting":emitted[0]["payload"]["greeting"],"count":str(emitted[0]["payload"]["count"]),"fcisStateRevision":"0","fcisState":json.dumps({"received":0,"last":""})}
+        response=run(receiver,record(b"\x7d"+json.dumps(receiver_wire,separators=(",",":")).encode()))
+        prepared=json.loads(response[0][1:])["body"]["payload"]
+        assert prepared["phase"]=="prepared" and "receiptID" not in prepared
+        received=json.loads(prepared["result"])
+        verifier.schema_validate(received,verifier.load(receiver/"schemas/receiver-events.json"),{})
+        assert received["replacementState"]=={"received":1,"last":"Hello, Ada!"}
         verifier.schema_validate(first,verifier.load(package/"schemas/hello-events.json"),{})
         # Fixture Host carries the prepared state across a real process exit.
         # It is deliberately not a substitute for FountainStore CAS evidence.
@@ -107,5 +146,5 @@ def main():
         refused=run(package,record(invoke("Ada",0,0,extra={"unknown":"not declared"})))
         assert json.loads(refused[0][1:])["body"]["payload"]["phase"]=="refused"
         assert not run(package,struct.pack(">I",1)+b"x",expected=1)
-    print("REFERENCE PASS: actual compiled peer, profile, Property Exchange, typed prepared result, state continuity fixture, malformed and undeclared arguments refused. No production, Store or live MCP claim.")
+    print("REFERENCE PASS: actual compiled peer, profile, Property Exchange, typed prepared result, two compiled peers with typed event proposal, state continuity fixture, package UI digest, malformed and undeclared arguments refused. No production, Store or live MCP claim.")
 if __name__=="__main__":main()

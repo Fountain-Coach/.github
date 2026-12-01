@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Reference instrument</title>
+<style>
+:root{color-scheme:light dark;font:16px system-ui}body{margin:0;padding:16px}main{max-width:28rem;margin:auto}label,input,button{display:block}input,button{box-sizing:border-box;font:inherit;width:100%;padding:12px;margin:6px 0 14px}button{cursor:pointer}svg{width:100%;height:auto;color:currentColor}#needle{transform-origin:100px 100px;transition:transform .28s ease}output{display:block;min-height:1.6em}@media(prefers-reduced-motion:reduce){#needle{transition:none}}
+</style>
+</head>
+<body><main>
+<h1>Reference instrument</h1>
+<p id="identity">Awaiting FCIS</p>
+<svg viewBox="0 0 200 116" role="img" aria-label="Instrument count indicator">
+<path d="M25 100 A75 75 0 0 1 175 100" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<path id="needle" d="M100 100 L32 100" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="100" cy="100" r="4" fill="currentColor"/>
+</svg>
+<label for="name">Name</label><input id="name" maxlength="80" autocomplete="off" value="Ada">
+<button id="play" disabled>Play</button>
+<output id="greeting" aria-live="polite"></output>
+<p>Persisted count: <span id="count">—</span></p>
+<p id="status" role="status">Not connected</p>
+</main><script>
+"use strict";
+(() => {
+ const byId=id=>document.getElementById(id);
+ let port=null,operation=null,pending=null;
+ const state=value=>{
+   if (!value||!Number.isSafeInteger(value.count)||value.count<0) return;
+   byId("count").textContent=String(value.count);
+   byId("needle").style.transform="rotate("+Math.min(value.count,10)*18+"deg)";
+ };
+ window.addEventListener("message",function mount(event){
+   const data=event.data;
+   if(port||event.source!==window.parent||!data||data.type!=="fcis.mount.v1"||event.ports.length!==1||!Array.isArray(data.operationIDs))return;
+   operation=data.operationIDs.find(x=>typeof x==="string"&&x.endsWith(".say"));
+   if(!operation)return;
+   port=event.ports[0];
+   window.removeEventListener("message",mount);
+   byId("identity").textContent=data.instanceID;
+   state(data.state);byId("play").disabled=false;byId("status").textContent="Ready";
+   port.onmessage=({data:m})=>{
+     if(!m||!["state","execution"].includes(m.type))return;
+     if(m.type==="execution"&&m.requestKey!==pending)return;
+     state(m.state);
+     if(m.type==="execution"){
+       byId("status").textContent=String(m.summary||m.outcome||"");
+       if(m.outcome==="succeeded"&&m.result&&typeof m.result.greeting==="string")byId("greeting").textContent=m.result.greeting;
+       if(["succeeded","failed","cancelled","refused"].includes(m.outcome)){pending=null;byId("play").disabled=false;}
+     }
+   };
+   port.start();
+ });
+ byId("play").addEventListener("click",()=>{
+   const name=byId("name").value.trim();
+   if(!port||pending||!name||Array.from(name).length>80)return;
+   const bytes=new Uint8Array(16);crypto.getRandomValues(bytes);
+   pending=Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("");
+   byId("play").disabled=true;byId("status").textContent="Requested";
+   port.postMessage({type:"invoke",operationID:operation,requestKey:pending,arguments:{name}});
+ });
+})();
+</script></body></html>

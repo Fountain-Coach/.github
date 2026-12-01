@@ -445,6 +445,49 @@ class FCISWholeSystemContractTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 verifier.check_platform_reference_host(candidate)
 
+    def test_durable_status_selectors_and_refinement_invariants(self):
+        verifier, doc, _ = self._atomic_fixture()
+        target = doc["platformTarget"]
+        verifier.check_platform_refinement(target)
+        status = target["protocol"]["external"]["messages"]["instrument.status"]
+        base = {"kind": "instrument.status"}
+        for selector in ({"executionID":"a"*64}, {"idempotencyKey":"request-0001","afterSequence":3}, {"recent":True,"limit":5}):
+            verifier.schema_validate(dict(base, **selector), status, status)
+        for selector in ({}, {"executionID":"a"*64,"idempotencyKey":"request-0001"}, {"recent":True,"afterSequence":0}, {"recent":True,"limit":101}, {"recent":True,"tenantID":"foreign"}):
+            with self.assertRaises(ValueError):
+                verifier.schema_validate(dict(base, **selector), status, status)
+        for edit in (
+            lambda x:x["protocol"]["external"]["recovery"].update(statusRedispatches=True),
+            lambda x:x["protocol"]["external"]["recovery"].update(requestKeyIndependentOfAuthorizationEvent=False),
+            lambda x:x["protocol"]["native"]["interoperability"].update(compatibilityIsStandardsEvidence=True),
+            lambda x:x["protocol"]["ensemble"].update(newEventBus=True),
+            lambda x:x["protocol"]["packageProof"]["automation"].update(arbitrarySigningEndpoint=True),
+            lambda x:x["acceptance"]["referenceHost"]["referenceSurface"].update(packageOwnedRequired=False),
+            lambda x:x["acceptance"]["timing"].update(activationMaxMilliseconds=60000),
+        ):
+            candidate=copy.deepcopy(target)
+            edit(candidate)
+            with self.assertRaises(ValueError):
+                verifier.check_platform_refinement(candidate)
+
+    def test_manifest_declared_ports_and_effects(self):
+        verifier, _, _ = self._atomic_fixture()
+        schema=verifier.load(ROOT/"FCIS-INSTRUMENT.schema.json")
+        template=verifier.load(ROOT/"FCIS-INSTRUMENT.template.json")
+        verifier.check_platform_manifest(template,schema)
+        for edit in (
+            lambda x:x["ports"][0].update(schema="schemas/absent.json"),
+            lambda x:x["ports"][0].update(direction="input"),
+            lambda x:x["ports"].append(copy.deepcopy(x["ports"][0])),
+            lambda x:x["operations"][0]["effect"].update(resource="declared-mediated-resource"),
+            lambda x:x["operations"][0]["effect"].update(kind="mediated-effect"),
+            lambda x:x["resources"].update(concurrentInvocations=33),
+        ):
+            candidate=copy.deepcopy(template)
+            edit(candidate)
+            with self.assertRaises(ValueError):
+                verifier.check_platform_manifest(candidate,schema)
+
     def test_exact_spec_and_http_contract_consistency(self):
         completed = subprocess.run(
             [sys.executable, str(ROOT / "scripts/verify_fcis_system_spec.py")],

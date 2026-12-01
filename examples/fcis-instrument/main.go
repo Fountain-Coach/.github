@@ -18,6 +18,14 @@ import (
 
 var instrumentID = "example.hello"
 var version = "0.1.0"
+var role = "sender"
+
+func operationID() string {
+	if role == "receiver" {
+		return instrumentID + ".receive"
+	}
+	return instrumentID + ".say"
+}
 
 const (
 	operationVersion = "0.1.0"
@@ -226,7 +234,7 @@ func validWire(f flex) bool {
 	return true
 }
 func event(req wire, phase, code, summary, result string) ([]byte, error) {
-	p := map[string]string{"operation": instrumentID + ".say", "correlationId": req.Correlation, "phase": phase, "summary": summary}
+	p := map[string]string{"operation": operationID(), "correlationId": req.Correlation, "phase": phase, "summary": summary}
 	if code != "" {
 		p["code"] = code
 	}
@@ -249,8 +257,11 @@ func invoke(raw []byte) ([]byte, error) {
 	p := e.Payload
 	a := e.Arguments
 	refuse := func() ([]byte, error) { return event(e, "refused", "invalid_arguments", "No effect prepared.", "") }
-	if len(p) != 7 || p["service"] != instrumentID+"@"+version || p["operation"] != instrumentID+".say" || p["operationVersion"] != operationVersion || p["sessionId"] != e.Session || !token.MatchString(p["corpusId"]) || !token.MatchString(p["sourceDocumentId"]) || !token.MatchString(p["idempotencyKey"]) {
+	if len(p) != 7 || p["service"] != instrumentID+"@"+version || p["operation"] != operationID() || p["operationVersion"] != operationVersion || p["sessionId"] != e.Session || !token.MatchString(p["corpusId"]) || !token.MatchString(p["sourceDocumentId"]) || !token.MatchString(p["idempotencyKey"]) {
 		return refuse()
+	}
+	if role == "receiver" {
+		return receiveGreeting(e, a, refuse)
 	}
 	if len(a) != 3 || !utf8.ValidString(a["name"]) || utf8.RuneCountInString(a["name"]) < 1 || utf8.RuneCountInString(a["name"]) > 80 {
 		return refuse()
@@ -270,7 +281,51 @@ func invoke(raw []byte) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	return event(e, "prepared", "", "Typed state replacement prepared; no Store mutation claimed.", string(b))
+	reply, err := event(e, "prepared", "", "Typed state replacement prepared; no Store mutation claimed.", string(b))
+	if err != nil {
+		return nil, err
+	}
+	var fOut flex
+	if err = exactJSON(reply[1:], &fOut); err != nil {
+		return nil, err
+	}
+	events, err := json.Marshal([]map[string]any{{"portID": "greeting", "payload": map[string]any{"greeting": "Hello, " + a["name"] + "!", "count": count}}})
+	if err != nil {
+		return nil, err
+	}
+	fOut.Body.Payload["portEvents"] = string(events)
+	b, err = json.Marshal(fOut)
+	if err != nil {
+		return nil, err
+	}
+	return append([]byte{0x7d}, b...), nil
+}
+
+func receiveGreeting(e wire, a map[string]string, refuse func() ([]byte, error)) ([]byte, error) {
+	if len(a) != 4 || !utf8.ValidString(a["greeting"]) || utf8.RuneCountInString(a["greeting"]) < 1 || utf8.RuneCountInString(a["greeting"]) > 88 {
+		return refuse()
+	}
+	received, err := strconv.ParseUint(a["count"], 10, 64)
+	if err != nil || strconv.FormatUint(received, 10) != a["count"] || received > safeInteger {
+		return refuse()
+	}
+	rev, err := strconv.ParseUint(a["fcisStateRevision"], 10, 64)
+	if err != nil || strconv.FormatUint(rev, 10) != a["fcisStateRevision"] || rev >= safeInteger {
+		return refuse()
+	}
+	var old struct {
+		Received *uint64 `json:"received"`
+		Last     *string `json:"last"`
+	}
+	if exactJSON([]byte(a["fcisState"]), &old) != nil || old.Received == nil || *old.Received >= safeInteger || old.Last == nil {
+		return refuse()
+	}
+	result := map[string]any{"received": *old.Received + 1, "last": a["greeting"]}
+	b, err := json.Marshal(map[string]any{"result": result, "expectedStateRevision": rev, "replacementState": result})
+	if err != nil {
+		return nil, err
+	}
+	return event(e, "prepared", "", "Typed receiving effect prepared; no Store mutation claimed.", string(b))
 }
 
 func inquiry() []byte {
@@ -288,7 +343,7 @@ func profileChunks(raw []byte, digest string) ([][]byte, error) {
 	if exactJSON(raw[12:len(raw)-1], &header) != nil || header.Res != profileResource {
 		return nil, errWire
 	}
-	data, err := json.Marshal(map[string]any{"identity": instrumentID + "@" + version, "version": version, "displayName": "Example instrument", "role": "synthetic reference", "operations": []string{instrumentID + ".say"}, "invokeTopic": invokeTopic, "traits": []string{"midi-ci-discovery", "property-exchange", "typed-lifecycle"}, "softwarePeer": true, "propertyExchangeResource": profileResource, "manifestSHA256": digest})
+	data, err := json.Marshal(map[string]any{"identity": instrumentID + "@" + version, "version": version, "displayName": "Example instrument", "role": "synthetic reference", "operations": []string{operationID()}, "invokeTopic": invokeTopic, "traits": []string{"midi-ci-discovery", "property-exchange", "typed-lifecycle"}, "softwarePeer": true, "propertyExchangeResource": profileResource, "manifestSHA256": digest})
 	if err != nil {
 		return nil, err
 	}
