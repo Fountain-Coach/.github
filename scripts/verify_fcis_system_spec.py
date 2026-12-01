@@ -874,7 +874,60 @@ def check_runtime_deployment(system: dict, api: dict) -> None:
         reject("runtime deployment custody or acceptance missing")
 
 
+
+def check_platform_manifest(manifest: dict, schema: dict) -> None:
+    schema_validate(manifest, schema, schema)
+    files = manifest["files"]
+    safe = re.compile(schema["properties"]["entrypoint"]["pattern"])
+    proof = manifest["trustProof"]["path"]
+    if any(not safe.fullmatch(path) for path in files):
+        reject("platform manifest unsafe payload path")
+    if "manifest.json" in files or proof == "manifest.json" or proof in files:
+        reject("platform manifest self-reference or proof collision")
+    references = [manifest["entrypoint"]]
+    if "presentation" in manifest:
+        references.append(manifest["presentation"]["entrypoint"])
+    ids = set()
+    for operation in manifest["operations"]:
+        ident = operation["id"]
+        if ident in ids or not ident.startswith(manifest["instrumentID"] + "."):
+            reject("platform manifest duplicate or foreign operation")
+        ids.add(ident)
+        if not set(operation["requiredScopes"]).issubset(manifest["permissions"]["scopes"]):
+            reject("platform manifest undeclared operation scope")
+        references.extend(operation[k] for k in ("inputSchema", "outputSchema", "eventSchema") if k in operation)
+    migration = manifest["persistence"].get("migrationOperation")
+    if migration is not None and migration not in ids:
+        reject("platform manifest undeclared migration operation")
+    if any(path not in files for path in references):
+        reject("platform manifest unbound payload reference")
+
+
+def check_platform_target(system: dict) -> None:
+    target = system["platformTarget"]
+    source = target["source"]
+    if (source["repository"] != "Fountain-Coach/.github"
+            or source["path"] != "FCIS-PLATFORM.md"
+            or source["blobSha"] != blob_sha(ROOT / source["path"])
+            or source["url"] != f"https://github.com/{source['repository']}/blob/{source['ref']}/{source['path']}"):
+        reject("platform definition immutable source binding mismatch")
+    schema = load(ROOT / target["instrument"]["manifestSchema"])
+    template = load(ROOT / target["instrument"]["authoringTemplate"])
+    check_platform_manifest(template, schema)
+    if template["source"]["revision"] != "0" * 40 or any(
+            digest != "0" * 64 for digest in template["files"].values()):
+        reject("platform authoring template must remain a non-installable example")
+    # The current bridge is not expanded or granted authority by a target.
+    current = system["capabilitySystem"]["mcp"]
+    message = current["connectionDiscovery"]["connectionMessage"]
+    if (message["name"] != target["mcp"]["externalTool"]
+            or message["securitySchemes"] != [{"type": "oauth2", "scopes": [target["mcp"]["externalScope"]]}]
+            or message["directInstrumentCalls"] is not False):
+        reject("platform target changes the incumbent single-bridge boundary")
+
+
 def check(system: dict, api: dict) -> None:
+    check_platform_target(system)
     check_runtime_deployment(system, api)
     check_machine_renewal(system, api)
     check_owner_admin(system, api)

@@ -354,6 +354,50 @@ class FCISWholeSystemContractTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "coverage catalog mismatch"):
             verifier.check_atomic_coverage(candidate, base)
 
+
+    def test_platform_target_contract_is_closed_and_source_bound(self):
+        verifier, doc, _ = self._atomic_fixture()
+        schema = verifier.load(ROOT / "FCIS-SYSTEM.schema.json")
+        verifier.schema_validate(doc, schema, schema)
+        verifier.check_platform_target(doc)
+        for edit in (
+            lambda x: x.pop("platformTarget"),
+            lambda x: x["platformTarget"]["acceptance"]["requiredCounts"].update(platformRebuilds=1),
+            lambda x: x["platformTarget"]["trust"].update(discoveryGrantsExecution=True),
+            lambda x: x["platformTarget"]["mcp"].update(directInstrumentTools=True),
+            lambda x: x["platformTarget"]["installation"].update(neverExecuteUnverifiedBytes=False),
+            lambda x: x["platformTarget"]["voices"].update(creationRequiresPlatformRelease=True),
+            lambda x: x["platformTarget"]["inspizient"].update(additionalApprovalAuthority=True),
+        ):
+            candidate = copy.deepcopy(doc)
+            edit(candidate)
+            with self.assertRaises(ValueError):
+                verifier.schema_validate(candidate, schema, schema)
+        doc["platformTarget"]["source"]["blobSha"] = "0" * 40
+        with self.assertRaisesRegex(ValueError, "immutable source binding"):
+            verifier.check_platform_target(doc)
+
+    def test_instrument_manifest_template_and_negative_cases(self):
+        verifier, _, _ = self._atomic_fixture()
+        schema = verifier.load(ROOT / "FCIS-INSTRUMENT.schema.json")
+        template = verifier.load(ROOT / "FCIS-INSTRUMENT.template.json")
+        verifier.check_platform_manifest(template, schema)
+        for edit in (
+            lambda x: x.update(unknownPrivilege=True),
+            lambda x: x.update(entrypoint="../escape"),
+            lambda x: x["files"].update({"../escape":"a" * 64}),
+            lambda x: x["files"].update({"manifest.json":"a" * 64}),
+            lambda x: x["operations"].append(copy.deepcopy(x["operations"][0])),
+            lambda x: x["operations"][0].update(id="foreign.operation"),
+            lambda x: x["operations"][0].update(inputSchema="schemas/missing.json"),
+            lambda x: x["operations"][0].update(requiredScopes=["example.undeclared"]),
+            lambda x: x["persistence"].update(migrationOperation="example.hello.missing"),
+        ):
+            candidate = copy.deepcopy(template)
+            edit(candidate)
+            with self.assertRaises(ValueError):
+                verifier.check_platform_manifest(candidate, schema)
+
     def test_exact_spec_and_http_contract_consistency(self):
         completed = subprocess.run(
             [sys.executable, str(ROOT / "scripts/verify_fcis_system_spec.py")],

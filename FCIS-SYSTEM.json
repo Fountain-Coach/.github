@@ -7240,5 +7240,228 @@
     ],
     "acceptance": "Live acceptance requires actual owner Console journey, independently committed and restarted history, genuine scoped native MIDI2 instrument work without MCP, authorization refusal and independent Store receipt readback, separate compatibility verification of retained external MCP paths, an actual native returned answer only from an independently verified eligible subscription-only adapter, distinct linked instrument proof, provider disconnect and continuity, authorized export/archive/delete/restore, and witnessed no-dispatch negative cases. If provider support is absent, native mode remains NOT_ESTABLISHED; deterministic FCIS and history remain operable. FCIS-LEARN-01 remains its separate real two-attempt proof. Situated Reframe reference subcase: resolve actual selected manuscript/passage, confirmed Grounding, exact active signed Skills, authorized source revisions and admitted operation identities; observe actual context consumption and independently source-grounded response plus separate receipts where effects occur. Change selection/Grounding, verify stale or unauthorized binding refusal, preserve historical lineage, reopen conversation, distinguish unwired and empty context, and preserve unscoped and deterministic operations while the provider is unavailable. FCIS-POLYPHONY-01 interactive subcase: ordinary eligible external reasoning, distinct persistent voice instruments independently discovered and addressed in a shared scenario, articulated by one eligible reasoning client, real scoped asynchronous MIDI2 instrument invocation and correlated retrieval/intervention, disagreement or revision, authorized contribution and evidence recovery after reconnect and physical iPad Composer observation. Native adapter or separate model-thread absence does not block independently authorized alternative work. The native polyphony subcase must independently witness actual eligible reasoning contribution, mandatory authorization, voice discovery and addressing, Composer and FountainStore communication over the owned MIDI2 plane without MCP. FCIS-REFRAME-VOICE-UNCERTAINTY-01-DELIVERY: verify owner-local exact review and admission, actual protected native Voice read of approved memory and uncertainty context, independent source and receipt lineage, no unauthorized disclosure or repeated effect, restart and changed/revoked-source refusal. Actual model consumption remains separately witnessed; source-only candidate is not production acceptance.",
     "boundaries": "No new database, identity, billing subsystem, automatic Skill promotion, hidden provider entitlement, extra marketplace Skill, public private source, or new P0 first-install dependency. Public interface obligations are distinct from confidential implementation. Existing commercial FCIS service entitlement is separate from prohibited additional reasoning charges. Domain composition and provenance reuse existing sources and private turn custody; no new endpoint, new Store collection, registry, runtime or additional P0 gate. No mandatory MCP, native outbound provider interface, Codex/Copilot, multiple model sessions, new service, new registry or new P0 gate for FCIS-POLYPHONY-01. The native instrument requirement does not alter independent first-owner bootstrap, recovery or deterministic operation. Missing optional provider lanes do not disable other independently authorized work."
+  },
+  "platformTarget": {
+    "contractVersion": "1.0.0",
+    "status": "TARGET__NOT_IMPLEMENTED",
+    "principle": "Copy. Discover. Play.",
+    "source": {
+      "repository": "Fountain-Coach/.github",
+      "ref": "a38ec24f4b19da0ae26aaf80d18e5684604ec9f4",
+      "path": "FCIS-PLATFORM.md",
+      "blobSha": "98c408c32a509059e9588d4a053fab0460b75e67",
+      "url": "https://github.com/Fountain-Coach/.github/blob/a38ec24f4b19da0ae26aaf80d18e5684604ec9f4/FCIS-PLATFORM.md"
+    },
+    "instrument": {
+      "manifestSchema": "FCIS-INSTRUMENT.schema.json",
+      "authoringTemplate": "FCIS-INSTRUMENT.template.json",
+      "manifestName": "manifest.json",
+      "selfDescribing": true,
+      "independentlyVersioned": true,
+      "templateIsInstallable": false
+    },
+    "installation": {
+      "rootAuthority": "initialization.installInput.--root",
+      "relativePath": "instruments",
+      "packageLayout": "direct child directory <instrumentID>.fcis",
+      "discoveryTriggers": [
+        "startup",
+        "filesystem-change",
+        "reconciliation"
+      ],
+      "installAuthority": "owner-controlled location and existing trusted package admission policy",
+      "activationPrerequisites": [
+        "complete-package",
+        "safe-relative-paths",
+        "verified-payload-digests",
+        "existing-trusted-admission-proof",
+        "runtime-and-state-compatibility",
+        "standing-installation-authority",
+        "bounded-runtime-isolation",
+        "live-MIDI-CI-negotiation"
+      ],
+      "privateVerifiedSnapshot": true,
+      "packageManifestIsAuthorityForIdentityNotFilename": true,
+      "rejectSymlinksAndPathEscape": true,
+      "neverExecuteUnverifiedBytes": true,
+      "allowIncompleteCopyToSettleWithoutOwnerAction": true,
+      "atomicActivation": true,
+      "replaceCompatibleSameIdentity": true,
+      "failedReplacement": "retain-previous-working-snapshot",
+      "removeActiveSlot": "withdraw-discovery-and-new-calls; retain-state-and-history; settle-in-flight-work-through-existing-lifecycle",
+      "unexpectedRemovalDuringCopy": "reconcile-stable-slot-before-withdrawal",
+      "implicitDowngrade": false,
+      "preserveStoreOnRemoval": true,
+      "automaticRetryOfUncertainEffects": false
+    },
+    "midi2": {
+      "nativeTransport": "owned typed MIDI2/UMP",
+      "discovery": "MIDI-CI",
+      "descriptions": [
+        "Profiles",
+        "Property Exchange",
+        "owned typed FCIS operation descriptors"
+      ],
+      "distinguishFCISExtensionsFromNormativeMIDI": true,
+      "hardwareRequired": false,
+      "providerRequired": false
+    },
+    "host": {
+      "registry": "derive from live admitted instrument descriptions",
+      "owns": [
+        "loading",
+        "isolation",
+        "lifecycle",
+        "authorization-mediation",
+        "routing",
+        "persistence-access"
+      ],
+      "compiledInstrumentSpecificDispatchRequired": false,
+      "instrumentFailureIsolation": true
+    },
+    "mcp": {
+      "externalTool": "fcis.connect",
+      "externalScope": "fcis.connect",
+      "mode": "dynamic-typed-instrument-discovery-and-invocation",
+      "descriptorSource": "current admitted MIDI2/FCIS-KIT description intersected with current connection policy",
+      "resolveTargetFromVerifiedRegistry": true,
+      "validateArgumentsAgainstExactOperationSchema": true,
+      "checkPolicyAtDispatchAndEffect": true,
+      "directInstrumentTools": false,
+      "arbitraryExecutor": false,
+      "newProviderRegistrationPerInstrument": false,
+      "providerRefreshPerInstrument": false,
+      "existingBridgeUntilReplacementAccepted": true
+    },
+    "canvas": {
+      "mutableApplicationState": true,
+      "optionalInstrumentPresentation": true,
+      "externalPresentation": "compatible MCP app hosts",
+      "machineReadableFallback": true,
+      "ordinaryOperations": [
+        "voice.create",
+        "voice.update",
+        "voice.remove",
+        "ensemble.compose",
+        "canvas.presentation.change",
+        "scene.arrange",
+        "manuscript.edit",
+        "publication.publish"
+      ],
+      "ordinaryOperationsArePlatformReleases": false
+    },
+    "voices": {
+      "identity": "persistent independently addressable MIDI2 instrument instance",
+      "independentOf": [
+        "model",
+        "provider",
+        "process",
+        "thread",
+        "executable-version",
+        "transport-address"
+      ],
+      "creationRequiresNewPackage": false,
+      "creationRequiresPlatformRelease": false
+    },
+    "persistence": {
+      "authority": "FountainStore",
+      "preserveIdentityAndKnowledge": [
+        "restart",
+        "reconnection",
+        "compatible-replacement",
+        "removal"
+      ],
+      "privateTenantCustody": true,
+      "evidenceAutomatic": true
+    },
+    "trust": {
+      "authority": "existing authorization instrument and owner trust policy",
+      "discoveryGrantsExecution": false,
+      "manifestGrantsPrivileges": false,
+      "automaticAdmissionWithinStandingAuthority": true,
+      "ownerIntervention": [
+        "new-authority",
+        "material-risk-change",
+        "unresolvable-exception"
+      ],
+      "preserveExistingSecurityPredicates": true,
+      "enforceDeclaredResourceAndCostBoundaries": true,
+      "preserveProviderCostPolicy": true
+    },
+    "inspizient": {
+      "role": "operational continuity",
+      "additionalApprovalAuthority": false,
+      "detect": [
+        "interruption",
+        "redundancy",
+        "lost-continuity",
+        "disproportionate-effort"
+      ],
+      "reduceWork": true
+    },
+    "development": {
+      "templateFirst": true,
+      "installIndependentOfPlatformRelease": true,
+      "platformReleaseOnlyFor": [
+        "executable-foundation-change",
+        "universal-contract-change"
+      ],
+      "reuseExistingCapabilities": true,
+      "automaticValidationAndRecoveryWithinAuthority": true,
+      "selfDevelopmentThroughAuthorizedInstruments": true
+    },
+    "acceptance": {
+      "scenario": "unknown-instrument-hot-install",
+      "preconditions": [
+        "running-unchanged-platform",
+        "already-connected-authorized-MCP-host",
+        "standing-install-and-operation-authority",
+        "instrument-identity-and-capability-unknown-at-platform-build"
+      ],
+      "actions": [
+        "copy-complete-conforming-package",
+        "discover-through-MIDI-CI",
+        "invoke-through-existing-fcis.connect",
+        "independently-read-result-and-persisted-state",
+        "reconnect-and-read-state",
+        "replace-with-compatible-package",
+        "read-preserved-state",
+        "remove-package",
+        "verify-withdrawal-and-other-instruments"
+      ],
+      "negativeCases": [
+        "partial-copy",
+        "tampered-payload",
+        "untrusted-proof",
+        "path-escape",
+        "incompatible-runtime",
+        "incompatible-state",
+        "duplicate-identity",
+        "failed-replacement",
+        "undeclared-operation",
+        "invalid-arguments",
+        "denied-or-revoked-grant",
+        "uncertain-effect"
+      ],
+      "requiredCounts": {
+        "platformRebuilds": 0,
+        "platformRestarts": 0,
+        "pluginRefreshes": 0,
+        "separateRegistrations": 0,
+        "redundantApprovals": 0,
+        "routineOwnerInterventions": 0
+      },
+      "measureElapsedTime": true,
+      "measureRedundantActions": true,
+      "resultAndStateEvidenceRequired": true,
+      "status": "NOT_LIVE_ACCEPTED"
+    },
+    "transition": {
+      "currentRuntimeContract": "FCIS-STACK.md and FCIS-OPENAPI.json",
+      "currentGenerationCoverageUnchanged": true,
+      "requiresReconciledUniversalTypedBridge": true,
+      "retainIncumbentUntilProven": true,
+      "noNewGrantOrReleaseAuthority": true
+    }
   }
 }

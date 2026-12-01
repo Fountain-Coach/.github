@@ -8,6 +8,7 @@ This repository is the **canonical Git owner of Fountain Coach's organization-wi
 
 | Authority | Canonical source | What it owns |
 | --- | --- | --- |
+| **FCIS instrument template and manifest** | [Schema](FCIS-INSTRUMENT.schema.json) · [Template](FCIS-INSTRUMENT.template.json) | Target package format; the installation and platform acceptance contract is the platformTarget section of FCIS-SYSTEM.json. The template is not an installable package. |
 | **FCIS whole-system specification** | [FCIS-SYSTEM.json](FCIS-SYSTEM.json) · [validation schema](FCIS-SYSTEM.schema.json) | Prerequisite-free FCIS composition: bootstrap, Go Store/vault, owner/customer, OAuth/MCP, Host/MIDI2, Skills/scenarios, frontend, generation coverage and deployment profiles |
 | **FCIS standalone Go stack** | [FCIS-STACK.md](FCIS-STACK.md) | Architecture companion and security invariants; fresh-install independence and optional existing-instance adoption |
 | **FCIS canonical HTTP OpenAPI** | [FCIS-OPENAPI.json](FCIS-OPENAPI.json) | Peer normative HTTP operations and wire schemas for the standalone Go target; all implementation/production statuses separately verified |
