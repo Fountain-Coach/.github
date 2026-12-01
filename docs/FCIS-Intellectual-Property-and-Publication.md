@@ -1,10 +1,16 @@
 # FCIS intellectual property and publication boundary
 
-**Status:** Owner-directed public disclosure and rights-preservation policy, 25 November 2026. Not a legal opinion, patent filing, new licence grant, rights assignment or assertion of registered marks.
+**Status:** Owner-directed public disclosure and rights-preservation policy, 25 November 2026. Updated 1 December 2026: proprietary platform designation and limited instrument-development licence. Not a legal opinion, patent filing, blanket licence grant, rights assignment or assertion of registered marks.
 
 ## Ownership and purpose
 
 Fountain Coach maintains its organization-authored FCIS technology, architecture and source contracts. The customer retains rights in their own data, conversations, work evidence and tenant-derived knowledge; no implicit transfer to the platform, model provider or public repository. Preserve each existing third-party and contribution licence, standards rights, and prior authorized public projection. Record actual rights-holder and contribution authority privately where needed; neither commit authorship nor a GitHub organization name is by itself chain-of-title proof. See [NOTICE.md](../NOTICE.md).
+
+## Proprietary platform and instrument development
+
+The owner designates FCIS as a proprietary, extensible platform with published interoperability interfaces. The organization-authored platform definition, machine-readable system specification and FCIS-specific schemas remain rights-reserved; they are not made open source by public readability. Implementation remains under its existing private custody and separate publication decisions.
+
+The [FCIS Instrument Development Licence 1.0](../FCIS-INSTRUMENT-DEVELOPMENT-LICENSE.md) is the explicit, bounded exception for the published authoring template and synthetic reference. It permits independent compatible instrument development and distribution, including commercial instruments, on its stated terms. It does not grant platform redistribution rights, new access authority, ownership of independent instruments or rights in standards and third-party material. Prior licences, applicable GitHub terms and mandatory law remain intact.
 
 ## Disclosure boundary
 

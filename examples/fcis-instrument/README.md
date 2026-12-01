@@ -1,5 +1,7 @@
 # Executable FCIS instrument reference
 
+The original published authoring reference and template are available under the [FCIS Instrument Development Licence 1.0](../../FCIS-INSTRUMENT-DEVELOPMENT-LICENSE.md). FCIS itself remains proprietary. Existing third-party rights are preserved.
+
 This is a synthetic authoring reference for the [platformTarget.protocol](../../FCIS-SYSTEM.json), not a new runtime, production admission or proof of normative MIDI interoperability. It uses the owned FCIS software-peer v1 compatibility encoding, not normative MIDI2 evidence. The target v2 carrier must be bound once to the released owned MIDI2 implementation, verified independently against Swift and TypeScript, and use existing authorization/Store mechanisms. Do not copy the fixture codec into the standards lane.
 
 Build an unsigned package for the local target:

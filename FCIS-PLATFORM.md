@@ -3,11 +3,13 @@
 
 *Platform Definition — December 2026*
 
-**Status:** Owner-directed canonical platform target, 1 December 2026. This is the official product and architectural direction, not evidence that the dynamic installation mechanism is deployed. The existing typed runtime, authorization and security contracts remain binding until their reconciled replacements are implemented and independently accepted. The owner directs this public high-level platform definition to the central organization repository. No private implementation, credentials, tenant evidence or rights change is included.
+**Status:** Owner-directed canonical platform target, 1 December 2026. This is the official product and architectural direction, not evidence that the dynamic installation mechanism is deployed. The existing typed runtime, authorization and security contracts remain binding until their reconciled replacements are implemented and independently accepted. The owner directs this public high-level platform definition to the central organization repository. No private implementation, credentials or tenant evidence is included. The proprietary designation and narrowly scoped instrument-development permission are recorded below.
+
+**Rights:** Copyright © 2026 Fountain Coach, to the extent it holds rights in the original Fountain Coach materials. All rights reserved except as expressly granted by applicable licences, permissions, law or applicable GitHub terms. The platform and FCIS-specific authored specifications are proprietary; public readability is not an open-source licence. See [NOTICE.md](NOTICE.md) and the [intellectual property policy](docs/FCIS-Intellectual-Property-and-Publication.md). The [instrument-development licence](FCIS-INSTRUMENT-DEVELOPMENT-LICENSE.md) grants limited permission for the published authoring template and reference example, including compatible commercial instruments. It does not license the FCIS runtime or the platform specification for redistribution. Existing third-party and standards rights are respected, and customers and independent instrument authors retain the rights they hold in their own work.
 
 ### 1. Purpose
 
-FCIS is an open, extensible environment for the creation, discovery, composition and performance of MIDI 2.0 instruments.
+FCIS is a proprietary, extensible instrument platform developed and maintained by Fountain Coach for the creation, discovery, composition and performance of MIDI 2.0 instruments. It supports interoperability through published interfaces and established standards.
 
 An instrument may embody a computational capability, an artistic process, a reasoning faculty, an interactive application, a physical device or a relationship with an external service.
 
