@@ -34,7 +34,8 @@
     "sourcePinPolicy",
     "coverageBaseline",
     "knownSpecificationLimitations",
-    "reasoningAndConversationSystem"
+    "reasoningAndConversationSystem",
+    "platformTarget"
   ],
   "properties": {
     "kind": {
@@ -1109,6 +1110,693 @@
         "boundaries": {
           "type": "string",
           "minLength": 20
+        }
+      }
+    },
+    "platformTarget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contractVersion",
+        "status",
+        "principle",
+        "source",
+        "instrument",
+        "installation",
+        "midi2",
+        "host",
+        "mcp",
+        "canvas",
+        "voices",
+        "persistence",
+        "trust",
+        "inspizient",
+        "development",
+        "acceptance",
+        "transition"
+      ],
+      "properties": {
+        "contractVersion": {
+          "const": "1.0.0"
+        },
+        "status": {
+          "const": "TARGET__NOT_IMPLEMENTED"
+        },
+        "principle": {
+          "const": "Copy. Discover. Play."
+        },
+        "source": {
+          "$ref": "#/$defs/gitSource"
+        },
+        "instrument": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "manifestSchema",
+            "authoringTemplate",
+            "manifestName",
+            "selfDescribing",
+            "independentlyVersioned",
+            "templateIsInstallable"
+          ],
+          "properties": {
+            "manifestSchema": {
+              "const": "FCIS-INSTRUMENT.schema.json"
+            },
+            "authoringTemplate": {
+              "const": "FCIS-INSTRUMENT.template.json"
+            },
+            "manifestName": {
+              "const": "manifest.json"
+            },
+            "selfDescribing": {
+              "const": true,
+              "type": "boolean"
+            },
+            "independentlyVersioned": {
+              "const": true,
+              "type": "boolean"
+            },
+            "templateIsInstallable": {
+              "const": false,
+              "type": "boolean"
+            }
+          }
+        },
+        "installation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "rootAuthority",
+            "relativePath",
+            "packageLayout",
+            "discoveryTriggers",
+            "installAuthority",
+            "activationPrerequisites",
+            "privateVerifiedSnapshot",
+            "packageManifestIsAuthorityForIdentityNotFilename",
+            "rejectSymlinksAndPathEscape",
+            "neverExecuteUnverifiedBytes",
+            "allowIncompleteCopyToSettleWithoutOwnerAction",
+            "atomicActivation",
+            "replaceCompatibleSameIdentity",
+            "failedReplacement",
+            "removeActiveSlot",
+            "unexpectedRemovalDuringCopy",
+            "implicitDowngrade",
+            "preserveStoreOnRemoval",
+            "automaticRetryOfUncertainEffects"
+          ],
+          "properties": {
+            "rootAuthority": {
+              "const": "initialization.installInput.--root"
+            },
+            "relativePath": {
+              "const": "instruments"
+            },
+            "packageLayout": {
+              "const": "direct child directory <instrumentID>.fcis"
+            },
+            "discoveryTriggers": {
+              "const": [
+                "startup",
+                "filesystem-change",
+                "reconciliation"
+              ]
+            },
+            "installAuthority": {
+              "const": "owner-controlled location and existing trusted package admission policy"
+            },
+            "activationPrerequisites": {
+              "const": [
+                "complete-package",
+                "safe-relative-paths",
+                "verified-payload-digests",
+                "existing-trusted-admission-proof",
+                "runtime-and-state-compatibility",
+                "standing-installation-authority",
+                "bounded-runtime-isolation",
+                "live-MIDI-CI-negotiation"
+              ]
+            },
+            "privateVerifiedSnapshot": {
+              "const": true,
+              "type": "boolean"
+            },
+            "packageManifestIsAuthorityForIdentityNotFilename": {
+              "const": true,
+              "type": "boolean"
+            },
+            "rejectSymlinksAndPathEscape": {
+              "const": true,
+              "type": "boolean"
+            },
+            "neverExecuteUnverifiedBytes": {
+              "const": true,
+              "type": "boolean"
+            },
+            "allowIncompleteCopyToSettleWithoutOwnerAction": {
+              "const": true,
+              "type": "boolean"
+            },
+            "atomicActivation": {
+              "const": true,
+              "type": "boolean"
+            },
+            "replaceCompatibleSameIdentity": {
+              "const": true,
+              "type": "boolean"
+            },
+            "failedReplacement": {
+              "const": "retain-previous-working-snapshot"
+            },
+            "removeActiveSlot": {
+              "const": "withdraw-discovery-and-new-calls; retain-state-and-history; settle-in-flight-work-through-existing-lifecycle"
+            },
+            "unexpectedRemovalDuringCopy": {
+              "const": "reconcile-stable-slot-before-withdrawal"
+            },
+            "implicitDowngrade": {
+              "const": false,
+              "type": "boolean"
+            },
+            "preserveStoreOnRemoval": {
+              "const": true,
+              "type": "boolean"
+            },
+            "automaticRetryOfUncertainEffects": {
+              "const": false,
+              "type": "boolean"
+            }
+          }
+        },
+        "midi2": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "nativeTransport",
+            "discovery",
+            "descriptions",
+            "distinguishFCISExtensionsFromNormativeMIDI",
+            "hardwareRequired",
+            "providerRequired"
+          ],
+          "properties": {
+            "nativeTransport": {
+              "const": "owned typed MIDI2/UMP"
+            },
+            "discovery": {
+              "const": "MIDI-CI"
+            },
+            "descriptions": {
+              "const": [
+                "Profiles",
+                "Property Exchange",
+                "owned typed FCIS operation descriptors"
+              ]
+            },
+            "distinguishFCISExtensionsFromNormativeMIDI": {
+              "const": true,
+              "type": "boolean"
+            },
+            "hardwareRequired": {
+              "const": false,
+              "type": "boolean"
+            },
+            "providerRequired": {
+              "const": false,
+              "type": "boolean"
+            }
+          }
+        },
+        "host": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "registry",
+            "owns",
+            "compiledInstrumentSpecificDispatchRequired",
+            "instrumentFailureIsolation"
+          ],
+          "properties": {
+            "registry": {
+              "const": "derive from live admitted instrument descriptions"
+            },
+            "owns": {
+              "const": [
+                "loading",
+                "isolation",
+                "lifecycle",
+                "authorization-mediation",
+                "routing",
+                "persistence-access"
+              ]
+            },
+            "compiledInstrumentSpecificDispatchRequired": {
+              "const": false,
+              "type": "boolean"
+            },
+            "instrumentFailureIsolation": {
+              "const": true,
+              "type": "boolean"
+            }
+          }
+        },
+        "mcp": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "externalTool",
+            "externalScope",
+            "mode",
+            "descriptorSource",
+            "resolveTargetFromVerifiedRegistry",
+            "validateArgumentsAgainstExactOperationSchema",
+            "checkPolicyAtDispatchAndEffect",
+            "directInstrumentTools",
+            "arbitraryExecutor",
+            "newProviderRegistrationPerInstrument",
+            "providerRefreshPerInstrument",
+            "existingBridgeUntilReplacementAccepted"
+          ],
+          "properties": {
+            "externalTool": {
+              "const": "fcis.connect"
+            },
+            "externalScope": {
+              "const": "fcis.connect"
+            },
+            "mode": {
+              "const": "dynamic-typed-instrument-discovery-and-invocation"
+            },
+            "descriptorSource": {
+              "const": "current admitted MIDI2/FCIS-KIT description intersected with current connection policy"
+            },
+            "resolveTargetFromVerifiedRegistry": {
+              "const": true,
+              "type": "boolean"
+            },
+            "validateArgumentsAgainstExactOperationSchema": {
+              "const": true,
+              "type": "boolean"
+            },
+            "checkPolicyAtDispatchAndEffect": {
+              "const": true,
+              "type": "boolean"
+            },
+            "directInstrumentTools": {
+              "const": false,
+              "type": "boolean"
+            },
+            "arbitraryExecutor": {
+              "const": false,
+              "type": "boolean"
+            },
+            "newProviderRegistrationPerInstrument": {
+              "const": false,
+              "type": "boolean"
+            },
+            "providerRefreshPerInstrument": {
+              "const": false,
+              "type": "boolean"
+            },
+            "existingBridgeUntilReplacementAccepted": {
+              "const": true,
+              "type": "boolean"
+            }
+          }
+        },
+        "canvas": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mutableApplicationState",
+            "optionalInstrumentPresentation",
+            "externalPresentation",
+            "machineReadableFallback",
+            "ordinaryOperations",
+            "ordinaryOperationsArePlatformReleases"
+          ],
+          "properties": {
+            "mutableApplicationState": {
+              "const": true,
+              "type": "boolean"
+            },
+            "optionalInstrumentPresentation": {
+              "const": true,
+              "type": "boolean"
+            },
+            "externalPresentation": {
+              "const": "compatible MCP app hosts"
+            },
+            "machineReadableFallback": {
+              "const": true,
+              "type": "boolean"
+            },
+            "ordinaryOperations": {
+              "const": [
+                "voice.create",
+                "voice.update",
+                "voice.remove",
+                "ensemble.compose",
+                "canvas.presentation.change",
+                "scene.arrange",
+                "manuscript.edit",
+                "publication.publish"
+              ]
+            },
+            "ordinaryOperationsArePlatformReleases": {
+              "const": false,
+              "type": "boolean"
+            }
+          }
+        },
+        "voices": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "identity",
+            "independentOf",
+            "creationRequiresNewPackage",
+            "creationRequiresPlatformRelease"
+          ],
+          "properties": {
+            "identity": {
+              "const": "persistent independently addressable MIDI2 instrument instance"
+            },
+            "independentOf": {
+              "const": [
+                "model",
+                "provider",
+                "process",
+                "thread",
+                "executable-version",
+                "transport-address"
+              ]
+            },
+            "creationRequiresNewPackage": {
+              "const": false,
+              "type": "boolean"
+            },
+            "creationRequiresPlatformRelease": {
+              "const": false,
+              "type": "boolean"
+            }
+          }
+        },
+        "persistence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "authority",
+            "preserveIdentityAndKnowledge",
+            "privateTenantCustody",
+            "evidenceAutomatic"
+          ],
+          "properties": {
+            "authority": {
+              "const": "FountainStore"
+            },
+            "preserveIdentityAndKnowledge": {
+              "const": [
+                "restart",
+                "reconnection",
+                "compatible-replacement",
+                "removal"
+              ]
+            },
+            "privateTenantCustody": {
+              "const": true,
+              "type": "boolean"
+            },
+            "evidenceAutomatic": {
+              "const": true,
+              "type": "boolean"
+            }
+          }
+        },
+        "trust": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "authority",
+            "discoveryGrantsExecution",
+            "manifestGrantsPrivileges",
+            "automaticAdmissionWithinStandingAuthority",
+            "ownerIntervention",
+            "preserveExistingSecurityPredicates",
+            "enforceDeclaredResourceAndCostBoundaries",
+            "preserveProviderCostPolicy"
+          ],
+          "properties": {
+            "authority": {
+              "const": "existing authorization instrument and owner trust policy"
+            },
+            "discoveryGrantsExecution": {
+              "const": false,
+              "type": "boolean"
+            },
+            "manifestGrantsPrivileges": {
+              "const": false,
+              "type": "boolean"
+            },
+            "automaticAdmissionWithinStandingAuthority": {
+              "const": true,
+              "type": "boolean"
+            },
+            "ownerIntervention": {
+              "const": [
+                "new-authority",
+                "material-risk-change",
+                "unresolvable-exception"
+              ]
+            },
+            "preserveExistingSecurityPredicates": {
+              "const": true,
+              "type": "boolean"
+            },
+            "enforceDeclaredResourceAndCostBoundaries": {
+              "const": true,
+              "type": "boolean"
+            },
+            "preserveProviderCostPolicy": {
+              "const": true,
+              "type": "boolean"
+            }
+          }
+        },
+        "inspizient": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "role",
+            "additionalApprovalAuthority",
+            "detect",
+            "reduceWork"
+          ],
+          "properties": {
+            "role": {
+              "const": "operational continuity"
+            },
+            "additionalApprovalAuthority": {
+              "const": false,
+              "type": "boolean"
+            },
+            "detect": {
+              "const": [
+                "interruption",
+                "redundancy",
+                "lost-continuity",
+                "disproportionate-effort"
+              ]
+            },
+            "reduceWork": {
+              "const": true,
+              "type": "boolean"
+            }
+          }
+        },
+        "development": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "templateFirst",
+            "installIndependentOfPlatformRelease",
+            "platformReleaseOnlyFor",
+            "reuseExistingCapabilities",
+            "automaticValidationAndRecoveryWithinAuthority",
+            "selfDevelopmentThroughAuthorizedInstruments"
+          ],
+          "properties": {
+            "templateFirst": {
+              "const": true,
+              "type": "boolean"
+            },
+            "installIndependentOfPlatformRelease": {
+              "const": true,
+              "type": "boolean"
+            },
+            "platformReleaseOnlyFor": {
+              "const": [
+                "executable-foundation-change",
+                "universal-contract-change"
+              ]
+            },
+            "reuseExistingCapabilities": {
+              "const": true,
+              "type": "boolean"
+            },
+            "automaticValidationAndRecoveryWithinAuthority": {
+              "const": true,
+              "type": "boolean"
+            },
+            "selfDevelopmentThroughAuthorizedInstruments": {
+              "const": true,
+              "type": "boolean"
+            }
+          }
+        },
+        "acceptance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "scenario",
+            "preconditions",
+            "actions",
+            "negativeCases",
+            "requiredCounts",
+            "measureElapsedTime",
+            "measureRedundantActions",
+            "resultAndStateEvidenceRequired",
+            "status"
+          ],
+          "properties": {
+            "scenario": {
+              "const": "unknown-instrument-hot-install"
+            },
+            "preconditions": {
+              "const": [
+                "running-unchanged-platform",
+                "already-connected-authorized-MCP-host",
+                "standing-install-and-operation-authority",
+                "instrument-identity-and-capability-unknown-at-platform-build"
+              ]
+            },
+            "actions": {
+              "const": [
+                "copy-complete-conforming-package",
+                "discover-through-MIDI-CI",
+                "invoke-through-existing-fcis.connect",
+                "independently-read-result-and-persisted-state",
+                "reconnect-and-read-state",
+                "replace-with-compatible-package",
+                "read-preserved-state",
+                "remove-package",
+                "verify-withdrawal-and-other-instruments"
+              ]
+            },
+            "negativeCases": {
+              "const": [
+                "partial-copy",
+                "tampered-payload",
+                "untrusted-proof",
+                "path-escape",
+                "incompatible-runtime",
+                "incompatible-state",
+                "duplicate-identity",
+                "failed-replacement",
+                "undeclared-operation",
+                "invalid-arguments",
+                "denied-or-revoked-grant",
+                "uncertain-effect"
+              ]
+            },
+            "requiredCounts": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "platformRebuilds",
+                "platformRestarts",
+                "pluginRefreshes",
+                "separateRegistrations",
+                "redundantApprovals",
+                "routineOwnerInterventions"
+              ],
+              "properties": {
+                "platformRebuilds": {
+                  "const": 0,
+                  "type": "integer"
+                },
+                "platformRestarts": {
+                  "const": 0,
+                  "type": "integer"
+                },
+                "pluginRefreshes": {
+                  "const": 0,
+                  "type": "integer"
+                },
+                "separateRegistrations": {
+                  "const": 0,
+                  "type": "integer"
+                },
+                "redundantApprovals": {
+                  "const": 0,
+                  "type": "integer"
+                },
+                "routineOwnerInterventions": {
+                  "const": 0,
+                  "type": "integer"
+                }
+              }
+            },
+            "measureElapsedTime": {
+              "const": true,
+              "type": "boolean"
+            },
+            "measureRedundantActions": {
+              "const": true,
+              "type": "boolean"
+            },
+            "resultAndStateEvidenceRequired": {
+              "const": true,
+              "type": "boolean"
+            },
+            "status": {
+              "const": "NOT_LIVE_ACCEPTED"
+            }
+          }
+        },
+        "transition": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "currentRuntimeContract",
+            "currentGenerationCoverageUnchanged",
+            "requiresReconciledUniversalTypedBridge",
+            "retainIncumbentUntilProven",
+            "noNewGrantOrReleaseAuthority"
+          ],
+          "properties": {
+            "currentRuntimeContract": {
+              "const": "FCIS-STACK.md and FCIS-OPENAPI.json"
+            },
+            "currentGenerationCoverageUnchanged": {
+              "const": true,
+              "type": "boolean"
+            },
+            "requiresReconciledUniversalTypedBridge": {
+              "const": true,
+              "type": "boolean"
+            },
+            "retainIncumbentUntilProven": {
+              "const": true,
+              "type": "boolean"
+            },
+            "noNewGrantOrReleaseAuthority": {
+              "const": true,
+              "type": "boolean"
+            }
+          }
         }
       }
     }

@@ -1,0 +1,64 @@
+{
+  "kind": "fountaincoach.fcis.instrument.package",
+  "schemaVersion": "1.0.0",
+  "instrumentID": "example.hello",
+  "version": "0.1.0",
+  "name": "Example instrument",
+  "description": "Authoring template only. Replace example identities, references and digests, provide all payloads and an actual trusted proof. Not installable.",
+  "source": {
+    "repository": "example/repository",
+    "revision": "0000000000000000000000000000000000000000"
+  },
+  "compatibility": {
+    "platformContractVersion": "1.0.0",
+    "os": "linux",
+    "architecture": "arm64",
+    "runtime": "native",
+    "dependencies": []
+  },
+  "entrypoint": "bin/instrument",
+  "files": {
+    "bin/instrument": "0000000000000000000000000000000000000000000000000000000000000000",
+    "schemas/hello-input.json": "0000000000000000000000000000000000000000000000000000000000000000",
+    "schemas/hello-output.json": "0000000000000000000000000000000000000000000000000000000000000000",
+    "schemas/hello-events.json": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "trustProof": {
+    "contract": "existing-source-owned-admission-contract",
+    "path": "proof/admission"
+  },
+  "midiCI": {
+    "nativeContract": "replace-with-owned-MIDI2-contract-reference",
+    "transportBinding": "replace-with-owned-transport-binding",
+    "profiles": [],
+    "propertyExchangeResources": []
+  },
+  "operations": [
+    {
+      "id": "example.hello.say",
+      "description": "Return a greeting using the declared typed operation.",
+      "nativeBinding": "replace-with-owned-IDL-operation-reference",
+      "inputSchema": "schemas/hello-input.json",
+      "outputSchema": "schemas/hello-output.json",
+      "eventSchema": "schemas/hello-events.json",
+      "requiredScopes": [
+        "example.hello.say"
+      ]
+    }
+  ],
+  "permissions": {
+    "scopes": [
+      "example.hello.say"
+    ],
+    "dataAccess": [],
+    "networkDestinations": [],
+    "externalCost": "none"
+  },
+  "persistence": {
+    "authority": "FountainStore",
+    "stateSchemaVersion": "1.0.0",
+    "compatibleStateVersions": [
+      "1.0.0"
+    ]
+  }
+}
