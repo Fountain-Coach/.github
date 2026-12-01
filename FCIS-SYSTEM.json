@@ -7247,10 +7247,10 @@
     "principle": "Copy. Discover. Play.",
     "source": {
       "repository": "Fountain-Coach/.github",
-      "ref": "cd2fea96514c7df7e65f9353ce31636a1059cbda",
+      "ref": "1795ca1cdae118f79ab17327542df0c77307db25",
       "path": "FCIS-PLATFORM.md",
-      "blobSha": "e074eed8fd433bf024c714fe5949278772e96cdf",
-      "url": "https://github.com/Fountain-Coach/.github/blob/cd2fea96514c7df7e65f9353ce31636a1059cbda/FCIS-PLATFORM.md"
+      "blobSha": "110902db53c2aaf72ceb48c5289abef344de77cf",
+      "url": "https://github.com/Fountain-Coach/.github/blob/1795ca1cdae118f79ab17327542df0c77307db25/FCIS-PLATFORM.md"
     },
     "instrument": {
       "manifestSchema": "FCIS-INSTRUMENT.schema.json",
@@ -7441,7 +7441,17 @@
         "undeclared-operation",
         "invalid-arguments",
         "denied-or-revoked-grant",
-        "uncertain-effect"
+        "uncertain-effect",
+        "lost-response-duplicate",
+        "conflicting-request-replay",
+        "other-principal-status",
+        "undeclared-graph-edge",
+        "incompatible-port-schema",
+        "queue-overflow",
+        "foreign-state-effect",
+        "resource-ceiling-exceeded",
+        "untrusted-presentation",
+        "legacy-carrier-as-standard-proof"
       ],
       "requiredCounts": {
         "platformRebuilds": 0,
@@ -7481,7 +7491,7 @@
           {
             "step": "install",
             "actor": "implementing-agent",
-            "action": "build and sign a fresh instrument with identity, operation and schema not compiled into the Host; copy complete package to instance-root/instruments",
+            "action": "build, test and sign two fresh independent instruments under standing authority and copy them; configure one compatible typed edge as application state",
             "assertion": "automatic admission and live MIDI-CI/PE discovery without platform change"
           },
           {
@@ -7499,20 +7509,20 @@
           {
             "step": "surface",
             "actor": "owner-through-natural-interaction",
-            "action": "open the embedded FCIS surface; change the name and play again from its control",
+            "action": "open and play the package-owned interactive surface within the stable FCIS app; observe the routed receiving instrument",
             "assertion": "same native operation, identity and state; actual interactive presentation on iPad; no second app registration"
           },
           {
             "step": "continuity",
             "actor": "implementing-agent-and-normal-owner-use",
-            "action": "recover normal reconnection or renewal and observe state without requiring repeated consent",
+            "action": "recover a deliberately lost original response using its durable request key; observe stream and state after normal reconnect/renewal without repeated consent",
             "assertion": "valid standing authority and persistent state remain; no redispatch of earlier execution"
           },
           {
             "step": "replace",
             "actor": "implementing-agent",
             "action": "copy a compatible successor of same identity; invoke from the retained native app",
-            "assertion": "new package digest/version and behavior, retained state, same tool/app descriptor"
+            "assertion": "new package digest/version and behavior, retained state, receiving instrument unchanged, same tool/app descriptor"
           },
           {
             "step": "remove",
@@ -7522,7 +7532,7 @@
           }
         ],
         "referenceSurface": {
-          "source": "verified-package-descriptor-and-state",
+          "source": "verified package-owned HTML, typed descriptor and actual state",
           "controls": [
             "instrument-name",
             "name-input",
@@ -7533,7 +7543,8 @@
           ],
           "sameOperationAsConversation": true,
           "dynamicWithinStableMCPApp": true,
-          "fixtureExpectedState": "initial count 0; first actual play produces 1; second actual play through the surface produces 2; reconnect retains 2; compatible successor advances to 3; removal preserves 3"
+          "fixtureExpectedState": "Primary count 0; first play 1; package-owned surface play 2; reconnect retains 2; successor play 3; removal retains 3. Routed receiving instrument independently records the declared typed event and root provenance.",
+          "packageOwnedRequired": true
         },
         "evidence": [
           "actual-native-iPad-app-and-version-observation",
@@ -7543,7 +7554,12 @@
           "independent-FountainStore-before-after-readback",
           "platform-artifact-and-tool-descriptor-unchanged",
           "package-identity-digests-and-terminal-receipt-identities",
-          "elapsed-time-and-intervention-counts"
+          "elapsed-time-and-intervention-counts",
+          "standard-MIDI2-independent-software-peer-proof",
+          "package-owned-surface-digest-and-native-interaction",
+          "typed-ensemble-event-and-child-receipt",
+          "lost-response-recovery-with-one-effect",
+          "three-measured-server-timing-trials"
         ],
         "notSubstitutableBy": [
           "browser",
@@ -7568,6 +7584,17 @@
         "ownerUse": "observe ordinary interaction once where device automation is unavailable; implementing agent owns technical validation, recovery and readback",
         "unavailableHostBehavior": "record exact observed native app limitation; keep live acceptance open; no redefinition or simulated substitution",
         "status": "NOT_LIVE_ACCEPTED"
+      },
+      "timing": {
+        "referencePackageMaxBytes": 16777216,
+        "activationMaxMilliseconds": 5000,
+        "discoveryServerMaxMilliseconds": 1000,
+        "referenceEffectAndReceiptMaxMilliseconds": 1000,
+        "automatedTrials": 3,
+        "measureProviderTransitSeparately": true,
+        "nativeClock": "monotonic elapsed on same host",
+        "conditions": "complete trusted package visible, dependencies present, idle healthy named reference host",
+        "missBehavior": "acceptance remains open; record observed miss and cause, no owner ceremony"
       }
     },
     "transition": {
@@ -7644,8 +7671,7 @@
             "type": "object",
             "additionalProperties": false,
             "required": [
-              "kind",
-              "executionID"
+              "kind"
             ],
             "properties": {
               "kind": {
@@ -7654,8 +7680,112 @@
               "executionID": {
                 "type": "string",
                 "pattern": "^[a-f0-9]{64}$"
+              },
+              "idempotencyKey": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9._:-]{8,96}$"
+              },
+              "recent": {
+                "const": true,
+                "type": "boolean"
+              },
+              "cursor": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+              },
+              "afterSequence": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "limit": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
               }
-            }
+            },
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "executionID"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "instrument.status"
+                  },
+                  "executionID": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "afterSequence": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "limit": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "idempotencyKey"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "instrument.status"
+                  },
+                  "idempotencyKey": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9._:-]{8,96}$"
+                  },
+                  "afterSequence": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "limit": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "recent"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "instrument.status"
+                  },
+                  "recent": {
+                    "const": true,
+                    "type": "boolean"
+                  },
+                  "cursor": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+                  },
+                  "limit": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100
+                  }
+                }
+              }
+            ]
           },
           "instrument.cancel": {
             "type": "object",
@@ -7801,7 +7931,9 @@
                   "invalid_arguments",
                   "execution_unavailable",
                   "idempotency_conflict",
-                  "cancellation_unavailable"
+                  "cancellation_unavailable",
+                  "execution_not_found",
+                  "request_conflict"
                 ]
               },
               "message": {
@@ -7842,6 +7974,73 @@
               "summary": {
                 "type": "string",
                 "minLength": 1
+              },
+              "events": {
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 100,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "sequence",
+                    "phase",
+                    "executionID",
+                    "correlationID",
+                    "timestampMilliseconds",
+                    "operationID",
+                    "instanceID"
+                  ],
+                  "properties": {
+                    "sequence": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 9007199254740991
+                    },
+                    "phase": {
+                      "enum": [
+                        "running",
+                        "progress",
+                        "prepared",
+                        "succeeded",
+                        "failed",
+                        "cancelled",
+                        "indeterminate"
+                      ]
+                    },
+                    "executionID": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    },
+                    "correlationID": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9._:-]{8,96}$"
+                    },
+                    "timestampMilliseconds": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "operationID": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+                    },
+                    "instanceID": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+                    },
+                    "payload": {},
+                    "receiptID": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    }
+                  }
+                }
+              },
+              "nextSequence": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
               }
             }
           },
@@ -7873,6 +8072,73 @@
               "summary": {
                 "type": "string",
                 "minLength": 1
+              },
+              "events": {
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 100,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "sequence",
+                    "phase",
+                    "executionID",
+                    "correlationID",
+                    "timestampMilliseconds",
+                    "operationID",
+                    "instanceID"
+                  ],
+                  "properties": {
+                    "sequence": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 9007199254740991
+                    },
+                    "phase": {
+                      "enum": [
+                        "running",
+                        "progress",
+                        "prepared",
+                        "succeeded",
+                        "failed",
+                        "cancelled",
+                        "indeterminate"
+                      ]
+                    },
+                    "executionID": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    },
+                    "correlationID": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9._:-]{8,96}$"
+                    },
+                    "timestampMilliseconds": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "operationID": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+                    },
+                    "instanceID": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+                    },
+                    "payload": {},
+                    "receiptID": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    }
+                  }
+                }
+              },
+              "nextSequence": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
               }
             }
           },
@@ -7911,7 +8177,74 @@
                 "type": "string",
                 "pattern": "^[a-f0-9]{64}$"
               },
-              "result": {}
+              "result": {},
+              "events": {
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 100,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "sequence",
+                    "phase",
+                    "executionID",
+                    "correlationID",
+                    "timestampMilliseconds",
+                    "operationID",
+                    "instanceID"
+                  ],
+                  "properties": {
+                    "sequence": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 9007199254740991
+                    },
+                    "phase": {
+                      "enum": [
+                        "running",
+                        "progress",
+                        "prepared",
+                        "succeeded",
+                        "failed",
+                        "cancelled",
+                        "indeterminate"
+                      ]
+                    },
+                    "executionID": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    },
+                    "correlationID": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9._:-]{8,96}$"
+                    },
+                    "timestampMilliseconds": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "operationID": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+                    },
+                    "instanceID": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+                    },
+                    "payload": {},
+                    "receiptID": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    }
+                  }
+                }
+              },
+              "nextSequence": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
             }
           },
           "failed": {
@@ -7952,6 +8285,73 @@
               "code": {
                 "type": "string",
                 "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+              },
+              "events": {
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 100,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "sequence",
+                    "phase",
+                    "executionID",
+                    "correlationID",
+                    "timestampMilliseconds",
+                    "operationID",
+                    "instanceID"
+                  ],
+                  "properties": {
+                    "sequence": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 9007199254740991
+                    },
+                    "phase": {
+                      "enum": [
+                        "running",
+                        "progress",
+                        "prepared",
+                        "succeeded",
+                        "failed",
+                        "cancelled",
+                        "indeterminate"
+                      ]
+                    },
+                    "executionID": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    },
+                    "correlationID": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9._:-]{8,96}$"
+                    },
+                    "timestampMilliseconds": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "operationID": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+                    },
+                    "instanceID": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+                    },
+                    "payload": {},
+                    "receiptID": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    }
+                  }
+                }
+              },
+              "nextSequence": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
               }
             }
           },
@@ -7988,6 +8388,149 @@
               "receiptID": {
                 "type": "string",
                 "pattern": "^[a-f0-9]{64}$"
+              },
+              "events": {
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 100,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "sequence",
+                    "phase",
+                    "executionID",
+                    "correlationID",
+                    "timestampMilliseconds",
+                    "operationID",
+                    "instanceID"
+                  ],
+                  "properties": {
+                    "sequence": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 9007199254740991
+                    },
+                    "phase": {
+                      "enum": [
+                        "running",
+                        "progress",
+                        "prepared",
+                        "succeeded",
+                        "failed",
+                        "cancelled",
+                        "indeterminate"
+                      ]
+                    },
+                    "executionID": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    },
+                    "correlationID": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9._:-]{8,96}$"
+                    },
+                    "timestampMilliseconds": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "operationID": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+                    },
+                    "instanceID": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+                    },
+                    "payload": {},
+                    "receiptID": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    }
+                  }
+                }
+              },
+              "nextSequence": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            }
+          },
+          "recent": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "outcome",
+              "items"
+            ],
+            "properties": {
+              "outcome": {
+                "const": "recent"
+              },
+              "items": {
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 100,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "executionID",
+                    "idempotencyKey",
+                    "correlationID",
+                    "instrumentID",
+                    "instanceID",
+                    "operationID",
+                    "phase",
+                    "updatedAtMilliseconds"
+                  ],
+                  "properties": {
+                    "executionID": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    },
+                    "idempotencyKey": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9._:-]{8,96}$"
+                    },
+                    "correlationID": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9._:-]{8,96}$"
+                    },
+                    "instrumentID": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+                    },
+                    "instanceID": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+                    },
+                    "operationID": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+                    },
+                    "phase": {
+                      "enum": [
+                        "running",
+                        "indeterminate",
+                        "succeeded",
+                        "failed",
+                        "cancelled"
+                      ]
+                    },
+                    "updatedAtMilliseconds": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  }
+                }
+              },
+              "nextCursor": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9._:-]{1,128}$"
               }
             }
           }
@@ -7995,11 +8538,33 @@
         "descriptorIdentity": "SHA-256 of RFC 8785 canonical JSON of the verified descriptor without descriptorID, plus server-derived tenant, connection authorization event, policy revision, live admission generation and instance identity in one closed object; never trust a caller-provided identity or authority",
         "inventory": "Return only admitted current instances and operations permitted for this connection. Order by instrumentID, instanceID, operationID and version; opaque cursor binds connection, policy revision and inventory generation. Stale cursor refuses; no grant or private data through discovery.",
         "dispatch": "Resolve descriptorID under current policy, compare exact manifest and admitted operation version, validate arguments against its digest-bound local schema, reserve original execution in FountainStore before effects; recheck current admission and authorization at effect boundary.",
-        "execution": "Bind execution to verified actor, tenant, client, authorization event, target instance, manifest digest, operation version, canonical argument digest, correlation and idempotency key. Identical authorized replay reads same state; conflicting replay refuses; status never redispatches. Do not retry an uncertain effect under a new key.",
+        "execution": "Before dispatch reserve the durable request identity under verified stable tenant, actor, client, resource and idempotencyKey. Store original descriptor, instance, version, manifest digest, canonical argument digest, original authorization event provenance and correlation. Replay of that identity with identical fingerprint observes the original; changed fingerprint refuses. Renewal or compatible replacement never changes that identity. Reauthorize at read, dispatch and effect. A lost response never licenses another effect. For an existing request key, look up the reserved execution before rejecting a stale descriptor; return the original authorized outcome only if the submitted original descriptor or currently resolved target and arguments match the stored fingerprint. Otherwise refuse, with no new dispatch.",
         "cancel": "Only if advertised and owning kit implements its existing lifecycle cancellation; requests are idempotent and do not claim cancellation until observed terminal evidence. Refuse unavailable cancellation without altering execution.",
         "result": "MCP structuredContent is one exact result schema selected by outcome. Only independently verified persisted terminal evidence permits succeeded, failed or cancelled. Refusal reports known no new effect; uncertainty remains nonterminal. Result and event payloads validate against the exact discovered schemas.",
         "refresh": "A one-time compatible stable descriptor migration adds the four universal kinds. Later instruments never change the external descriptor, OAuth scope, provider registration or gateway executable. Legacy kinds remain until replacement is proven.",
-        "presentation": "Retain the existing stable FCIS MCP App resource declared on fcis.connect (the current native projection uses ui://fcis/stage-publication-v1.html, text/html;profile=mcp-app, ui.resourceUri and compatibility metadata). The one-time universal bridge migration may update that shell, but later instrument packages must not change its registered resource or tool descriptor. The shell reads authorized instrument descriptors and renders verified optional package presentation resources or the shared schema-driven controls. Server-resolved instance/package bindings and immutable resource digests; no arbitrary caller URL, network permission, secret or grant. Use existing MCP Apps host SDK interaction and same fcis.connect instrument.invoke/status/cancel for interactive events. Preserve the supported native ChatGPT iPad resource lifecycle and sandbox, without requiring a second per-instrument MCP app. The reference instrument must provide the specified interactive controls; the shared surface may generate them from its typed descriptor."
+        "presentation": "Retain the existing stable FCIS MCP App resource declared on fcis.connect (the current native projection uses ui://fcis/stage-publication-v1.html, text/html;profile=mcp-app, ui.resourceUri and compatibility metadata). The one-time universal bridge migration may update that shell, but later instrument packages must not change its registered resource or tool descriptor. The shell reads authorized instrument descriptors and renders verified optional package presentation resources or the shared schema-driven controls. Server-resolved instance/package bindings and immutable resource digests; no arbitrary caller URL, network permission, secret or grant. Use existing MCP Apps host SDK interaction and same fcis.connect instrument.invoke/status/cancel for interactive events. Preserve the supported native ChatGPT iPad resource lifecycle and sandbox, without requiring a second per-instrument MCP app. The reference instrument must provide the specified interactive controls; the shared surface may generate them from its typed descriptor. When the package supplies presentation, the stable shell mounts its verified digest-bound HTML using protocol.presentation; it does not substitute a generated form in the mandatory reference.",
+        "recovery": {
+          "requestIdentityFields": [
+            "tenantID",
+            "actorID",
+            "clientID",
+            "resource",
+            "idempotencyKey"
+          ],
+          "requestKeyIndependentOfAuthorizationEvent": true,
+          "reserveBeforeDispatch": true,
+          "recoverBy": [
+            "executionID",
+            "idempotencyKey",
+            "authorized-recent-inventory"
+          ],
+          "readRequiresCurrentAuthority": true,
+          "reuseOriginalFingerprint": true,
+          "statusRedispatches": false,
+          "unknownRequestBehavior": "refuse-without-dispatch",
+          "recentOrder": "descending durable update sequence, then executionID; opaque cursor bound to stable authenticated actor/client/resource and current policy; no other actor's executions",
+          "eventRead": "Return events strictly after requested sequence, ordered and bounded by limit; terminal event and receipt are joined to original execution. Return nextSequence only if more events remain. Never deliver unauthorized payload. Recent listing returns metadata only."
+        }
       },
       "native": {
         "idlSource": {
@@ -8088,7 +8653,7 @@
         },
         "profileBinding": "The local process receives verified manifest SHA-256 from the Host in FCIS_MANIFEST_SHA256; inquiry identity is manifest instrumentID@version. PE identity, version, operation names, invoke topic and manifest digest must exactly agree with the verified package before admission. Host derives authorized descriptors from the verified manifest and schemas, not untrusted profile claims.",
         "invocation": "Reuse WireEnvelope/FlexEnvelope v1: raw 0x7d followed by JSON {v:1,ts:timestamp/1000000,corr:correlationId,intent:topic,body:{topic,schemaVersion,correlationId,timestamp,qos,sessionId,capabilityMask,payload,arguments}}. timestamp is integer nanoseconds; ts integer milliseconds; QoS at-least-once, capabilityMask=2048 (existing reframe.execute profile), optional ttlMs checked. Request payload string map contains service,operation,operationVersion,corpusId,sessionId,sourceDocumentId,idempotencyKey; Host binds resource/session/source and correlation from verified context. Arguments string map uses raw strings for string fields, canonical decimal for integers, true/false for booleans, RFC 8785 JSON for object/array fields; decode using declared schema before dispatch. No caller-supplied principal, scope, command or path.",
-        "lifecycle": "Events use existing reframe/capability.event WireEnvelope with same correlation, session and operation; payload string map includes operation,correlationId,phase,summary, optional code,executionId, and JSON result. Existing native terminal evidence rules apply. A child result is a candidate effect/result, not owner receipt. Never promote peer-supplied receipt text into Store proof.",
+        "lifecycle": "Events use existing reframe/capability.event WireEnvelope with same correlation, session and operation; payload string map includes operation,correlationId,phase,summary, optional code,executionId, and JSON result. Existing native terminal evidence rules apply. A child result is a candidate effect/result, not owner receipt. Never promote peer-supplied receipt text into Store proof. An owning kit may attach portEvents as a JSON string containing an array of closed {portID,payload} objects in the existing capability.event payload. Only declared output ports and schema-valid payloads are accepted. For prepared state effects, hold proposals until the owning effect and durable receipt commit; the Host then binds root/parent execution, actual instance, sequence and schema digest. Progress events may carry transient proposals under declared rate/queue bounds; durable emissions require an independently recorded owning event. No extra native topic.",
         "schemas": "Draft 2020-12 local JSON Schema documents; top-level argument schema is a closed object. Each field has one explicit type; use string, integer (safe JSON integer), boolean, array and object, no type unions or coercion. Resolve local refs only, no remote fetch, reject unsupported schema keywords rather than ignore. Validate both projection and owning kit. Bound payload by existing carrier limits.",
         "store": "Host provides existing mediated FountainStore operations and exact per-instance state authority; no direct access to database/vault. For pure effect-preparing kits, the first reference lane supplies a Host-derived revision and state snapshot with validated input and commits the typed replacement under existing CAS with terminal receipt. Child cannot assert successful Store mutation. For stateMode=read or replace, append Host-reserved native arguments fcisStateRevision (canonical decimal) and fcisState (canonical JSON object); these never appear in external inputSchema. The owning kit validates the state and arguments. For replace, phase=prepared and payload.result is JSON with exactly result, expectedStateRevision, replacementState. Validate outputSchema and stateSchema separately; only the Host's existing atomic FountainStore revision comparison, authorized state replacement and receipt commit can establish success. Read mode must not return a replacement. No state keys supplied by the caller.",
         "stateBinding": {
@@ -8107,7 +8672,39 @@
           "sessionBinding": "Host binds corpusId and sessionId to authorized domain context or, for the default synthetic lane, the stable instanceID; sourceDocumentId binds the existing authorized context/source or default instance state record, not fabricated caller input.",
           "migration": "If state schema changes, declared migrationOperation must be authorized and prepare the exact typed replacement against old revision; atomically commit state schema version and state before making successor visible. Failure retains predecessor and state."
         },
-        "timestampRule": "Timestamp must be a nonnegative integer nanoseconds represented without precision loss; Flex ts is integer division by 1000000. The native codec handles integers exactly; JSON arguments using the canonical schema safe-integer subset remain distinct from wire timestamps."
+        "timestampRule": "Timestamp must be a nonnegative integer nanoseconds represented without precision loss; Flex ts is integer division by 1000000. The native codec handles integers exactly; JSON arguments using the canonical schema safe-integer subset remain distinct from wire timestamps.",
+        "interoperability": {
+          "release": {
+            "repository": "Fountain-Coach/midi2",
+            "version": "0.13.0",
+            "ref": "fb007d34367de86414ad7621159741e2849c827a",
+            "path": "docs/runtime-completeness.md",
+            "blobSha": "fce7343c36955a3a732e9063997a92ba2b1efa7b"
+          },
+          "normativeAuthority": "MIDI Association specifications as mapped and verified by the owned MIDI2 repository",
+          "standardBoundary": [
+            "UMP",
+            "MIDI-CI discovery",
+            "Profiles",
+            "Property Exchange",
+            "stream negotiation",
+            "timing"
+          ],
+          "extensionAuthority": "Existing owned IDL and FCIS operation/lifecycle descriptors; no claims that computational topics are MIDI Association standard messages",
+          "compatibilityCarrier": "fcis.local-ump-stdio/1",
+          "compatibilityIsStandardsEvidence": false,
+          "targetCarrier": "fcis.local-ump-stdio/2",
+          "targetCarrierBinding": "Same private length-prefixed UMP record framing; use the released owned standard UMP and MIDI-CI codecs, actual MUID discovery, standard supported PE transactions and negotiated profile IDs, and a single source-owned FCIS typed extension binding. Bind that extension in the owning MIDI2 contract and verify against Swift and TypeScript before enabling this lane. No invented normative bytes and no per-instrument transport. The old 14-data-byte algorithm is restricted to v1.",
+          "targetBindingStatus": "STANDARD_EXTENSION_BINDING_NOT_YET_PROVEN",
+          "softwareProof": [
+            "owned-Swift-independent-peer",
+            "owned-TypeScript-independent-peer",
+            "Go-binding-positive-negative-vectors"
+          ],
+          "hardwareClaim": false,
+          "allowIncumbentDuringMigration": true,
+          "referenceLiveRequiresStandardBinding": true
+        }
       },
       "packageProof": {
         "contract": "fcis-instrument-package/1",
@@ -8151,7 +8748,10 @@
             "expiresAtMilliseconds",
             "revocationReference",
             "ownerSubject",
-            "resource"
+            "resource",
+            "resourceLimits",
+            "effectKinds",
+            "mediatedOperations"
           ],
           "properties": {
             "policyID": {
@@ -8238,6 +8838,78 @@
             "resource": {
               "type": "string",
               "minLength": 1
+            },
+            "resourceLimits": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "packageBytes",
+                "memoryBytes",
+                "scratchBytes",
+                "cpuMilliseconds",
+                "executionMilliseconds",
+                "concurrentInvocations",
+                "queuedEvents"
+              ],
+              "properties": {
+                "packageBytes": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 268435456
+                },
+                "memoryBytes": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 2147483648
+                },
+                "scratchBytes": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 268435456
+                },
+                "cpuMilliseconds": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 600000
+                },
+                "executionMilliseconds": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 600000
+                },
+                "concurrentInvocations": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 32
+                },
+                "queuedEvents": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1024
+                }
+              }
+            },
+            "effectKinds": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 4,
+              "items": {
+                "enum": [
+                  "none",
+                  "read-own-state",
+                  "replace-own-state",
+                  "mediated-effect"
+                ]
+              }
+            },
+            "mediatedOperations": {
+              "type": "array",
+              "minItems": 0,
+              "maxItems": 128,
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+              }
             }
           }
         },
@@ -8252,6 +8924,26 @@
           "revocationAndExpiryFailClosed": true,
           "differentPrincipalInheritsAuthority": false,
           "perPackageOwnerApprovalRequiredWithinAuthority": false
+        },
+        "automation": {
+          "authority": "existing admitted Build and signing custody under existing owner authorization instrument",
+          "oneOwnerStandingDecision": true,
+          "privateInstallRequiresPublicRelease": false,
+          "exposeSigningKey": false,
+          "arbitrarySigningEndpoint": false,
+          "pipeline": [
+            "clean-source-and-owned-recipe",
+            "bounded-build-and-tests",
+            "record-independent-build-evidence",
+            "verify-exact-manifest-and-payload",
+            "authorize-and-sign-with-existing-custody",
+            "independently-verify-package",
+            "copy-complete-slot",
+            "automatic-discover"
+          ],
+          "signerPredicate": "Read the actual successful build/test receipt from trusted custody; match clean source revision, recipe digest, exact output file inventory and policy. Bind its receipt ID in the manifest and verify the completed manifest before signing. The build receipt binds payloads before manifest signing, not its own future receipt ID or signature. Self-attested fields or fixture IDs are not evidence. Sign only matching manifest bytes under current namespace, effect and resource authority. No arbitrary signer or new key.",
+          "effectPredicate": "At installation and dispatch compare declared per-operation effect kind, resolved resource and limit values against actual standing owner policy. Enforce with existing isolation and mediated Store/external resource evaluator; denied target, undeclared effect or excess resource/cost is refused even if the scope name is allowed.",
+          "referenceStatus": "BUILD_SIGN_INSTALL_INTEGRATION_NOT_YET_PROVEN"
         }
       },
       "loader": {
@@ -8331,7 +9023,7 @@
             "to": "observed"
           }
         ],
-        "rules": "Observe startup and filesystem changes, reconcile missed events automatically. Incomplete copies do not activate or destroy old snapshot. Same identity/version/digest is idempotent; same version different digest refuses. A higher compatible version replaces only after verification, isolation, negotiation and state compatibility; atomic swap of active registry, retain previous working snapshot until successor proof. Existing operations pin original descriptor/artifact until settled. Unsupported migration refuses and preserves old state; authorized migration commits once through existing Store CAS. Stable removal withdraws new discovery/calls, drains old work, preserves state/history. No implicit downgrade. Revocation withdraws immediately and rechecks in-flight effect fences. No per-package admin task or new platform release.",
+        "rules": "Observe startup and filesystem changes, reconcile missed events automatically. Incomplete copies do not activate or destroy old snapshot. Same identity/version/digest is idempotent; same version different digest refuses. A higher compatible version replaces only after verification, isolation, negotiation and state compatibility; atomic swap of active registry, retain previous working snapshot until successor proof. Existing operations pin original descriptor/artifact until settled. Unsupported migration refuses and preserves old state; authorized migration commits once through existing Store CAS. Stable removal withdraws new discovery/calls, drains old work, preserves state/history. No implicit downgrade. Revocation withdraws immediately and rechecks in-flight effect fences. No per-package admin task or new platform release. For the small reference package the negotiation and verification deadlines fit the remaining five-second activation budget.",
         "isolation": "Initial supported installation lane is existing Linux FCIS Host; reuse its owned isolated runner and existing resource limits. Verified package read-only, empty bounded scratch, explicit executable no shell, restricted environment, no vault/owner keys/host filesystem/network unless separately mediated and granted. Unsupported dependency/platform/refused sandbox never starts. Use Host-selected private pipe and bounded process lifetime. Child stderr is diagnostic only.",
         "defaultReconciliationSeconds": 2,
         "defaultNegotiationTimeoutSeconds": 10,
@@ -8342,7 +9034,367 @@
         "kind": "synthetic-executable-reference",
         "build": "go build -trimpath -o bin/instrument . (see reference README and build.py)",
         "test": "python3 examples/fcis-instrument/test_reference.py",
-        "scope": "Actual executable exchanges existing owned UMP profile/PE and typed invocation/lifecycle over new local carrier fixture. Build and verify signed synthetic package and exercise result preparation with typed state. Fixture signer/Host are not production authority; actual runtime load, Store CAS and live MCP acceptance remain required."
+        "scope": "Compiled v1 compatibility peer pair exchanges typed event proposals through a synthetic Host; static graph binding and refusal checks, package asset digest, signature fixture and typed prepared state. Does not prove standard v2 binding, live graph/Store, owner signing, native iPad mount or production."
+      },
+      "ensemble": {
+        "authority": "FCIS-KIT wired graph / existing native capability lifecycle / FountainStore",
+        "graphSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "compositionID",
+            "revision",
+            "nodes",
+            "edges"
+          ],
+          "properties": {
+            "compositionID": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "nodes": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 128,
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+              }
+            },
+            "edges": {
+              "type": "array",
+              "minItems": 0,
+              "maxItems": 256,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "edgeID",
+                  "from",
+                  "to",
+                  "queueLimit",
+                  "overflow",
+                  "deadlineMilliseconds"
+                ],
+                "properties": {
+                  "edgeID": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "from": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "instanceID",
+                      "portID",
+                      "manifestSHA256",
+                      "schemaSHA256"
+                    ],
+                    "properties": {
+                      "instanceID": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+                      },
+                      "portID": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+                      },
+                      "manifestSHA256": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{64}$"
+                      },
+                      "schemaSHA256": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{64}$"
+                      }
+                    }
+                  },
+                  "to": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "instanceID",
+                      "portID",
+                      "manifestSHA256",
+                      "schemaSHA256"
+                    ],
+                    "properties": {
+                      "instanceID": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+                      },
+                      "portID": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+                      },
+                      "manifestSHA256": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{64}$"
+                      },
+                      "schemaSHA256": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{64}$"
+                      }
+                    }
+                  },
+                  "queueLimit": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1024
+                  },
+                  "overflow": {
+                    "enum": [
+                      "backpressure",
+                      "drop-transient-latest"
+                    ]
+                  },
+                  "deadlineMilliseconds": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 60000
+                  }
+                }
+              }
+            }
+          }
+        },
+        "portSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "direction",
+            "schema",
+            "delivery",
+            "maxRateHz"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+            },
+            "direction": {
+              "enum": [
+                "input",
+                "output"
+              ]
+            },
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-][A-Za-z0-9_.-]*(?:/[A-Za-z0-9_-][A-Za-z0-9_.-]*)*$"
+            },
+            "operationID": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+            },
+            "delivery": {
+              "enum": [
+                "durable",
+                "transient"
+              ]
+            },
+            "maxRateHz": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000
+            }
+          }
+        },
+        "eventSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "compositionID",
+            "graphRevision",
+            "rootExecutionID",
+            "executionID",
+            "correlationID",
+            "instanceID",
+            "operationID",
+            "portID",
+            "sequence",
+            "timestampMilliseconds",
+            "schemaSHA256",
+            "delivery",
+            "payload"
+          ],
+          "properties": {
+            "compositionID": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+            },
+            "graphRevision": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "rootExecutionID": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "parentExecutionID": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "executionID": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "correlationID": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._:-]{8,96}$"
+            },
+            "instanceID": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+            },
+            "operationID": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+            },
+            "portID": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+            },
+            "sequence": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "timestampMilliseconds": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "schemaSHA256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "delivery": {
+              "enum": [
+                "durable",
+                "transient"
+              ]
+            },
+            "payload": {}
+          }
+        },
+        "applicationStateNotRelease": true,
+        "newEventBus": false,
+        "automaticUndeclaredRouting": false,
+        "compatibility": "Connect declared output to declared input with the same verified schema digest; any conversion must itself be an admitted typed instrument. Input port resolves an admitted operation. Host verifies graph revision, exact artifact, actor authority, scopes and effects per edge. A version change requires compatibility revalidation, not another app release.",
+        "execution": "An admitted operation may remain running and emit sequenced typed port events on the existing correlated MIDI2 capability.event lifecycle. Host binds provenance, root/parent execution and idempotency before routing to the declared receiving operation via capability.invoke. No arbitrary callback, shell or URL. Continuous rendering may subscribe to observed state, never own effect authority.",
+        "lifecycle": "Consequential events and graph revisions persist in existing FountainStore custody. Derive child request identity from root execution, graph revision, edge and source sequence so repeated events cannot duplicate effects. Preserve stream cursor and resume from last durable observation. No effect replay for uncertain delivery. Transient events may be coalesced or dropped with visible counters, never substitute for durable evidence.",
+        "bounds": "Check queue, fanout, rate and deadline before dispatch. Initial graph lane rejects cycles; later feedback requires an explicit bounded edge contract and separately measured timing. Full queues backpressure durable events; only declared transient samples may be dropped. Time-critical audio/graphics execution stays local to the instrument.",
+        "cancel": "Cancel through existing owning kit lifecycle if supported; stop new graph dispatch, drain or classify uncertain in-flight effects and record actual terminal evidence.",
+        "liveProof": "Two independently built packages unknown at Host compilation; route a typed event through the admitted graph without model mediation, observe child effect and shared provenance, recover stream after disconnect, replace one without recompiling other or Host."
+      },
+      "presentation": {
+        "shell": "existing stable FCIS MCP App resource",
+        "mount": "Host retrieves signed package HTML and verifies exact digest. Render a sandboxed child with scripts only (opaque origin, no same-origin, forms, navigation, popups or network); policy denies external URLs, arbitrary resource fetch and parent access. Bind one private MessagePort to exact instance and manifest digest; initial transfer only from expected parent; discard on unmount or descriptor invalidation.",
+        "mountMessage": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "instanceID",
+            "operationIDs",
+            "state"
+          ],
+          "properties": {
+            "type": {
+              "const": "fcis.mount.v1"
+            },
+            "instanceID": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+            },
+            "operationIDs": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 128,
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+              }
+            },
+            "state": {
+              "type": "object"
+            }
+          }
+        },
+        "childMessage": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "operationID",
+            "requestKey",
+            "arguments"
+          ],
+          "properties": {
+            "type": {
+              "const": "invoke"
+            },
+            "operationID": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+            },
+            "requestKey": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._:-]{8,96}$"
+            },
+            "arguments": {
+              "type": "object"
+            }
+          }
+        },
+        "hostMessage": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "state"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "state",
+                "execution"
+              ]
+            },
+            "state": {
+              "type": "object"
+            },
+            "requestKey": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._:-]{8,96}$"
+            },
+            "outcome": {
+              "enum": [
+                "running",
+                "indeterminate",
+                "succeeded",
+                "failed",
+                "cancelled",
+                "refused"
+              ]
+            },
+            "result": {},
+            "summary": {
+              "type": "string"
+            }
+          }
+        },
+        "dispatch": "Shell accepts only a declared current operation of the mounted instance; binds requestKey to durable invocation identity, validates arguments, invokes through fcis.connect, reads existing lifecycle, and updates the child with authorized state/result. No raw tools, scopes, URL, credentials or command execution exposed. Reconnect recovers status by request identity before updating UI.",
+        "accessibility": "Named controls and visible state, keyboard and touch, correct resizing and focus, no simulated receipt, errors/uncertainty observable. Actual native iPad proof required.",
+        "requiredReferenceSurface": "package-owned HTML with real Play control, result and count plus a live visual response to observed count",
+        "noPerInstrumentAppRegistration": true
       }
     }
   }

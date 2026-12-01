@@ -23,7 +23,8 @@
     "schemas/hello-output.json": "0000000000000000000000000000000000000000000000000000000000000000",
     "schemas/hello-events.json": "0000000000000000000000000000000000000000000000000000000000000000",
     "schemas/state.json": "0000000000000000000000000000000000000000000000000000000000000000",
-    "schemas/initial-state.json": "0000000000000000000000000000000000000000000000000000000000000000"
+    "schemas/initial-state.json": "0000000000000000000000000000000000000000000000000000000000000000",
+    "presentation/index.html": "0000000000000000000000000000000000000000000000000000000000000000"
   },
   "trustProof": {
     "contract": "fcis-instrument-package/1",
@@ -50,7 +51,11 @@
       ],
       "version": "0.1.0",
       "cancellable": false,
-      "stateMode": "replace"
+      "stateMode": "replace",
+      "effect": {
+        "kind": "replace-own-state",
+        "resource": "own-instance"
+      }
     }
   ],
   "permissions": {
@@ -69,5 +74,33 @@
     ],
     "stateSchema": "schemas/state.json",
     "initialState": "schemas/initial-state.json"
+  },
+  "resources": {
+    "packageBytes": 16777216,
+    "memoryBytes": 134217728,
+    "scratchBytes": 0,
+    "cpuMilliseconds": 1000,
+    "executionMilliseconds": 1000,
+    "concurrentInvocations": 1,
+    "queuedEvents": 16
+  },
+  "buildEvidence": {
+    "receiptID": "0000000000000000000000000000000000000000000000000000000000000000",
+    "recipeSHA256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "ports": [
+    {
+      "id": "greeting",
+      "direction": "output",
+      "schema": "schemas/hello-output.json",
+      "delivery": "durable",
+      "maxRateHz": 10
+    }
+  ],
+  "presentation": {
+    "entrypoint": "presentation/index.html",
+    "mediaType": "text/html",
+    "supportsMCPApps": true,
+    "bridge": "fcis.mount.v1"
   }
 }

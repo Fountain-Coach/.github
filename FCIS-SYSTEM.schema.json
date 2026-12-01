@@ -1272,7 +1272,8 @@
               "const": "retain-previous-working-snapshot"
             },
             "removeActiveSlot": {
-              "const": "withdraw-discovery-and-new-calls; retain-state-and-history; settle-in-flight-work-through-existing-lifecycle"
+              "type": "string",
+              "minLength": 1
             },
             "unexpectedRemovalDuringCopy": {
               "const": "reconcile-stable-slot-before-withdrawal"
@@ -1670,7 +1671,8 @@
             "measureRedundantActions",
             "resultAndStateEvidenceRequired",
             "status",
-            "referenceHost"
+            "referenceHost",
+            "timing"
           ],
           "properties": {
             "scenario": {
@@ -1710,7 +1712,17 @@
                 "undeclared-operation",
                 "invalid-arguments",
                 "denied-or-revoked-grant",
-                "uncertain-effect"
+                "uncertain-effect",
+                "lost-response-duplicate",
+                "conflicting-request-replay",
+                "other-principal-status",
+                "undeclared-graph-edge",
+                "incompatible-port-schema",
+                "queue-overflow",
+                "foreign-state-effect",
+                "resource-ceiling-exceeded",
+                "untrusted-presentation",
+                "legacy-carrier-as-standard-proof"
               ]
             },
             "requiredCounts": {
@@ -1834,56 +1846,37 @@
                   ]
                 },
                 "scenario": {
-                  "const": [
-                    {
-                      "step": "baseline",
-                      "actor": "implementing-agent",
-                      "action": "record running platform artifact, stable tool and app descriptor, existing connection and authority; establish an existing instrument remains usable",
-                      "assertion": "reference host is actual native iPad and platform build is fixed"
-                    },
-                    {
-                      "step": "install",
-                      "actor": "implementing-agent",
-                      "action": "build and sign a fresh instrument with identity, operation and schema not compiled into the Host; copy complete package to instance-root/instruments",
-                      "assertion": "automatic admission and live MIDI-CI/PE discovery without platform change"
-                    },
-                    {
-                      "step": "discover",
-                      "actor": "owner-through-natural-interaction",
-                      "action": "ask ChatGPT to show available FCIS instruments",
-                      "assertion": "real instrument.discover exposes authorized new descriptor, not a remembered catalogue"
-                    },
-                    {
-                      "step": "play",
-                      "actor": "owner-through-natural-interaction",
-                      "action": "ask ChatGPT to play the new reference instrument with a name",
-                      "assertion": "actual instrument.invoke returns verified terminal result and independently read FountainStore effect"
-                    },
-                    {
-                      "step": "surface",
-                      "actor": "owner-through-natural-interaction",
-                      "action": "open the embedded FCIS surface; change the name and play again from its control",
-                      "assertion": "same native operation, identity and state; actual interactive presentation on iPad; no second app registration"
-                    },
-                    {
-                      "step": "continuity",
-                      "actor": "implementing-agent-and-normal-owner-use",
-                      "action": "recover normal reconnection or renewal and observe state without requiring repeated consent",
-                      "assertion": "valid standing authority and persistent state remain; no redispatch of earlier execution"
-                    },
-                    {
-                      "step": "replace",
-                      "actor": "implementing-agent",
-                      "action": "copy a compatible successor of same identity; invoke from the retained native app",
-                      "assertion": "new package digest/version and behavior, retained state, same tool/app descriptor"
-                    },
-                    {
-                      "step": "remove",
-                      "actor": "implementing-agent",
-                      "action": "remove slot; inspect inventory, stale descriptor and an incumbent instrument",
-                      "assertion": "new calls to removed instrument refuse, state/history retained, incumbent still usable"
+                  "type": "array",
+                  "minItems": 8,
+                  "maxItems": 8,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "step",
+                      "actor",
+                      "action",
+                      "assertion"
+                    ],
+                    "properties": {
+                      "step": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "actor": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "action": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "assertion": {
+                        "type": "string",
+                        "minLength": 1
+                      }
                     }
-                  ]
+                  }
                 },
                 "referenceSurface": {
                   "type": "object",
@@ -1893,11 +1886,12 @@
                     "controls",
                     "sameOperationAsConversation",
                     "dynamicWithinStableMCPApp",
-                    "fixtureExpectedState"
+                    "fixtureExpectedState",
+                    "packageOwnedRequired"
                   ],
                   "properties": {
                     "source": {
-                      "const": "verified-package-descriptor-and-state"
+                      "const": "verified package-owned HTML, typed descriptor and actual state"
                     },
                     "controls": {
                       "const": [
@@ -1918,7 +1912,12 @@
                       "const": true
                     },
                     "fixtureExpectedState": {
-                      "const": "initial count 0; first actual play produces 1; second actual play through the surface produces 2; reconnect retains 2; compatible successor advances to 3; removal preserves 3"
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "packageOwnedRequired": {
+                      "type": "boolean",
+                      "const": true
                     }
                   }
                 },
@@ -1931,7 +1930,12 @@
                     "independent-FountainStore-before-after-readback",
                     "platform-artifact-and-tool-descriptor-unchanged",
                     "package-identity-digests-and-terminal-receipt-identities",
-                    "elapsed-time-and-intervention-counts"
+                    "elapsed-time-and-intervention-counts",
+                    "standard-MIDI2-independent-software-peer-proof",
+                    "package-owned-surface-digest-and-native-interaction",
+                    "typed-ensemble-event-and-child-receipt",
+                    "lost-response-recovery-with-one-effect",
+                    "three-measured-server-timing-trials"
                   ]
                 },
                 "notSubstitutableBy": {
@@ -1990,16 +1994,69 @@
                   }
                 },
                 "evidenceCustody": {
-                  "const": "existing private FountainStore and authorized native app observation; no credentials or private tenant records in public Git"
+                  "type": "string",
+                  "minLength": 1
                 },
                 "ownerUse": {
-                  "const": "observe ordinary interaction once where device automation is unavailable; implementing agent owns technical validation, recovery and readback"
+                  "type": "string",
+                  "minLength": 1
                 },
                 "unavailableHostBehavior": {
-                  "const": "record exact observed native app limitation; keep live acceptance open; no redefinition or simulated substitution"
+                  "type": "string",
+                  "minLength": 1
                 },
                 "status": {
                   "const": "NOT_LIVE_ACCEPTED"
+                }
+              }
+            },
+            "timing": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "referencePackageMaxBytes",
+                "activationMaxMilliseconds",
+                "discoveryServerMaxMilliseconds",
+                "referenceEffectAndReceiptMaxMilliseconds",
+                "automatedTrials",
+                "measureProviderTransitSeparately",
+                "nativeClock",
+                "conditions",
+                "missBehavior"
+              ],
+              "properties": {
+                "referencePackageMaxBytes": {
+                  "type": "integer",
+                  "const": 16777216
+                },
+                "activationMaxMilliseconds": {
+                  "type": "integer",
+                  "const": 5000
+                },
+                "discoveryServerMaxMilliseconds": {
+                  "type": "integer",
+                  "const": 1000
+                },
+                "referenceEffectAndReceiptMaxMilliseconds": {
+                  "type": "integer",
+                  "const": 1000
+                },
+                "automatedTrials": {
+                  "type": "integer",
+                  "const": 3
+                },
+                "measureProviderTransitSeparately": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "nativeClock": {
+                  "const": "monotonic elapsed on same host"
+                },
+                "conditions": {
+                  "const": "complete trusted package visible, dependencies present, idle healthy named reference host"
+                },
+                "missBehavior": {
+                  "const": "acceptance remains open; record observed miss and cause, no owner ceremony"
                 }
               }
             }
@@ -2047,7 +2104,9 @@
             "native",
             "packageProof",
             "loader",
-            "reference"
+            "reference",
+            "ensemble",
+            "presentation"
           ],
           "properties": {
             "version": {
@@ -2071,7 +2130,8 @@
                 "cancel",
                 "result",
                 "refresh",
-                "presentation"
+                "presentation",
+                "recovery"
               ],
               "properties": {
                 "tool": {
@@ -2114,7 +2174,8 @@
                     "indeterminate",
                     "succeeded",
                     "failed",
-                    "cancelled"
+                    "cancelled",
+                    "recent"
                   ],
                   "properties": {
                     "inventory": {
@@ -2137,32 +2198,108 @@
                     },
                     "cancelled": {
                       "type": "object"
+                    },
+                    "recent": {
+                      "type": "object"
                     }
                   }
                 },
                 "descriptorIdentity": {
-                  "const": "SHA-256 of RFC 8785 canonical JSON of the verified descriptor without descriptorID, plus server-derived tenant, connection authorization event, policy revision, live admission generation and instance identity in one closed object; never trust a caller-provided identity or authority"
+                  "type": "string",
+                  "minLength": 1
                 },
                 "inventory": {
-                  "const": "Return only admitted current instances and operations permitted for this connection. Order by instrumentID, instanceID, operationID and version; opaque cursor binds connection, policy revision and inventory generation. Stale cursor refuses; no grant or private data through discovery."
+                  "type": "string",
+                  "minLength": 1
                 },
                 "dispatch": {
-                  "const": "Resolve descriptorID under current policy, compare exact manifest and admitted operation version, validate arguments against its digest-bound local schema, reserve original execution in FountainStore before effects; recheck current admission and authorization at effect boundary."
+                  "type": "string",
+                  "minLength": 1
                 },
                 "execution": {
-                  "const": "Bind execution to verified actor, tenant, client, authorization event, target instance, manifest digest, operation version, canonical argument digest, correlation and idempotency key. Identical authorized replay reads same state; conflicting replay refuses; status never redispatches. Do not retry an uncertain effect under a new key."
+                  "type": "string",
+                  "minLength": 1
                 },
                 "cancel": {
-                  "const": "Only if advertised and owning kit implements its existing lifecycle cancellation; requests are idempotent and do not claim cancellation until observed terminal evidence. Refuse unavailable cancellation without altering execution."
+                  "type": "string",
+                  "minLength": 1
                 },
                 "result": {
-                  "const": "MCP structuredContent is one exact result schema selected by outcome. Only independently verified persisted terminal evidence permits succeeded, failed or cancelled. Refusal reports known no new effect; uncertainty remains nonterminal. Result and event payloads validate against the exact discovered schemas."
+                  "type": "string",
+                  "minLength": 1
                 },
                 "refresh": {
-                  "const": "A one-time compatible stable descriptor migration adds the four universal kinds. Later instruments never change the external descriptor, OAuth scope, provider registration or gateway executable. Legacy kinds remain until replacement is proven."
+                  "type": "string",
+                  "minLength": 1
                 },
                 "presentation": {
-                  "const": "Retain the existing stable FCIS MCP App resource declared on fcis.connect (the current native projection uses ui://fcis/stage-publication-v1.html, text/html;profile=mcp-app, ui.resourceUri and compatibility metadata). The one-time universal bridge migration may update that shell, but later instrument packages must not change its registered resource or tool descriptor. The shell reads authorized instrument descriptors and renders verified optional package presentation resources or the shared schema-driven controls. Server-resolved instance/package bindings and immutable resource digests; no arbitrary caller URL, network permission, secret or grant. Use existing MCP Apps host SDK interaction and same fcis.connect instrument.invoke/status/cancel for interactive events. Preserve the supported native ChatGPT iPad resource lifecycle and sandbox, without requiring a second per-instrument MCP app. The reference instrument must provide the specified interactive controls; the shared surface may generate them from its typed descriptor."
+                  "type": "string",
+                  "minLength": 1
+                },
+                "recovery": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "requestIdentityFields",
+                    "requestKeyIndependentOfAuthorizationEvent",
+                    "reserveBeforeDispatch",
+                    "recoverBy",
+                    "readRequiresCurrentAuthority",
+                    "reuseOriginalFingerprint",
+                    "statusRedispatches",
+                    "unknownRequestBehavior",
+                    "recentOrder",
+                    "eventRead"
+                  ],
+                  "properties": {
+                    "requestIdentityFields": {
+                      "const": [
+                        "tenantID",
+                        "actorID",
+                        "clientID",
+                        "resource",
+                        "idempotencyKey"
+                      ]
+                    },
+                    "requestKeyIndependentOfAuthorizationEvent": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "reserveBeforeDispatch": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "recoverBy": {
+                      "const": [
+                        "executionID",
+                        "idempotencyKey",
+                        "authorized-recent-inventory"
+                      ]
+                    },
+                    "readRequiresCurrentAuthority": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "reuseOriginalFingerprint": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "statusRedispatches": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "unknownRequestBehavior": {
+                      "const": "refuse-without-dispatch"
+                    },
+                    "recentOrder": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "eventRead": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
                 }
               }
             },
@@ -2191,7 +2328,8 @@
                 "schemas",
                 "store",
                 "stateBinding",
-                "timestampRule"
+                "timestampRule",
+                "interoperability"
               ],
               "properties": {
                 "idlSource": {
@@ -2249,34 +2387,43 @@
                   "const": 37456
                 },
                 "framing": {
-                  "const": "Private child stdin/stdout only. Each record: 4-byte unsigned big-endian byte length followed by that many complete big-endian UMP bytes; length 16..37456, divisible by 16. EOF, timeout, malformed record or stderr-only response is not success. No shell, HTTP or alternate JSON command plane. Existing protected FSS1 remains the remote carrier."
+                  "type": "string",
+                  "minLength": 1
                 },
                 "ownedProfile": {
-                  "const": "Use the existing Fountain Coach software peer 14-data-byte SysEx8 profile, not a normative MIDI Association conformance claim. Each 16-byte UMP frame starts 0x50, then status high nibble (0 complete,1 start,2 continue,3 end), count low nibble (1..14); raw bytes then zero padding. Nonfinal frames contain 14 data bytes. Reuse the existing native codec in production."
+                  "type": "string",
+                  "minLength": 1
                 },
                 "profileInquiry": {
-                  "const": "Owned profile inquiry bytes: 7e 7e 0d 72 01 00, one-byte length of UTF-8 service identity instrumentID@version, identity bytes, ff 00 00. Response matches request except byte index 5 is 1 and final zero byte is replaced with byte length followed by UTF-8 JSON {\"supported\":1}. This is the existing FCIS software-peer profile encoding."
+                  "type": "string",
+                  "minLength": 1
                 },
                 "propertyExchange": {
-                  "const": "Use the existing owned PE request 7e 7e 0d 7c 01 02, uint32 big-endian nonzero request ID, 00, byte header length, UTF-8 JSON header {\"res\":\"midi-ci/property-exchange/instrument-profile\"}, 00. Replies 7e 7e 0d 7c 01 03, same ID, 00, byte header length, JSON string-valued res,total,offset,length,more fields, byte chunk length, data. Chunk data up to 80 bytes; contiguous offsets, identical total and res, more=0 exactly at completion. Reject overlap, missing, inconsistent, excess bytes or foreign ID."
+                  "type": "string",
+                  "minLength": 1
                 },
                 "profile": {
                   "type": "object"
                 },
                 "profileBinding": {
-                  "const": "The local process receives verified manifest SHA-256 from the Host in FCIS_MANIFEST_SHA256; inquiry identity is manifest instrumentID@version. PE identity, version, operation names, invoke topic and manifest digest must exactly agree with the verified package before admission. Host derives authorized descriptors from the verified manifest and schemas, not untrusted profile claims."
+                  "type": "string",
+                  "minLength": 1
                 },
                 "invocation": {
-                  "const": "Reuse WireEnvelope/FlexEnvelope v1: raw 0x7d followed by JSON {v:1,ts:timestamp/1000000,corr:correlationId,intent:topic,body:{topic,schemaVersion,correlationId,timestamp,qos,sessionId,capabilityMask,payload,arguments}}. timestamp is integer nanoseconds; ts integer milliseconds; QoS at-least-once, capabilityMask=2048 (existing reframe.execute profile), optional ttlMs checked. Request payload string map contains service,operation,operationVersion,corpusId,sessionId,sourceDocumentId,idempotencyKey; Host binds resource/session/source and correlation from verified context. Arguments string map uses raw strings for string fields, canonical decimal for integers, true/false for booleans, RFC 8785 JSON for object/array fields; decode using declared schema before dispatch. No caller-supplied principal, scope, command or path."
+                  "type": "string",
+                  "minLength": 1
                 },
                 "lifecycle": {
-                  "const": "Events use existing reframe/capability.event WireEnvelope with same correlation, session and operation; payload string map includes operation,correlationId,phase,summary, optional code,executionId, and JSON result. Existing native terminal evidence rules apply. A child result is a candidate effect/result, not owner receipt. Never promote peer-supplied receipt text into Store proof."
+                  "type": "string",
+                  "minLength": 1
                 },
                 "schemas": {
-                  "const": "Draft 2020-12 local JSON Schema documents; top-level argument schema is a closed object. Each field has one explicit type; use string, integer (safe JSON integer), boolean, array and object, no type unions or coercion. Resolve local refs only, no remote fetch, reject unsupported schema keywords rather than ignore. Validate both projection and owning kit. Bound payload by existing carrier limits."
+                  "type": "string",
+                  "minLength": 1
                 },
                 "store": {
-                  "const": "Host provides existing mediated FountainStore operations and exact per-instance state authority; no direct access to database/vault. For pure effect-preparing kits, the first reference lane supplies a Host-derived revision and state snapshot with validated input and commits the typed replacement under existing CAS with terminal receipt. Child cannot assert successful Store mutation. For stateMode=read or replace, append Host-reserved native arguments fcisStateRevision (canonical decimal) and fcisState (canonical JSON object); these never appear in external inputSchema. The owning kit validates the state and arguments. For replace, phase=prepared and payload.result is JSON with exactly result, expectedStateRevision, replacementState. Validate outputSchema and stateSchema separately; only the Host's existing atomic FountainStore revision comparison, authorized state replacement and receipt commit can establish success. Read mode must not return a replacement. No state keys supplied by the caller."
+                  "type": "string",
+                  "minLength": 1
                 },
                 "stateBinding": {
                   "type": "object",
@@ -2295,7 +2442,8 @@
                       "const": "FountainStore existing native Store transaction"
                     },
                     "defaultInstanceID": {
-                      "const": "lowercase SHA-256 of UTF-8 fcis-instrument-instance-v1 followed by LF and RFC 8785 JSON of {tenantID,instrumentID,instanceKey:'default'}; existing domain instance identities are preserved"
+                      "type": "string",
+                      "minLength": 1
                     },
                     "collection": {
                       "const": "fcis.instrument.instances"
@@ -2311,18 +2459,124 @@
                       ]
                     },
                     "initialState": {
-                      "const": "On first authorized instantiation only, validate and commit manifest.persistence.initialState against stateSchema at revision zero. Never replace an existing state with initialState during load or upgrade."
+                      "type": "string",
+                      "minLength": 1
                     },
                     "sessionBinding": {
-                      "const": "Host binds corpusId and sessionId to authorized domain context or, for the default synthetic lane, the stable instanceID; sourceDocumentId binds the existing authorized context/source or default instance state record, not fabricated caller input."
+                      "type": "string",
+                      "minLength": 1
                     },
                     "migration": {
-                      "const": "If state schema changes, declared migrationOperation must be authorized and prepare the exact typed replacement against old revision; atomically commit state schema version and state before making successor visible. Failure retains predecessor and state."
+                      "type": "string",
+                      "minLength": 1
                     }
                   }
                 },
                 "timestampRule": {
-                  "const": "Timestamp must be a nonnegative integer nanoseconds represented without precision loss; Flex ts is integer division by 1000000. The native codec handles integers exactly; JSON arguments using the canonical schema safe-integer subset remain distinct from wire timestamps."
+                  "type": "string",
+                  "minLength": 1
+                },
+                "interoperability": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "release",
+                    "normativeAuthority",
+                    "standardBoundary",
+                    "extensionAuthority",
+                    "compatibilityCarrier",
+                    "compatibilityIsStandardsEvidence",
+                    "targetCarrier",
+                    "targetCarrierBinding",
+                    "targetBindingStatus",
+                    "softwareProof",
+                    "hardwareClaim",
+                    "allowIncumbentDuringMigration",
+                    "referenceLiveRequiresStandardBinding"
+                  ],
+                  "properties": {
+                    "release": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "repository",
+                        "version",
+                        "ref",
+                        "path",
+                        "blobSha"
+                      ],
+                      "properties": {
+                        "repository": {
+                          "const": "Fountain-Coach/midi2"
+                        },
+                        "version": {
+                          "const": "0.13.0"
+                        },
+                        "ref": {
+                          "const": "fb007d34367de86414ad7621159741e2849c827a"
+                        },
+                        "path": {
+                          "const": "docs/runtime-completeness.md"
+                        },
+                        "blobSha": {
+                          "const": "fce7343c36955a3a732e9063997a92ba2b1efa7b"
+                        }
+                      }
+                    },
+                    "normativeAuthority": {
+                      "const": "MIDI Association specifications as mapped and verified by the owned MIDI2 repository"
+                    },
+                    "standardBoundary": {
+                      "const": [
+                        "UMP",
+                        "MIDI-CI discovery",
+                        "Profiles",
+                        "Property Exchange",
+                        "stream negotiation",
+                        "timing"
+                      ]
+                    },
+                    "extensionAuthority": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "compatibilityCarrier": {
+                      "const": "fcis.local-ump-stdio/1"
+                    },
+                    "compatibilityIsStandardsEvidence": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "targetCarrier": {
+                      "const": "fcis.local-ump-stdio/2"
+                    },
+                    "targetCarrierBinding": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "targetBindingStatus": {
+                      "const": "STANDARD_EXTENSION_BINDING_NOT_YET_PROVEN"
+                    },
+                    "softwareProof": {
+                      "const": [
+                        "owned-Swift-independent-peer",
+                        "owned-TypeScript-independent-peer",
+                        "Go-binding-positive-negative-vectors"
+                      ]
+                    },
+                    "hardwareClaim": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "allowIncumbentDuringMigration": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "referenceLiveRequiresStandardBinding": {
+                      "type": "boolean",
+                      "const": true
+                    }
+                  }
                 }
               }
             },
@@ -2337,7 +2591,8 @@
                 "trust",
                 "standingPolicy",
                 "policyEvaluation",
-                "continuity"
+                "continuity",
+                "automation"
               ],
               "properties": {
                 "contract": {
@@ -2350,16 +2605,19 @@
                   "type": "object"
                 },
                 "signedBytes": {
-                  "const": "ASCII fcis-instrument-package-v1 followed by LF and the exact manifest.json UTF-8 bytes (not reserialized). Ed25519; unpadded base64url signature; keyID is ed25519: followed by unpadded base64url SHA-256 of the raw 32-byte public key, reusing existing FSS1 identity convention. Reject duplicate JSON keys."
+                  "type": "string",
+                  "minLength": 1
                 },
                 "trust": {
-                  "const": "Reuse existing owner trust root, release/signing custody and authorization instrument. A single explicit owner standing-policy decision may authorize the existing approved signing identity for a bounded instrument namespace, scopes, data, destinations, runtime isolation and cost; it also separately defines the eligible invocation client/actor/resource. No per-package prompt within that scope; no new signer or root, no key export or arbitrary signer endpoint. Existing signatures alone do not imply this policy. No runtime grant is created by this source specification."
+                  "type": "string",
+                  "minLength": 1
                 },
                 "standingPolicy": {
                   "type": "object"
                 },
                 "policyEvaluation": {
-                  "const": "Resolve the owner decision in existing authorization custody. Package eligibility uses the current tenant/host/owner/signer, allowed namespace, declared scope/resource/network/cost and isolation predicates, validity and revocation; it is independent of a provider token or conversation. The originating authorizationEventID is retained provenance, not a per-renewal installation prerequisite. Invocation requires a current valid authenticated connection for the authorized actor/client/resource and current exact grants OR an explicitly granted standing namespace/scope rule covering the actual operation and effect, intersected with current admission and all existing hard denials/revocations. Prefixes match whole dot-separated namespace segments, never arbitrary wildcard; operation, resources, costs and isolation remain bounded. A standing rule is itself the owner's prior authorization, not a new grant from discovery; never silently widen a specific grant. Ordinary verified continuity/reconnect preserves a still-valid decision, not expired/revoked authority or a different actor/client/resource. Material expansion or actual loss of authority requires a genuine owner decision. Install, discover, invoke and effect checks remain separate."
+                  "type": "string",
+                  "minLength": 1
                 },
                 "continuity": {
                   "type": "object",
@@ -2413,6 +2671,65 @@
                       "const": false
                     }
                   }
+                },
+                "automation": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "authority",
+                    "oneOwnerStandingDecision",
+                    "privateInstallRequiresPublicRelease",
+                    "exposeSigningKey",
+                    "arbitrarySigningEndpoint",
+                    "pipeline",
+                    "signerPredicate",
+                    "effectPredicate",
+                    "referenceStatus"
+                  ],
+                  "properties": {
+                    "authority": {
+                      "const": "existing admitted Build and signing custody under existing owner authorization instrument"
+                    },
+                    "oneOwnerStandingDecision": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "privateInstallRequiresPublicRelease": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "exposeSigningKey": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "arbitrarySigningEndpoint": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "pipeline": {
+                      "const": [
+                        "clean-source-and-owned-recipe",
+                        "bounded-build-and-tests",
+                        "record-independent-build-evidence",
+                        "verify-exact-manifest-and-payload",
+                        "authorize-and-sign-with-existing-custody",
+                        "independently-verify-package",
+                        "copy-complete-slot",
+                        "automatic-discover"
+                      ]
+                    },
+                    "signerPredicate": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "effectPredicate": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "referenceStatus": {
+                      "const": "BUILD_SIGN_INSTALL_INTEGRATION_NOT_YET_PROVEN"
+                    }
+                  }
                 }
               }
             },
@@ -2439,7 +2756,8 @@
                   "const": "manifest.json"
                 },
                 "inventory": {
-                  "const": "Exact regular payload file set from manifest.files, plus manifest.json and proof/admission.sig; reject undeclared files, duplicate paths, symlinks, hardlinks, devices, traversal and absolute paths. Copy through checked directory handles into private immutable snapshot; independently hash copied bytes and verify exact signature and compatible state; never execute directly from watched directory."
+                  "type": "string",
+                  "minLength": 1
                 },
                 "states": {
                   "type": "array",
@@ -2450,10 +2768,12 @@
                   "minItems": 12
                 },
                 "rules": {
-                  "const": "Observe startup and filesystem changes, reconcile missed events automatically. Incomplete copies do not activate or destroy old snapshot. Same identity/version/digest is idempotent; same version different digest refuses. A higher compatible version replaces only after verification, isolation, negotiation and state compatibility; atomic swap of active registry, retain previous working snapshot until successor proof. Existing operations pin original descriptor/artifact until settled. Unsupported migration refuses and preserves old state; authorized migration commits once through existing Store CAS. Stable removal withdraws new discovery/calls, drains old work, preserves state/history. No implicit downgrade. Revocation withdraws immediately and rechecks in-flight effect fences. No per-package admin task or new platform release."
+                  "type": "string",
+                  "minLength": 1
                 },
                 "isolation": {
-                  "const": "Initial supported installation lane is existing Linux FCIS Host; reuse its owned isolated runner and existing resource limits. Verified package read-only, empty bounded scratch, explicit executable no shell, restricted environment, no vault/owner keys/host filesystem/network unless separately mediated and granted. Unsupported dependency/platform/refused sandbox never starts. Use Host-selected private pipe and bounded process lifetime. Child stderr is diagnostic only."
+                  "type": "string",
+                  "minLength": 1
                 },
                 "defaultReconciliationSeconds": {
                   "type": "integer",
@@ -2464,7 +2784,8 @@
                   "const": 10
                 },
                 "onFailure": {
-                  "const": "Return bounded machine-readable observed state and reason through existing instrument inventory/lifecycle; retain incumbent and state. No repeated identical failure loop, recheck only when package/policy/runtime changes. No owner intervention within valid standing authority."
+                  "type": "string",
+                  "minLength": 1
                 }
               }
             },
@@ -2492,7 +2813,126 @@
                   "const": "python3 examples/fcis-instrument/test_reference.py"
                 },
                 "scope": {
-                  "const": "Actual executable exchanges existing owned UMP profile/PE and typed invocation/lifecycle over new local carrier fixture. Build and verify signed synthetic package and exercise result preparation with typed state. Fixture signer/Host are not production authority; actual runtime load, Store CAS and live MCP acceptance remain required."
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "ensemble": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "authority",
+                "applicationStateNotRelease",
+                "newEventBus",
+                "automaticUndeclaredRouting",
+                "compatibility",
+                "execution",
+                "lifecycle",
+                "bounds",
+                "cancel",
+                "liveProof",
+                "graphSchema",
+                "portSchema",
+                "eventSchema"
+              ],
+              "properties": {
+                "authority": {
+                  "const": "FCIS-KIT wired graph / existing native capability lifecycle / FountainStore"
+                },
+                "applicationStateNotRelease": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "newEventBus": {
+                  "type": "boolean",
+                  "const": false
+                },
+                "automaticUndeclaredRouting": {
+                  "type": "boolean",
+                  "const": false
+                },
+                "compatibility": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "execution": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "lifecycle": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "bounds": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "cancel": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "liveProof": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "graphSchema": {
+                  "type": "object"
+                },
+                "portSchema": {
+                  "type": "object"
+                },
+                "eventSchema": {
+                  "type": "object"
+                }
+              }
+            },
+            "presentation": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "shell",
+                "mount",
+                "dispatch",
+                "accessibility",
+                "requiredReferenceSurface",
+                "noPerInstrumentAppRegistration",
+                "mountMessage",
+                "childMessage",
+                "hostMessage"
+              ],
+              "properties": {
+                "shell": {
+                  "const": "existing stable FCIS MCP App resource"
+                },
+                "mount": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "dispatch": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "accessibility": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "requiredReferenceSurface": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "noPerInstrumentAppRegistration": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "mountMessage": {
+                  "type": "object"
+                },
+                "childMessage": {
+                  "type": "object"
+                },
+                "hostMessage": {
+                  "type": "object"
                 }
               }
             }

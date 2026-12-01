@@ -61,6 +61,16 @@ def schema_validate(value: object, rules: dict, schema: dict, at: str = "$") -> 
         "integer": lambda x: isinstance(x, int) and not isinstance(x, bool),
         "boolean": lambda x: isinstance(x, bool),
     }
+    if "oneOf" in rules:
+        matches = 0
+        for choice in rules["oneOf"]:
+            try:
+                schema_validate(value, choice, schema, at)
+                matches += 1
+            except ValueError:
+                pass
+        if matches != 1:
+            reject(f"{at}: expected exactly one matching alternative")
     if "type" in rules and not types[rules["type"]](value):
         reject(f"{at}: expected {rules['type']}")
     if "const" in rules and value != rules["const"]:
@@ -902,6 +912,31 @@ def check_platform_manifest(manifest: dict, schema: dict) -> None:
         if not set(operation["requiredScopes"]).issubset(manifest["permissions"]["scopes"]):
             reject("platform manifest undeclared operation scope")
         references.extend(operation[k] for k in ("inputSchema", "outputSchema", "eventSchema") if k in operation)
+    ports = set()
+    for port in manifest["ports"]:
+        if port["id"] in ports:
+            reject("platform manifest duplicate port")
+        ports.add(port["id"])
+        references.append(port["schema"])
+        if port["direction"] == "input":
+            matches = [op for op in manifest["operations"] if op["id"] == port.get("operationID")]
+            if len(matches) != 1 or matches[0]["inputSchema"] != port["schema"]:
+                reject("platform manifest input port not bound to exact operation schema")
+        elif "operationID" in port:
+            reject("platform manifest output port cannot select an operation")
+    for op in manifest["operations"]:
+        effect = op["effect"]
+        pair = (effect["kind"], effect["resource"])
+        allowed = {"none": ("none","none"), "read": ("read-own-state","own-instance"),
+                   "replace": ("replace-own-state","own-instance")}
+        if effect["kind"] == "mediated-effect":
+            if (effect["resource"] != "declared-mediated-resource"
+                    or not {"mediatedOperation","resourceBinding"}.issubset(effect)):
+                reject("platform manifest mediated effect lacks exact target binding")
+        elif pair != allowed[op["stateMode"]] or set(effect) != {"kind","resource"}:
+            reject("platform manifest effect/state authority mismatch")
+    if manifest["resources"]["cpuMilliseconds"] > manifest["resources"]["executionMilliseconds"] * manifest["resources"]["concurrentInvocations"]:
+        reject("platform manifest inconsistent resource ceiling")
     migration = manifest["persistence"].get("migrationOperation")
     if migration is not None and migration not in ids:
         reject("platform manifest undeclared migration operation")
@@ -938,7 +973,101 @@ def check_platform_reference_host(system: dict) -> None:
         reject("platform standing authority continuity drift")
 
 
+def check_platform_graph(graph: dict, protocol: dict, manifests: dict) -> None:
+    """Static compatibility witness; the runtime must independently check admission and authority."""
+    schema = protocol["ensemble"]["graphSchema"]
+    schema_validate(graph, schema, schema)
+    nodes = set(graph["nodes"])
+    if len(nodes) != len(graph["nodes"]) or nodes != set(manifests):
+        reject("platform graph instance identity mismatch")
+    edges = set()
+    outgoing = {node: [] for node in nodes}
+    for edge in graph["edges"]:
+        if edge["edgeID"] in edges:
+            reject("platform graph duplicate edge")
+        edges.add(edge["edgeID"])
+        resolved = []
+        for field, direction in (("from","output"),("to","input")):
+            endpoint = edge[field]
+            bound = manifests.get(endpoint["instanceID"])
+            if not bound or endpoint["manifestSHA256"] != bound["manifestSHA256"]:
+                reject("platform graph stale or unknown endpoint")
+            manifest = bound["manifest"]
+            ports = [port for port in manifest["ports"] if port["id"] == endpoint["portID"] and port["direction"] == direction]
+            if len(ports) != 1 or manifest["files"][ports[0]["schema"]] != endpoint["schemaSHA256"]:
+                reject("platform graph undeclared port or schema binding")
+            resolved.append(ports[0])
+        if edge["from"]["schemaSHA256"] != edge["to"]["schemaSHA256"]:
+            reject("platform graph incompatible port schemas")
+        if resolved[0]["delivery"] != resolved[1]["delivery"]:
+            reject("platform graph delivery mismatch")
+        if resolved[0]["delivery"] == "durable" and edge["overflow"] != "backpressure":
+            reject("platform graph durable events cannot be dropped")
+        dest = manifests[edge["to"]["instanceID"]]["manifest"]
+        if edge["queueLimit"] > dest["resources"]["queuedEvents"]:
+            reject("platform graph queue ceiling exceeded")
+        outgoing[edge["from"]["instanceID"]].append(edge["to"]["instanceID"])
+    active, visited = set(), set()
+    def visit(node):
+        if node in active:
+            reject("platform graph cycle requires a separately admitted feedback contract")
+        if node not in visited:
+            active.add(node)
+            for child in outgoing[node]:
+                visit(child)
+            active.remove(node)
+            visited.add(node)
+    for node in nodes:
+        visit(node)
+
+
+def check_platform_refinement(target: dict) -> None:
+    p = target["protocol"]
+    e = p["external"]
+    r = e["recovery"]
+    if (r["requestIdentityFields"] != ["tenantID","actorID","clientID","resource","idempotencyKey"]
+            or not r["reserveBeforeDispatch"] or not r["requestKeyIndependentOfAuthorizationEvent"]
+            or not r["readRequiresCurrentAuthority"] or not r["reuseOriginalFingerprint"]
+            or r["statusRedispatches"] or set(r["recoverBy"]) !=
+            {"executionID","idempotencyKey","authorized-recent-inventory"}):
+        reject("platform durable request recovery drift")
+    status = e["messages"]["instrument.status"]
+    if ({tuple(sorted(b["required"])) for b in status["oneOf"]} !=
+            {("executionID","kind"),("idempotencyKey","kind"),("kind","recent")}
+            or any(b["additionalProperties"] is not False for b in status["oneOf"])):
+        reject("platform status selector boundary drift")
+    midi = p["native"]["interoperability"]
+    if (midi["compatibilityIsStandardsEvidence"] or midi["hardwareClaim"]
+            or not midi["referenceLiveRequiresStandardBinding"]
+            or midi["targetCarrier"] == midi["compatibilityCarrier"]
+            or midi["release"]["repository"] != "Fountain-Coach/midi2"
+            or set(midi["softwareProof"]) != {"owned-Swift-independent-peer","owned-TypeScript-independent-peer","Go-binding-positive-negative-vectors"}):
+        reject("platform MIDI2 standards boundary drift")
+    graph = p["ensemble"]
+    if (graph["newEventBus"] or graph["automaticUndeclaredRouting"]
+            or not graph["applicationStateNotRelease"]):
+        reject("platform ensemble authority drift")
+    automation = p["packageProof"]["automation"]
+    if (not automation["oneOwnerStandingDecision"] or automation["exposeSigningKey"]
+            or automation["arbitrarySigningEndpoint"] or automation["privateInstallRequiresPublicRelease"]):
+        reject("platform trusted development boundary drift")
+    if (not p["presentation"]["noPerInstrumentAppRegistration"]
+            or not target["acceptance"]["referenceHost"]["referenceSurface"]["packageOwnedRequired"]):
+        reject("platform package presentation boundary drift")
+    timing = target["acceptance"]["timing"]
+    if (timing["activationMaxMilliseconds"] != 5000 or timing["discoveryServerMaxMilliseconds"] != 1000
+            or timing["referenceEffectAndReceiptMaxMilliseconds"] != 1000
+            or timing["referencePackageMaxBytes"] != 16777216 or timing["automatedTrials"] != 3
+            or not timing["measureProviderTransitSeparately"]):
+        reject("platform timing acceptance drift")
+    if not {"package-owned-surface-digest-and-native-interaction","typed-ensemble-event-and-child-receipt",
+            "lost-response-recovery-with-one-effect","standard-MIDI2-independent-software-peer-proof",
+            "three-measured-server-timing-trials"}.issubset(target["acceptance"]["referenceHost"]["evidence"]):
+        reject("platform refined live evidence incomplete")
+
+
 def check_platform_protocol(system: dict) -> None:
+    check_platform_refinement(system["platformTarget"])
     check_platform_reference_host(system)
     p = system["platformTarget"]["protocol"]
     e = p["external"]

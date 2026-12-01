@@ -20,7 +20,10 @@
     "midiCI",
     "operations",
     "permissions",
-    "persistence"
+    "persistence",
+    "resources",
+    "ports",
+    "buildEvidence"
   ],
   "properties": {
     "kind": {
@@ -150,7 +153,10 @@
           "const": "reframe-midi2/1"
         },
         "transportBinding": {
-          "const": "fcis.local-ump-stdio/1"
+          "enum": [
+            "fcis.local-ump-stdio/1",
+            "fcis.local-ump-stdio/2"
+          ]
         },
         "profiles": {
           "type": "array",
@@ -184,7 +190,8 @@
           "requiredScopes",
           "version",
           "cancellable",
-          "stateMode"
+          "stateMode",
+          "effect"
         ],
         "properties": {
           "id": {
@@ -232,6 +239,39 @@
               "read",
               "replace"
             ]
+          },
+          "effect": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "resource"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "none",
+                  "read-own-state",
+                  "replace-own-state",
+                  "mediated-effect"
+                ]
+              },
+              "resource": {
+                "enum": [
+                  "none",
+                  "own-instance",
+                  "declared-mediated-resource"
+                ]
+              },
+              "mediatedOperation": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+              },
+              "resourceBinding": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+              }
+            }
           }
         }
       }
@@ -328,7 +368,8 @@
       "required": [
         "entrypoint",
         "mediaType",
-        "supportsMCPApps"
+        "supportsMCPApps",
+        "bridge"
       ],
       "properties": {
         "entrypoint": {
@@ -340,6 +381,124 @@
         },
         "supportsMCPApps": {
           "type": "boolean"
+        },
+        "bridge": {
+          "const": "fcis.mount.v1"
+        }
+      }
+    },
+    "resources": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "packageBytes",
+        "memoryBytes",
+        "scratchBytes",
+        "cpuMilliseconds",
+        "executionMilliseconds",
+        "concurrentInvocations",
+        "queuedEvents"
+      ],
+      "properties": {
+        "packageBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 268435456
+        },
+        "memoryBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483648
+        },
+        "scratchBytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 268435456
+        },
+        "cpuMilliseconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 600000
+        },
+        "executionMilliseconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 600000
+        },
+        "concurrentInvocations": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32
+        },
+        "queuedEvents": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1024
+        }
+      }
+    },
+    "ports": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 128,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "direction",
+          "schema",
+          "delivery",
+          "maxRateHz"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+          },
+          "direction": {
+            "enum": [
+              "input",
+              "output"
+            ]
+          },
+          "schema": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-][A-Za-z0-9_.-]*(?:/[A-Za-z0-9_-][A-Za-z0-9_.-]*)*$"
+          },
+          "operationID": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+          },
+          "delivery": {
+            "enum": [
+              "durable",
+              "transient"
+            ]
+          },
+          "maxRateHz": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          }
+        }
+      }
+    },
+    "buildEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "receiptID",
+        "recipeSHA256"
+      ],
+      "properties": {
+        "receiptID": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "recipeSHA256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
         }
       }
     }
