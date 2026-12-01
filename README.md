@@ -4,7 +4,7 @@ This repository is the **canonical Git owner of Fountain Coach's organization-wi
 
 ## Start here
 
-**[FCIS — The Fountain Coach Instrument System](FCIS-PLATFORM.md)** is the owner-directed canonical platform definition. Copy. Discover. Play. Read it first for the intended application and instrument experience; the technical contracts below continue to own exact implementation and protocol behavior.
+**[FCIS — The Fountain Coach Instrument System](FCIS-PLATFORM.md)** is the owner-directed canonical platform definition. Copy. Discover. Play. Read it first for the intended application and instrument experience; the technical contracts below continue to own exact implementation and protocol behavior. The native ChatGPT iPadOS app is the reference host and mandatory end-to-end acceptance surface (platformTarget.acceptance.referenceHost).
 
 | Authority | Canonical source | What it owns |
 | --- | --- | --- |

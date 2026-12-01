@@ -426,6 +426,25 @@ class FCISWholeSystemContractTests(unittest.TestCase):
         self.assertEqual(completed.returncode, 0, completed.stdout + completed.stderr)
         self.assertIn("REFERENCE PASS", completed.stdout)
 
+    def test_native_ipad_is_mandatory_reference_not_a_runtime_dependency(self):
+        verifier, doc, _ = self._atomic_fixture()
+        verifier.check_platform_reference_host(doc)
+        for edit in (
+            lambda x: x["acceptance"]["referenceHost"].update(client="browser"),
+            lambda x: x["acceptance"]["referenceHost"].update(requiredLive=False),
+            lambda x: x["acceptance"]["referenceHost"].update(providerIndependentNativeRuntime=False),
+            lambda x: x["acceptance"]["referenceHost"]["requiredCounts"].update(perInstrumentPasskeyPrompts=1),
+            lambda x: x["acceptance"]["referenceHost"]["evidence"].remove("independent-FountainStore-before-after-readback"),
+            lambda x: x["protocol"]["packageProof"]["continuity"].update(installationBoundToProviderSession=True),
+            lambda x: x["protocol"]["packageProof"]["continuity"].update(discoveryMutatesGrants=True),
+            lambda x: x["protocol"]["packageProof"]["continuity"].update(standingInvocationMayCoverFutureConformingOperations=False),
+            lambda x: x["protocol"]["packageProof"]["continuity"].update(revocationAndExpiryFailClosed=False),
+        ):
+            candidate = copy.deepcopy(doc)
+            edit(candidate["platformTarget"])
+            with self.assertRaises(ValueError):
+                verifier.check_platform_reference_host(candidate)
+
     def test_exact_spec_and_http_contract_consistency(self):
         completed = subprocess.run(
             [sys.executable, str(ROOT / "scripts/verify_fcis_system_spec.py")],

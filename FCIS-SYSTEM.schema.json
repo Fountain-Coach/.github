@@ -1669,7 +1669,8 @@
             "measureElapsedTime",
             "measureRedundantActions",
             "resultAndStateEvidenceRequired",
-            "status"
+            "status",
+            "referenceHost"
           ],
           "properties": {
             "scenario": {
@@ -1764,6 +1765,243 @@
             },
             "status": {
               "const": "NOT_LIVE_ACCEPTED"
+            },
+            "referenceHost": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "host",
+                "client",
+                "device",
+                "role",
+                "providerIndependentNativeRuntime",
+                "requiredLive",
+                "alreadyConnected",
+                "existingMCPTool",
+                "appPresentation",
+                "stableToolAndAppResourceAcrossInstrumentChanges",
+                "oneTimeSetupBeforeAcceptance",
+                "scenario",
+                "referenceSurface",
+                "evidence",
+                "notSubstitutableBy",
+                "requiredCounts",
+                "evidenceCustody",
+                "ownerUse",
+                "unavailableHostBehavior",
+                "status"
+              ],
+              "properties": {
+                "host": {
+                  "const": "ChatGPT"
+                },
+                "client": {
+                  "const": "native-iPadOS-app"
+                },
+                "device": {
+                  "const": "owner-physical-iPad"
+                },
+                "role": {
+                  "const": "mandatory-reference-host-and-end-to-end-proof"
+                },
+                "providerIndependentNativeRuntime": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "requiredLive": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "alreadyConnected": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "existingMCPTool": {
+                  "const": "fcis.connect"
+                },
+                "appPresentation": {
+                  "const": "existing-embedded-FCIS-MCP-App-surface"
+                },
+                "stableToolAndAppResourceAcrossInstrumentChanges": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "oneTimeSetupBeforeAcceptance": {
+                  "const": [
+                    "universal-bridge-migration-if-needed",
+                    "existing-owner-standing-authority-if-needed",
+                    "working-native-iPad-connection-and-embedded-surface"
+                  ]
+                },
+                "scenario": {
+                  "const": [
+                    {
+                      "step": "baseline",
+                      "actor": "implementing-agent",
+                      "action": "record running platform artifact, stable tool and app descriptor, existing connection and authority; establish an existing instrument remains usable",
+                      "assertion": "reference host is actual native iPad and platform build is fixed"
+                    },
+                    {
+                      "step": "install",
+                      "actor": "implementing-agent",
+                      "action": "build and sign a fresh instrument with identity, operation and schema not compiled into the Host; copy complete package to instance-root/instruments",
+                      "assertion": "automatic admission and live MIDI-CI/PE discovery without platform change"
+                    },
+                    {
+                      "step": "discover",
+                      "actor": "owner-through-natural-interaction",
+                      "action": "ask ChatGPT to show available FCIS instruments",
+                      "assertion": "real instrument.discover exposes authorized new descriptor, not a remembered catalogue"
+                    },
+                    {
+                      "step": "play",
+                      "actor": "owner-through-natural-interaction",
+                      "action": "ask ChatGPT to play the new reference instrument with a name",
+                      "assertion": "actual instrument.invoke returns verified terminal result and independently read FountainStore effect"
+                    },
+                    {
+                      "step": "surface",
+                      "actor": "owner-through-natural-interaction",
+                      "action": "open the embedded FCIS surface; change the name and play again from its control",
+                      "assertion": "same native operation, identity and state; actual interactive presentation on iPad; no second app registration"
+                    },
+                    {
+                      "step": "continuity",
+                      "actor": "implementing-agent-and-normal-owner-use",
+                      "action": "recover normal reconnection or renewal and observe state without requiring repeated consent",
+                      "assertion": "valid standing authority and persistent state remain; no redispatch of earlier execution"
+                    },
+                    {
+                      "step": "replace",
+                      "actor": "implementing-agent",
+                      "action": "copy a compatible successor of same identity; invoke from the retained native app",
+                      "assertion": "new package digest/version and behavior, retained state, same tool/app descriptor"
+                    },
+                    {
+                      "step": "remove",
+                      "actor": "implementing-agent",
+                      "action": "remove slot; inspect inventory, stale descriptor and an incumbent instrument",
+                      "assertion": "new calls to removed instrument refuse, state/history retained, incumbent still usable"
+                    }
+                  ]
+                },
+                "referenceSurface": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "source",
+                    "controls",
+                    "sameOperationAsConversation",
+                    "dynamicWithinStableMCPApp",
+                    "fixtureExpectedState"
+                  ],
+                  "properties": {
+                    "source": {
+                      "const": "verified-package-descriptor-and-state"
+                    },
+                    "controls": {
+                      "const": [
+                        "instrument-name",
+                        "name-input",
+                        "play-action",
+                        "greeting-result",
+                        "persisted-count",
+                        "execution-status"
+                      ]
+                    },
+                    "sameOperationAsConversation": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "dynamicWithinStableMCPApp": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "fixtureExpectedState": {
+                      "const": "initial count 0; first actual play produces 1; second actual play through the surface produces 2; reconnect retains 2; compatible successor advances to 3; removal preserves 3"
+                    }
+                  }
+                },
+                "evidence": {
+                  "const": [
+                    "actual-native-iPad-app-and-version-observation",
+                    "actual-MCP-tools/list-and-tool-exchanges",
+                    "actual-MCP-resource-delivery-and-rendered-interaction",
+                    "matched-live-MIDI-CI-PE-and-native-invoke-event",
+                    "independent-FountainStore-before-after-readback",
+                    "platform-artifact-and-tool-descriptor-unchanged",
+                    "package-identity-digests-and-terminal-receipt-identities",
+                    "elapsed-time-and-intervention-counts"
+                  ]
+                },
+                "notSubstitutableBy": {
+                  "const": [
+                    "browser",
+                    "desktop-app",
+                    "simulator",
+                    "synthetic-host",
+                    "generated-UI",
+                    "screenshot-only",
+                    "HTTP-success-only",
+                    "assistant-assertion"
+                  ]
+                },
+                "requiredCounts": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "perInstrumentMCPAppRegistrations",
+                    "perInstrumentDescriptorRefreshes",
+                    "perInstrumentPasskeyPrompts",
+                    "routineReconnectReauthorizations",
+                    "ownerTechnicalCommands",
+                    "ownerManualTokenTransfers",
+                    "ownerTestHarnessSteps"
+                  ],
+                  "properties": {
+                    "perInstrumentMCPAppRegistrations": {
+                      "type": "integer",
+                      "const": 0
+                    },
+                    "perInstrumentDescriptorRefreshes": {
+                      "type": "integer",
+                      "const": 0
+                    },
+                    "perInstrumentPasskeyPrompts": {
+                      "type": "integer",
+                      "const": 0
+                    },
+                    "routineReconnectReauthorizations": {
+                      "type": "integer",
+                      "const": 0
+                    },
+                    "ownerTechnicalCommands": {
+                      "type": "integer",
+                      "const": 0
+                    },
+                    "ownerManualTokenTransfers": {
+                      "type": "integer",
+                      "const": 0
+                    },
+                    "ownerTestHarnessSteps": {
+                      "type": "integer",
+                      "const": 0
+                    }
+                  }
+                },
+                "evidenceCustody": {
+                  "const": "existing private FountainStore and authorized native app observation; no credentials or private tenant records in public Git"
+                },
+                "ownerUse": {
+                  "const": "observe ordinary interaction once where device automation is unavailable; implementing agent owns technical validation, recovery and readback"
+                },
+                "unavailableHostBehavior": {
+                  "const": "record exact observed native app limitation; keep live acceptance open; no redefinition or simulated substitution"
+                },
+                "status": {
+                  "const": "NOT_LIVE_ACCEPTED"
+                }
+              }
             }
           }
         },
@@ -1924,7 +2162,7 @@
                   "const": "A one-time compatible stable descriptor migration adds the four universal kinds. Later instruments never change the external descriptor, OAuth scope, provider registration or gateway executable. Legacy kinds remain until replacement is proven."
                 },
                 "presentation": {
-                  "const": "If declared, the server constructs a same-origin verified MCP Apps resource URI from the immutable package and instance; expose via supported host rendering, never caller URLs, secrets, arbitrary network access or execution grants. UI events use the same authorized instrument.invoke."
+                  "const": "Retain the existing stable FCIS MCP App resource declared on fcis.connect (the current native projection uses ui://fcis/stage-publication-v1.html, text/html;profile=mcp-app, ui.resourceUri and compatibility metadata). The one-time universal bridge migration may update that shell, but later instrument packages must not change its registered resource or tool descriptor. The shell reads authorized instrument descriptors and renders verified optional package presentation resources or the shared schema-driven controls. Server-resolved instance/package bindings and immutable resource digests; no arbitrary caller URL, network permission, secret or grant. Use existing MCP Apps host SDK interaction and same fcis.connect instrument.invoke/status/cancel for interactive events. Preserve the supported native ChatGPT iPad resource lifecycle and sandbox, without requiring a second per-instrument MCP app. The reference instrument must provide the specified interactive controls; the shared surface may generate them from its typed descriptor."
                 }
               }
             },
@@ -2098,7 +2336,8 @@
                 "signedBytes",
                 "trust",
                 "standingPolicy",
-                "policyEvaluation"
+                "policyEvaluation",
+                "continuity"
               ],
               "properties": {
                 "contract": {
@@ -2114,13 +2353,66 @@
                   "const": "ASCII fcis-instrument-package-v1 followed by LF and the exact manifest.json UTF-8 bytes (not reserialized). Ed25519; unpadded base64url signature; keyID is ed25519: followed by unpadded base64url SHA-256 of the raw 32-byte public key, reusing existing FSS1 identity convention. Reject duplicate JSON keys."
                 },
                 "trust": {
-                  "const": "Use the existing owner trust root and release/signing custody. One owner-authorized standing policy may bind an existing approved build signing identity to a bounded namespace, actions and resource limits. Do not infer this policy from a machine, Skill, Build or runtime-release signature. No new root, key export, arbitrary signing endpoint or per-package owner prompt. If no such authority exists, establish it once through existing owner authority before live acceptance."
+                  "const": "Reuse existing owner trust root, release/signing custody and authorization instrument. A single explicit owner standing-policy decision may authorize the existing approved signing identity for a bounded instrument namespace, scopes, data, destinations, runtime isolation and cost; it also separately defines the eligible invocation client/actor/resource. No per-package prompt within that scope; no new signer or root, no key export or arbitrary signer endpoint. Existing signatures alone do not imply this policy. No runtime grant is created by this source specification."
                 },
                 "standingPolicy": {
                   "type": "object"
                 },
                 "policyEvaluation": {
-                  "const": "Resolve existing verified owner/tenant/host/client/event authority and current revocation/expiry. Prefix matching uses whole dot-separated namespace segments, not arbitrary string prefix. Signed manifest and requested scopes, resources, network, isolation and cost must all be within standing policy. Material expansion requires genuine owner decision. Discovery/installation cannot change grants; evaluate standing invocation permission and existing exact grants at dispatch/effect. Never widen a preexisting specific grant automatically."
+                  "const": "Resolve the owner decision in existing authorization custody. Package eligibility uses the current tenant/host/owner/signer, allowed namespace, declared scope/resource/network/cost and isolation predicates, validity and revocation; it is independent of a provider token or conversation. The originating authorizationEventID is retained provenance, not a per-renewal installation prerequisite. Invocation requires a current valid authenticated connection for the authorized actor/client/resource and current exact grants OR an explicitly granted standing namespace/scope rule covering the actual operation and effect, intersected with current admission and all existing hard denials/revocations. Prefixes match whole dot-separated namespace segments, never arbitrary wildcard; operation, resources, costs and isolation remain bounded. A standing rule is itself the owner's prior authorization, not a new grant from discovery; never silently widen a specific grant. Ordinary verified continuity/reconnect preserves a still-valid decision, not expired/revoked authority or a different actor/client/resource. Material expansion or actual loss of authority requires a genuine owner decision. Install, discover, invoke and effect checks remain separate."
+                },
+                "continuity": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "installationBoundToProviderSession",
+                    "existingVerifiedOwnerDecisionRequired",
+                    "existingAuthorizationInstrumentIsEvaluator",
+                    "standingInvocationMayCoverFutureConformingOperations",
+                    "discoveryMutatesGrants",
+                    "renewalRequiresNewConsentWithinValidAuthority",
+                    "revocationAndExpiryFailClosed",
+                    "differentPrincipalInheritsAuthority",
+                    "perPackageOwnerApprovalRequiredWithinAuthority"
+                  ],
+                  "properties": {
+                    "installationBoundToProviderSession": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "existingVerifiedOwnerDecisionRequired": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "existingAuthorizationInstrumentIsEvaluator": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "standingInvocationMayCoverFutureConformingOperations": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "discoveryMutatesGrants": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "renewalRequiresNewConsentWithinValidAuthority": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "revocationAndExpiryFailClosed": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "differentPrincipalInheritsAuthority": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "perPackageOwnerApprovalRequiredWithinAuthority": {
+                      "type": "boolean",
+                      "const": false
+                    }
+                  }
                 }
               }
             },
