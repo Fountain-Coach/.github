@@ -1,3 +1,12 @@
+## FCIS platform definition — Copy. Discover. Play. (1 December 2026)
+
+Owner directs the official platform description to the root [FCIS-PLATFORM.md](FCIS-PLATFORM.md), linked from README and AGENTS. Source definition only; retain existing production. Acceptance: an instrument unknown when FCIS was compiled becomes callable through the existing authorized connection merely by installing its conforming package. The template and location contract, dynamic typed discovery/invocation, replacement and removal are the bounded implementation target, not a new approval workflow.
+
+- Reading: 07 (finite intent and preserved history), 08 (independent evidence, no unproved acceptance), reading index; organization AGENTS, existing FCIS-STACK, Goal Fidelity and public-disclosure policy; instrument creation procedure as the existing baseline.
+- Forbidden: per-instrument platform releases, new provider tools, repetitive approval ceremony, bypassing existing admission or authorization, private implementation disclosure, or representing source prose as runtime evidence.
+- Conflict: the current FCIS-STACK closed per-operation gateway vocabulary and individually administered admission do not yet meet the new target. The platform definition records that transition; exact existing wire contracts and security predicates remain binding until reconciled and proven.
+- Excluded: implementation, release, production change, new grants, public website and Skill distribution. Verify this source-only decision by exact repository readback; next development goal is the single unknown-instrument acceptance, not another instrument-specific integration.
+
 ## FCIS-REFRAME-VOICE-UNCERTAINTY-01 — Voice experience context contract
 
 - Chapters read: 07 finite plan, 08 evidence and claim boundaries, 43 named-release authority, 44 reviewed public projection, 91 instrument discovery and scoped Host authority. Canonical AGENTS and intellectual-property/publication policy apply.
