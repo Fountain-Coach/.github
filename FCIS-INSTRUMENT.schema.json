@@ -129,12 +129,10 @@
       ],
       "properties": {
         "contract": {
-          "type": "string",
-          "minLength": 1
+          "const": "fcis-instrument-package/1"
         },
         "path": {
-          "type": "string",
-          "pattern": "^[A-Za-z0-9_-][A-Za-z0-9_.-]*(?:/[A-Za-z0-9_-][A-Za-z0-9_.-]*)*$"
+          "const": "proof/admission.sig"
         }
       }
     },
@@ -149,12 +147,10 @@
       ],
       "properties": {
         "nativeContract": {
-          "type": "string",
-          "minLength": 1
+          "const": "reframe-midi2/1"
         },
         "transportBinding": {
-          "type": "string",
-          "minLength": 1
+          "const": "fcis.local-ump-stdio/1"
         },
         "profiles": {
           "type": "array",
@@ -166,13 +162,9 @@
           }
         },
         "propertyExchangeResources": {
-          "type": "array",
-          "minItems": 0,
-          "uniqueItems": true,
-          "items": {
-            "type": "string",
-            "minLength": 1
-          }
+          "const": [
+            "midi-ci/property-exchange/instrument-profile"
+          ]
         }
       }
     },
@@ -189,7 +181,10 @@
           "nativeBinding",
           "inputSchema",
           "outputSchema",
-          "requiredScopes"
+          "requiredScopes",
+          "version",
+          "cancellable",
+          "stateMode"
         ],
         "properties": {
           "id": {
@@ -201,8 +196,7 @@
             "minLength": 1
           },
           "nativeBinding": {
-            "type": "string",
-            "minLength": 1
+            "const": "reframe/capability.invoke"
           },
           "inputSchema": {
             "type": "string",
@@ -224,6 +218,20 @@
               "type": "string",
               "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)+$"
             }
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+          },
+          "cancellable": {
+            "type": "boolean"
+          },
+          "stateMode": {
+            "enum": [
+              "none",
+              "read",
+              "replace"
+            ]
           }
         }
       }
@@ -279,7 +287,9 @@
       "required": [
         "authority",
         "stateSchemaVersion",
-        "compatibleStateVersions"
+        "compatibleStateVersions",
+        "stateSchema",
+        "initialState"
       ],
       "properties": {
         "authority": {
@@ -301,6 +311,14 @@
         "migrationOperation": {
           "type": "string",
           "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)+$"
+        },
+        "stateSchema": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-][A-Za-z0-9_.-]*(?:/[A-Za-z0-9_-][A-Za-z0-9_.-]*)*$"
+        },
+        "initialState": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-][A-Za-z0-9_.-]*(?:/[A-Za-z0-9_-][A-Za-z0-9_.-]*)*$"
         }
       }
     },

@@ -1133,7 +1133,8 @@
         "inspizient",
         "development",
         "acceptance",
-        "transition"
+        "transition",
+        "protocol"
       ],
       "properties": {
         "contractVersion": {
@@ -1795,6 +1796,413 @@
             "noNewGrantOrReleaseAuthority": {
               "const": true,
               "type": "boolean"
+            }
+          }
+        },
+        "protocol": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "version",
+            "status",
+            "external",
+            "native",
+            "packageProof",
+            "loader",
+            "reference"
+          ],
+          "properties": {
+            "version": {
+              "const": "1.0.0"
+            },
+            "status": {
+              "const": "TARGET__NOT_DEPLOYED"
+            },
+            "external": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "tool",
+                "scope",
+                "messages",
+                "results",
+                "descriptorIdentity",
+                "inventory",
+                "dispatch",
+                "execution",
+                "cancel",
+                "result",
+                "refresh",
+                "presentation"
+              ],
+              "properties": {
+                "tool": {
+                  "const": "fcis.connect"
+                },
+                "scope": {
+                  "const": "fcis.connect"
+                },
+                "messages": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "instrument.discover",
+                    "instrument.invoke",
+                    "instrument.status",
+                    "instrument.cancel"
+                  ],
+                  "properties": {
+                    "instrument.discover": {
+                      "type": "object"
+                    },
+                    "instrument.invoke": {
+                      "type": "object"
+                    },
+                    "instrument.status": {
+                      "type": "object"
+                    },
+                    "instrument.cancel": {
+                      "type": "object"
+                    }
+                  }
+                },
+                "results": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "inventory",
+                    "refused",
+                    "running",
+                    "indeterminate",
+                    "succeeded",
+                    "failed",
+                    "cancelled"
+                  ],
+                  "properties": {
+                    "inventory": {
+                      "type": "object"
+                    },
+                    "refused": {
+                      "type": "object"
+                    },
+                    "running": {
+                      "type": "object"
+                    },
+                    "indeterminate": {
+                      "type": "object"
+                    },
+                    "succeeded": {
+                      "type": "object"
+                    },
+                    "failed": {
+                      "type": "object"
+                    },
+                    "cancelled": {
+                      "type": "object"
+                    }
+                  }
+                },
+                "descriptorIdentity": {
+                  "const": "SHA-256 of RFC 8785 canonical JSON of the verified descriptor without descriptorID, plus server-derived tenant, connection authorization event, policy revision, live admission generation and instance identity in one closed object; never trust a caller-provided identity or authority"
+                },
+                "inventory": {
+                  "const": "Return only admitted current instances and operations permitted for this connection. Order by instrumentID, instanceID, operationID and version; opaque cursor binds connection, policy revision and inventory generation. Stale cursor refuses; no grant or private data through discovery."
+                },
+                "dispatch": {
+                  "const": "Resolve descriptorID under current policy, compare exact manifest and admitted operation version, validate arguments against its digest-bound local schema, reserve original execution in FountainStore before effects; recheck current admission and authorization at effect boundary."
+                },
+                "execution": {
+                  "const": "Bind execution to verified actor, tenant, client, authorization event, target instance, manifest digest, operation version, canonical argument digest, correlation and idempotency key. Identical authorized replay reads same state; conflicting replay refuses; status never redispatches. Do not retry an uncertain effect under a new key."
+                },
+                "cancel": {
+                  "const": "Only if advertised and owning kit implements its existing lifecycle cancellation; requests are idempotent and do not claim cancellation until observed terminal evidence. Refuse unavailable cancellation without altering execution."
+                },
+                "result": {
+                  "const": "MCP structuredContent is one exact result schema selected by outcome. Only independently verified persisted terminal evidence permits succeeded, failed or cancelled. Refusal reports known no new effect; uncertainty remains nonterminal. Result and event payloads validate against the exact discovered schemas."
+                },
+                "refresh": {
+                  "const": "A one-time compatible stable descriptor migration adds the four universal kinds. Later instruments never change the external descriptor, OAuth scope, provider registration or gateway executable. Legacy kinds remain until replacement is proven."
+                },
+                "presentation": {
+                  "const": "If declared, the server constructs a same-origin verified MCP Apps resource URI from the immutable package and instance; expose via supported host rendering, never caller URLs, secrets, arbitrary network access or execution grants. UI events use the same authorized instrument.invoke."
+                }
+              }
+            },
+            "native": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "idlSource",
+                "invokeTopic",
+                "eventTopic",
+                "wireSchemaVersion",
+                "flexVersion",
+                "profileResource",
+                "carrier",
+                "recordType",
+                "maxPayloadBytes",
+                "maxRecordBytes",
+                "framing",
+                "ownedProfile",
+                "profileInquiry",
+                "propertyExchange",
+                "profile",
+                "profileBinding",
+                "invocation",
+                "lifecycle",
+                "schemas",
+                "store",
+                "stateBinding",
+                "timestampRule"
+              ],
+              "properties": {
+                "idlSource": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "repository",
+                    "ref",
+                    "path",
+                    "blobSha"
+                  ],
+                  "properties": {
+                    "repository": {
+                      "const": "Fountain-Coach/midi2-gpu-fabric"
+                    },
+                    "ref": {
+                      "const": "4e6808eb8851918bf6e060410a286fc87bd41239"
+                    },
+                    "path": {
+                      "const": "schema/idl.yaml"
+                    },
+                    "blobSha": {
+                      "const": "9ea8e0a935466948864fb93e0df7b6dbc3826920"
+                    }
+                  }
+                },
+                "invokeTopic": {
+                  "const": "reframe/capability.invoke"
+                },
+                "eventTopic": {
+                  "const": "reframe/capability.event"
+                },
+                "wireSchemaVersion": {
+                  "const": "reframe-midi2/1"
+                },
+                "flexVersion": {
+                  "type": "integer",
+                  "const": 1
+                },
+                "profileResource": {
+                  "const": "midi-ci/property-exchange/instrument-profile"
+                },
+                "carrier": {
+                  "const": "fcis.local-ump-stdio/1"
+                },
+                "recordType": {
+                  "const": "midi2.ump"
+                },
+                "maxPayloadBytes": {
+                  "type": "integer",
+                  "const": 32768
+                },
+                "maxRecordBytes": {
+                  "type": "integer",
+                  "const": 37456
+                },
+                "framing": {
+                  "const": "Private child stdin/stdout only. Each record: 4-byte unsigned big-endian byte length followed by that many complete big-endian UMP bytes; length 16..37456, divisible by 16. EOF, timeout, malformed record or stderr-only response is not success. No shell, HTTP or alternate JSON command plane. Existing protected FSS1 remains the remote carrier."
+                },
+                "ownedProfile": {
+                  "const": "Use the existing Fountain Coach software peer 14-data-byte SysEx8 profile, not a normative MIDI Association conformance claim. Each 16-byte UMP frame starts 0x50, then status high nibble (0 complete,1 start,2 continue,3 end), count low nibble (1..14); raw bytes then zero padding. Nonfinal frames contain 14 data bytes. Reuse the existing native codec in production."
+                },
+                "profileInquiry": {
+                  "const": "Owned profile inquiry bytes: 7e 7e 0d 72 01 00, one-byte length of UTF-8 service identity instrumentID@version, identity bytes, ff 00 00. Response matches request except byte index 5 is 1 and final zero byte is replaced with byte length followed by UTF-8 JSON {\"supported\":1}. This is the existing FCIS software-peer profile encoding."
+                },
+                "propertyExchange": {
+                  "const": "Use the existing owned PE request 7e 7e 0d 7c 01 02, uint32 big-endian nonzero request ID, 00, byte header length, UTF-8 JSON header {\"res\":\"midi-ci/property-exchange/instrument-profile\"}, 00. Replies 7e 7e 0d 7c 01 03, same ID, 00, byte header length, JSON string-valued res,total,offset,length,more fields, byte chunk length, data. Chunk data up to 80 bytes; contiguous offsets, identical total and res, more=0 exactly at completion. Reject overlap, missing, inconsistent, excess bytes or foreign ID."
+                },
+                "profile": {
+                  "type": "object"
+                },
+                "profileBinding": {
+                  "const": "The local process receives verified manifest SHA-256 from the Host in FCIS_MANIFEST_SHA256; inquiry identity is manifest instrumentID@version. PE identity, version, operation names, invoke topic and manifest digest must exactly agree with the verified package before admission. Host derives authorized descriptors from the verified manifest and schemas, not untrusted profile claims."
+                },
+                "invocation": {
+                  "const": "Reuse WireEnvelope/FlexEnvelope v1: raw 0x7d followed by JSON {v:1,ts:timestamp/1000000,corr:correlationId,intent:topic,body:{topic,schemaVersion,correlationId,timestamp,qos,sessionId,capabilityMask,payload,arguments}}. timestamp is integer nanoseconds; ts integer milliseconds; QoS at-least-once, capabilityMask=2048 (existing reframe.execute profile), optional ttlMs checked. Request payload string map contains service,operation,operationVersion,corpusId,sessionId,sourceDocumentId,idempotencyKey; Host binds resource/session/source and correlation from verified context. Arguments string map uses raw strings for string fields, canonical decimal for integers, true/false for booleans, RFC 8785 JSON for object/array fields; decode using declared schema before dispatch. No caller-supplied principal, scope, command or path."
+                },
+                "lifecycle": {
+                  "const": "Events use existing reframe/capability.event WireEnvelope with same correlation, session and operation; payload string map includes operation,correlationId,phase,summary, optional code,executionId, and JSON result. Existing native terminal evidence rules apply. A child result is a candidate effect/result, not owner receipt. Never promote peer-supplied receipt text into Store proof."
+                },
+                "schemas": {
+                  "const": "Draft 2020-12 local JSON Schema documents; top-level argument schema is a closed object. Each field has one explicit type; use string, integer (safe JSON integer), boolean, array and object, no type unions or coercion. Resolve local refs only, no remote fetch, reject unsupported schema keywords rather than ignore. Validate both projection and owning kit. Bound payload by existing carrier limits."
+                },
+                "store": {
+                  "const": "Host provides existing mediated FountainStore operations and exact per-instance state authority; no direct access to database/vault. For pure effect-preparing kits, the first reference lane supplies a Host-derived revision and state snapshot with validated input and commits the typed replacement under existing CAS with terminal receipt. Child cannot assert successful Store mutation. For stateMode=read or replace, append Host-reserved native arguments fcisStateRevision (canonical decimal) and fcisState (canonical JSON object); these never appear in external inputSchema. The owning kit validates the state and arguments. For replace, phase=prepared and payload.result is JSON with exactly result, expectedStateRevision, replacementState. Validate outputSchema and stateSchema separately; only the Host's existing atomic FountainStore revision comparison, authorized state replacement and receipt commit can establish success. Read mode must not return a replacement. No state keys supplied by the caller."
+                },
+                "stateBinding": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "authority",
+                    "defaultInstanceID",
+                    "collection",
+                    "recordFields",
+                    "initialState",
+                    "sessionBinding",
+                    "migration"
+                  ],
+                  "properties": {
+                    "authority": {
+                      "const": "FountainStore existing native Store transaction"
+                    },
+                    "defaultInstanceID": {
+                      "const": "lowercase SHA-256 of UTF-8 fcis-instrument-instance-v1 followed by LF and RFC 8785 JSON of {tenantID,instrumentID,instanceKey:'default'}; existing domain instance identities are preserved"
+                    },
+                    "collection": {
+                      "const": "fcis.instrument.instances"
+                    },
+                    "recordFields": {
+                      "const": [
+                        "instanceID",
+                        "instrumentID",
+                        "tenantID",
+                        "revision",
+                        "stateSchemaVersion",
+                        "state"
+                      ]
+                    },
+                    "initialState": {
+                      "const": "On first authorized instantiation only, validate and commit manifest.persistence.initialState against stateSchema at revision zero. Never replace an existing state with initialState during load or upgrade."
+                    },
+                    "sessionBinding": {
+                      "const": "Host binds corpusId and sessionId to authorized domain context or, for the default synthetic lane, the stable instanceID; sourceDocumentId binds the existing authorized context/source or default instance state record, not fabricated caller input."
+                    },
+                    "migration": {
+                      "const": "If state schema changes, declared migrationOperation must be authorized and prepare the exact typed replacement against old revision; atomically commit state schema version and state before making successor visible. Failure retains predecessor and state."
+                    }
+                  }
+                },
+                "timestampRule": {
+                  "const": "Timestamp must be a nonnegative integer nanoseconds represented without precision loss; Flex ts is integer division by 1000000. The native codec handles integers exactly; JSON arguments using the canonical schema safe-integer subset remain distinct from wire timestamps."
+                }
+              }
+            },
+            "packageProof": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "contract",
+                "proofPath",
+                "format",
+                "signedBytes",
+                "trust",
+                "standingPolicy",
+                "policyEvaluation"
+              ],
+              "properties": {
+                "contract": {
+                  "const": "fcis-instrument-package/1"
+                },
+                "proofPath": {
+                  "const": "proof/admission.sig"
+                },
+                "format": {
+                  "type": "object"
+                },
+                "signedBytes": {
+                  "const": "ASCII fcis-instrument-package-v1 followed by LF and the exact manifest.json UTF-8 bytes (not reserialized). Ed25519; unpadded base64url signature; keyID is ed25519: followed by unpadded base64url SHA-256 of the raw 32-byte public key, reusing existing FSS1 identity convention. Reject duplicate JSON keys."
+                },
+                "trust": {
+                  "const": "Use the existing owner trust root and release/signing custody. One owner-authorized standing policy may bind an existing approved build signing identity to a bounded namespace, actions and resource limits. Do not infer this policy from a machine, Skill, Build or runtime-release signature. No new root, key export, arbitrary signing endpoint or per-package owner prompt. If no such authority exists, establish it once through existing owner authority before live acceptance."
+                },
+                "standingPolicy": {
+                  "type": "object"
+                },
+                "policyEvaluation": {
+                  "const": "Resolve existing verified owner/tenant/host/client/event authority and current revocation/expiry. Prefix matching uses whole dot-separated namespace segments, not arbitrary string prefix. Signed manifest and requested scopes, resources, network, isolation and cost must all be within standing policy. Material expansion requires genuine owner decision. Discovery/installation cannot change grants; evaluate standing invocation permission and existing exact grants at dispatch/effect. Never widen a preexisting specific grant automatically."
+                }
+              }
+            },
+            "loader": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "directory",
+                "manifest",
+                "inventory",
+                "states",
+                "transitions",
+                "rules",
+                "isolation",
+                "defaultReconciliationSeconds",
+                "defaultNegotiationTimeoutSeconds",
+                "onFailure"
+              ],
+              "properties": {
+                "directory": {
+                  "const": "<instance-root>/instruments/<instrumentID>.fcis/"
+                },
+                "manifest": {
+                  "const": "manifest.json"
+                },
+                "inventory": {
+                  "const": "Exact regular payload file set from manifest.files, plus manifest.json and proof/admission.sig; reject undeclared files, duplicate paths, symlinks, hardlinks, devices, traversal and absolute paths. Copy through checked directory handles into private immutable snapshot; independently hash copied bytes and verify exact signature and compatible state; never execute directly from watched directory."
+                },
+                "states": {
+                  "type": "array",
+                  "minItems": 9
+                },
+                "transitions": {
+                  "type": "array",
+                  "minItems": 12
+                },
+                "rules": {
+                  "const": "Observe startup and filesystem changes, reconcile missed events automatically. Incomplete copies do not activate or destroy old snapshot. Same identity/version/digest is idempotent; same version different digest refuses. A higher compatible version replaces only after verification, isolation, negotiation and state compatibility; atomic swap of active registry, retain previous working snapshot until successor proof. Existing operations pin original descriptor/artifact until settled. Unsupported migration refuses and preserves old state; authorized migration commits once through existing Store CAS. Stable removal withdraws new discovery/calls, drains old work, preserves state/history. No implicit downgrade. Revocation withdraws immediately and rechecks in-flight effect fences. No per-package admin task or new platform release."
+                },
+                "isolation": {
+                  "const": "Initial supported installation lane is existing Linux FCIS Host; reuse its owned isolated runner and existing resource limits. Verified package read-only, empty bounded scratch, explicit executable no shell, restricted environment, no vault/owner keys/host filesystem/network unless separately mediated and granted. Unsupported dependency/platform/refused sandbox never starts. Use Host-selected private pipe and bounded process lifetime. Child stderr is diagnostic only."
+                },
+                "defaultReconciliationSeconds": {
+                  "type": "integer",
+                  "const": 2
+                },
+                "defaultNegotiationTimeoutSeconds": {
+                  "type": "integer",
+                  "const": 10
+                },
+                "onFailure": {
+                  "const": "Return bounded machine-readable observed state and reason through existing instrument inventory/lifecycle; retain incumbent and state. No repeated identical failure loop, recheck only when package/policy/runtime changes. No owner intervention within valid standing authority."
+                }
+              }
+            },
+            "reference": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "sourceDirectory",
+                "kind",
+                "build",
+                "test",
+                "scope"
+              ],
+              "properties": {
+                "sourceDirectory": {
+                  "const": "examples/fcis-instrument"
+                },
+                "kind": {
+                  "const": "synthetic-executable-reference"
+                },
+                "build": {
+                  "const": "go build -trimpath -o bin/instrument . (see reference README and build.py)"
+                },
+                "test": {
+                  "const": "python3 examples/fcis-instrument/test_reference.py"
+                },
+                "scope": {
+                  "const": "Actual executable exchanges existing owned UMP profile/PE and typed invocation/lifecycle over new local carrier fixture. Build and verify signed synthetic package and exercise result preparation with typed state. Fixture signer/Host are not production authority; actual runtime load, Store CAS and live MCP acceptance remain required."
+                }
+              }
             }
           }
         }

@@ -4,7 +4,7 @@
   "instrumentID": "example.hello",
   "version": "0.1.0",
   "name": "Example instrument",
-  "description": "Authoring template only. Replace example identities, references and digests, provide all payloads and an actual trusted proof. Not installable.",
+  "description": "Authoring example only; runnable synthetic implementation in examples/fcis-instrument. Build and sign using authorized existing custody before installing. Placeholder digests are never installable.",
   "source": {
     "repository": "example/repository",
     "revision": "0000000000000000000000000000000000000000"
@@ -21,29 +21,36 @@
     "bin/instrument": "0000000000000000000000000000000000000000000000000000000000000000",
     "schemas/hello-input.json": "0000000000000000000000000000000000000000000000000000000000000000",
     "schemas/hello-output.json": "0000000000000000000000000000000000000000000000000000000000000000",
-    "schemas/hello-events.json": "0000000000000000000000000000000000000000000000000000000000000000"
+    "schemas/hello-events.json": "0000000000000000000000000000000000000000000000000000000000000000",
+    "schemas/state.json": "0000000000000000000000000000000000000000000000000000000000000000",
+    "schemas/initial-state.json": "0000000000000000000000000000000000000000000000000000000000000000"
   },
   "trustProof": {
-    "contract": "existing-source-owned-admission-contract",
-    "path": "proof/admission"
+    "contract": "fcis-instrument-package/1",
+    "path": "proof/admission.sig"
   },
   "midiCI": {
-    "nativeContract": "replace-with-owned-MIDI2-contract-reference",
-    "transportBinding": "replace-with-owned-transport-binding",
+    "nativeContract": "reframe-midi2/1",
+    "transportBinding": "fcis.local-ump-stdio/1",
     "profiles": [],
-    "propertyExchangeResources": []
+    "propertyExchangeResources": [
+      "midi-ci/property-exchange/instrument-profile"
+    ]
   },
   "operations": [
     {
       "id": "example.hello.say",
       "description": "Return a greeting using the declared typed operation.",
-      "nativeBinding": "replace-with-owned-IDL-operation-reference",
+      "nativeBinding": "reframe/capability.invoke",
       "inputSchema": "schemas/hello-input.json",
       "outputSchema": "schemas/hello-output.json",
       "eventSchema": "schemas/hello-events.json",
       "requiredScopes": [
         "example.hello.say"
-      ]
+      ],
+      "version": "0.1.0",
+      "cancellable": false,
+      "stateMode": "replace"
     }
   ],
   "permissions": {
@@ -59,6 +66,8 @@
     "stateSchemaVersion": "1.0.0",
     "compatibleStateVersions": [
       "1.0.0"
-    ]
+    ],
+    "stateSchema": "schemas/state.json",
+    "initialState": "schemas/initial-state.json"
   }
 }
