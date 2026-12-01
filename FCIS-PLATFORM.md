@@ -21,6 +21,10 @@ The fundamental principle is:
 
 **Copy. Discover. Play.**
 
+**Customer-owned infrastructure (owner decision, 1 December 2026).** Fountain Coach provides the instrument and intelligence platform, not managed customer hosting or central custody of customer provider credentials. Customers choose and establish their own infrastructure, provider accounts, contracts and billing relationships. FCIS starts from an already available supported computing environment and establishes its own independent installation, first-owner identity and persistent custody there. No particular hosting, Git or cloud provider is a prerequisite.
+
+Ordinary infrastructure and provider questions are answered by the reasoning model using its general knowledge and current authoritative provider documentation when necessary. Do not turn generic advice into an FCIS instrument, fixed provider configuration or new Voice. FCIS-specific installation guidance belongs to the existing platform entry and documentation. An optional provider integration is an instrument only when it performs an actual requested, typed and authorized operation on the customer's own resources. Provider choices and credentials remain outside conversational custody.
+
 ### 2. The Instrument
 
 The instrument is the elementary functional entity of FCIS.
