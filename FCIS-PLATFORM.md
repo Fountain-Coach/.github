@@ -249,6 +249,28 @@ For the small, complete, trusted reference package (at most 16 MiB, dependencies
 
 Maintain one machine-readable authority for operations and invariants. Derive presentation and validation from it; do not duplicate explanatory paragraphs as literal schema constraints. Prefer a working template, closed types, executable checks and finite acceptance cases to additional administrative prose.
 
+### 18. The Convention of Expression
+
+*Owner-approved, 2 December 2026.*
+
+**The instrument performs. The ensemble interprets. The host presents.**
+
+FCIS distinguishes the actual performance of an instrument, the communication of its result and the expression of that result to the human participant. This convention binds every instrument, Voice and host integration.
+
+**Machine communication.** Instruments MUST communicate compact, typed, semantically precise results through the existing FCIS MIDI 2.0 architecture. Return the information necessary for interpretation and composition, including the actual outcome, material uncertainty and the existing identifiers needed for correlation and recovery. Do not duplicate structured data as prose or include unrelated operational information. Compactness MUST NOT entail loss of semantic precision or necessary evidence.
+
+**Operational evidence.** Routine logs, metrics, execution traces, technical state, lifecycle histories and receipts remain within their existing operational boundaries. Consequential evidence remains in FountainStore; diagnostic records remain in their established custody. Ordinary results carry only necessary references and relevant state, not unsolicited raw evidence dumps. Authorized inspection remains available through existing capabilities.
+
+**Human expression.** Voices articulate the meaning of their actual results according to their respective faculties and responsibilities: observations, discoveries, consequences, uncertainty and meaningful relationships. Do not routinely recite machine payloads, identifiers, checksums, timestamps, logs or metrics. Express failures through their consequences and the next action genuinely required. Material risks, costs, authority decisions, refusals and indeterminate effects MUST NOT be concealed. Do not report a successful effect without the existing authoritative evidence.
+
+**Host presentation.** Ordinary human-readable expression belongs to the current host, including its native language, typography, tables, diagrams, charts and visualizations. Do not duplicate a capable host's presentation features in FCIS. ChatGPT on iPad remains the reference host, not a native execution dependency. At the existing MCP bridge, place the compact typed result in structuredContent; use content only for necessary contextual information or compatible fallback, not a duplicate diagnostic payload. Reserve _meta for authorized component-only information needed by the supported interface; it is not a general diagnostic or secret channel. Host-owned transcript visibility is outside FCIS control.
+
+**Presentation as performance.** Where an expressive or interactive artifact is the instrument's actual performance, preserve its own presentation through the existing canvas and supported host interfaces. The Setzerin produces typography, Teatro produces spatial compositions, and a musical instrument produces music. The required package-owned reference surface remains binding. Do not replace an actual performance with a host-generated imitation.
+
+**Transparency on demand.** Provide authorized access to underlying data, evidence and technical state when relevant to the human intention. Distinguish an observed instrument result from host interpretation or visualization. Preserve the existing typed result schemas, lifecycle, authorization, recovery, cancellation and evidence semantics; this convention requires no additional instrument, presenter, MCP tool or approval mechanism.
+
+**The machinery remains available. The meaning becomes present.**
+
 ### Governing Principle
 
 FCIS places complexity within the instruments and simplicity at their surfaces.
