@@ -1,3 +1,41 @@
+## FCIS-ADMINISTRATION-20
+
+**SSH-first implementation reconciliation — pinned cross-session work programme, 2 December 2026.**
+
+Authority: [FCIS Platform §20, Convention of Administration](FCIS-PLATFORM.md#20-the-convention-of-administration), canonical source revision `1c566ed83a0d16738543baea40128adc06eb8858`; machine policy `platformTarget.trust.administration`.
+
+**Goal:** Create. Copy. Discover. Compose. Play. SSH for administration; MIDI2 for operation; FountainStore for memory. Reconcile the existing implementation rather than create another architecture, workflow engine or approval authority.
+
+The following identifiers are stable across sessions. Items 01–06 are infrastructure reconciliation; 07–10 are ensemble integration and cleanup. All remain open until the corresponding observable result is established. This is a prioritized implementation assessment, not an exhaustive estate audit.
+
+| ID | Area | Required correction |
+|---|---|---|
+| 01 | Host trust | Reconcile historical enrollment and release contracts with established authenticated SSH administration and delegated OS authority. Distinguish machine administration from FCIS invocation authorization. |
+| 02 | Installation | Use the existing owner-controlled installation location as the ordinary destination for complete compatible packages. Preserve automatic validation, discovery and atomic replacement. |
+| 03 | Places | Establish consistent scripted provisioning, inspection and maintenance through existing authorized provider and SSH access. |
+| 04 | Instruments | Generalize the existing owner-local copy-in-place mechanism beyond its currently restricted package profile, preserving execution, data, resource and authority boundaries. |
+| 05 | Voices | Separate ordinary creation and maintenance of persistent Voice identities from permission to perform protected operations. |
+| 06 | Service management | Reuse existing systemd and launchd supervision conventions; remove redundant deployment machinery only after the replacement is proven. |
+| 07 | Scripted administration | Provide reusable source-owned bounded commands with declared inputs, effects and observable results; do not create an unrestricted command relay. |
+| 08 | Inspizient | Coordinate administrative work within explicit existing delegation, without creating another approval authority. |
+| 09 | Witness | Independently observe actual installation, service availability, discovery and performance. |
+| 10 | Legacy reconciliation | Retire superseded administrative paths after their replacements are independently accepted; reconcile the remaining contracts and documentation. |
+
+**Preserve:** working SSH administration and runtime deployment, dynamic package loading and compatible replacement, persistent identities, native Host supervision and lease enforcement until superseded, the existing Inspizient and Witness, the single MCP connection, scoped external-client permissions, FountainStore custody and actual integrity verification. Golden Key remains an external owner-authentication method, not a second ceremony for routine administration within established SSH authority.
+
+**First reference cases:** decouple the existing owner-local installation responsibility from external OAuth client lifecycle without broadening external invocation rights. Reconcile the existing native macOS Host service and release lifecycle; prove actual availability and native invocation rather than infer them from membership or a file copy. Detailed machine identities, current failures, code paths and private evidence remain in the owning private implementation plans.
+
+**Definition of done:** create a declared resource; deliver it through the agreed SSH installation convention; discover its compatible capability; compose it in the existing ensemble; play it and independently observe its actual result. Preserve persistent state across compatible replacement and verify withdrawal and refusal where applicable. Prove the existing reference-host journey, including actual native iPad use where required by §14. Record exact private source/build identity and terminal evidence, not merely a successful build or copied file.
+
+**Cross-session continuation:** retrieve this section from canonical main before resuming; recover the actual owning repository state and existing evidence. Continue the first relevant unclosed item; record observed closure or the exact blocker in the owning plan, and update this list when a claim is independently established. Do not restart completed work or invent prerequisites. Refer to an item as `FCIS-ADMINISTRATION-20/01` through `FCIS-ADMINISTRATION-20/10`.
+
+- Chapters read: 07 (finite source work, preserve working paths), 08 (independent evidence), 97 (enrollment/readiness and writer-independent infrastructure), 152 (Host owns bounded capabilities; transports do not grant them); §20 and existing root publication policy.
+- Forbid: replacing working mechanisms without evidence, inferring new authority from SSH connectivity, duplicating established administrative authority, bypassing incumbent controls or refusals, disclosing private implementation or tenant evidence.
+- Conflicts: the historical signed enrollment and release contracts remain operative pending reviewed compatible reconciliation; §20 establishes the target, not a live grant or completed migration.
+- Excluded: new architecture, new external gateway, general shell access for external clients, production effects, permission or credential changes, and claims of live acceptance in this plan-only change.
+
+---
+
 ## FCIS platform definition — Copy. Discover. Play. (1 December 2026)
 
 **Convention of Administration (owner direction, 2 December 2026):** Establish SSH as the administrative trust foundation of the owner-operated FCIS estate, from initial provisioning through ordinary creation, copy-in-place installation, replacement and service maintenance of Places, Instruments and Voices. Use conventional OS administration and bounded scripts under explicit existing delegation. MIDI2 remains the operation plane; FountainStore remains durable state/evidence; the Inspizient coordinates, not grants. Retain the single external MCP bridge and independent client authentication/authorization. Scope is root source policy and its closed machine projection, not a production authority change or implementation of a new privileged operation. Preserve standalone local initialization without SSH or external infrastructure. No real endpoints, account details, keys, private implementation, or live evidence in this source change.
