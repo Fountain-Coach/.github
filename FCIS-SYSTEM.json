@@ -7247,10 +7247,27 @@
     "principle": "Copy. Discover. Play.",
     "source": {
       "repository": "Fountain-Coach/.github",
-      "ref": "e25caf2b2701c40254d0f04687d3156d43b37a6b",
+      "ref": "bdcf05670cdbb83841eae8266186094d17881fa4",
       "path": "FCIS-PLATFORM.md",
-      "blobSha": "af84ee83e974e5bd3817f74ca56d929a004b616c",
-      "url": "https://github.com/Fountain-Coach/.github/blob/e25caf2b2701c40254d0f04687d3156d43b37a6b/FCIS-PLATFORM.md"
+      "blobSha": "f265fb8de1991d719e73834d5a2d4f31926a2dde",
+      "url": "https://github.com/Fountain-Coach/.github/blob/bdcf05670cdbb83841eae8266186094d17881fa4/FCIS-PLATFORM.md"
+    },
+    "expression": {
+      "typedSemanticResults": true,
+      "preserveOutcomeAndRecoveryReferences": true,
+      "routineDiagnosticsInResult": false,
+      "duplicateStructuredResultAsText": false,
+      "consequentialEvidenceAuthority": "FountainStore",
+      "diagnosticsCustody": "existing operational boundaries",
+      "ordinaryPresentation": "current host",
+      "instrumentOwnedPerformance": true,
+      "authorizedInspectionOnDemand": true,
+      "suppressMaterialRisksCostsUncertainty": false,
+      "distinguishObservedResultFromInterpretation": true,
+      "mcpStructuredResultChannel": "structuredContent",
+      "mcpTextChannel": "necessary context or compatible fallback",
+      "mcpComponentChannel": "_meta for authorized component-only data",
+      "hostTranscriptVisibilityControlledByFCIS": false
     },
     "instrument": {
       "manifestSchema": "FCIS-INSTRUMENT.schema.json",
