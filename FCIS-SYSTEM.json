@@ -40,10 +40,10 @@
   "specificationSources": {
     "org": {
       "repository": "Fountain-Coach/.github",
-      "ref": "fbd0aa644a39112cccef06864004529c9cb77f9f",
+      "ref": "488fe35bba2be7dfd32bc05d2349a93f0b92509e",
       "path": "FCIS-STACK.md",
-      "blobSha": "a63d7092dedc5fe98c5fa4ce48fb4dd5f1816442",
-      "url": "https://github.com/Fountain-Coach/.github/blob/fbd0aa644a39112cccef06864004529c9cb77f9f/FCIS-STACK.md"
+      "blobSha": "903c7e182e894749b28539c739725ef5e06710b9",
+      "url": "https://github.com/Fountain-Coach/.github/blob/488fe35bba2be7dfd32bc05d2349a93f0b92509e/FCIS-STACK.md"
     },
     "fcisHTTP": {
       "repository": "Fountain-Coach/.github",
@@ -7091,7 +7091,7 @@
     "immutable": "Source checkout MUST verify exact Git blob SHA for every document before code generation; source revision may differ from composition commit; no branch ref or main may be substituted for required SHA",
     "httpContractVersion": "0.10.13",
     "apiBlobSha": "dda9775c61f0e021c7eefc582240192a082c3f01",
-    "stackBlobSha": "a63d7092dedc5fe98c5fa4ce48fb4dd5f1816442",
+    "stackBlobSha": "903c7e182e894749b28539c739725ef5e06710b9",
     "frontendPolicy": "Preserve the existing pinned Press frontend as the baseline; owner-selected React Console target uses generated canonical OpenAPI bindings and static assets in the same Go executable. No live replacement until accepted.",
     "derivedProtocolSchemas": "The built-in native Go Store and vault formats are defined in this file and are not historical Swift-compatible by default"
   },
@@ -7247,10 +7247,10 @@
     "principle": "Copy. Discover. Play.",
     "source": {
       "repository": "Fountain-Coach/.github",
-      "ref": "0820e62b4dac1d0a83bbd2a3e27faa519551558a",
+      "ref": "488fe35bba2be7dfd32bc05d2349a93f0b92509e",
       "path": "FCIS-PLATFORM.md",
-      "blobSha": "6d40b9e6f9e1482b448966923a253a923ef8fec2",
-      "url": "https://github.com/Fountain-Coach/.github/blob/0820e62b4dac1d0a83bbd2a3e27faa519551558a/FCIS-PLATFORM.md"
+      "blobSha": "2660277c5b6df1f178f74c8e8931a4ee64fd2ec4",
+      "url": "https://github.com/Fountain-Coach/.github/blob/488fe35bba2be7dfd32bc05d2349a93f0b92509e/FCIS-PLATFORM.md"
     },
     "expression": {
       "typedSemanticResults": true,
@@ -7427,7 +7427,40 @@
       ],
       "preserveExistingSecurityPredicates": true,
       "enforceDeclaredResourceAndCostBoundaries": true,
-      "preserveProviderCostPolicy": true
+      "preserveProviderCostPolicy": true,
+      "administration": {
+        "status": "TARGET__NOT_IMPLEMENTED",
+        "scope": "owner-operated-estate",
+        "administrativeAuthority": "authenticated SSH and explicitly delegated operating-system permissions",
+        "administrativeResources": [
+          "places",
+          "instruments",
+          "voices"
+        ],
+        "operatingSequence": [
+          "create",
+          "copy",
+          "discover",
+          "compose",
+          "play"
+        ],
+        "scriptedInterfaces": "source-owned bounded administrative scripts and agreed installation locations",
+        "verifiedSSHHostIdentityRequired": true,
+        "delegatedOperatingSystemPermissionsRequired": true,
+        "routineAdditionalGoldenKeyCeremonyRequired": false,
+        "artifactProvenanceAndIntegrityRequired": true,
+        "atomicCompletePackageReplacement": true,
+        "preserveStateAndRecoverablePredecessor": true,
+        "independentResultReadbackRequired": true,
+        "externalClientAuthorityFromSSH": false,
+        "arbitraryExternalSSHBridge": false,
+        "preserveExternalClientAuthenticationScopeAndRevocation": true,
+        "preserveApplicableDistributionAdmission": true,
+        "standaloneInitializationRequiresSSH": false,
+        "nativeOperationPlane": "MIDI2",
+        "durableEvidenceAuthority": "FountainStore",
+        "retainIncumbentControlsUntilCompatibleReplacementProven": true
+      }
     },
     "inspizient": {
       "role": "operational continuity",

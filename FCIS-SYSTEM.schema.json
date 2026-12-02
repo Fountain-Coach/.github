@@ -1715,7 +1715,8 @@
             "ownerIntervention",
             "preserveExistingSecurityPredicates",
             "enforceDeclaredResourceAndCostBoundaries",
-            "preserveProviderCostPolicy"
+            "preserveProviderCostPolicy",
+            "administration"
           ],
           "properties": {
             "authority": {
@@ -1751,6 +1752,121 @@
             "preserveProviderCostPolicy": {
               "const": true,
               "type": "boolean"
+            },
+            "administration": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "status",
+                "scope",
+                "administrativeAuthority",
+                "administrativeResources",
+                "operatingSequence",
+                "scriptedInterfaces",
+                "verifiedSSHHostIdentityRequired",
+                "delegatedOperatingSystemPermissionsRequired",
+                "routineAdditionalGoldenKeyCeremonyRequired",
+                "artifactProvenanceAndIntegrityRequired",
+                "atomicCompletePackageReplacement",
+                "preserveStateAndRecoverablePredecessor",
+                "independentResultReadbackRequired",
+                "externalClientAuthorityFromSSH",
+                "arbitraryExternalSSHBridge",
+                "preserveExternalClientAuthenticationScopeAndRevocation",
+                "preserveApplicableDistributionAdmission",
+                "standaloneInitializationRequiresSSH",
+                "nativeOperationPlane",
+                "durableEvidenceAuthority",
+                "retainIncumbentControlsUntilCompatibleReplacementProven"
+              ],
+              "properties": {
+                "status": {
+                  "const": "TARGET__NOT_IMPLEMENTED"
+                },
+                "scope": {
+                  "const": "owner-operated-estate"
+                },
+                "administrativeAuthority": {
+                  "const": "authenticated SSH and explicitly delegated operating-system permissions"
+                },
+                "administrativeResources": {
+                  "const": [
+                    "places",
+                    "instruments",
+                    "voices"
+                  ]
+                },
+                "operatingSequence": {
+                  "const": [
+                    "create",
+                    "copy",
+                    "discover",
+                    "compose",
+                    "play"
+                  ]
+                },
+                "scriptedInterfaces": {
+                  "const": "source-owned bounded administrative scripts and agreed installation locations"
+                },
+                "verifiedSSHHostIdentityRequired": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "delegatedOperatingSystemPermissionsRequired": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "routineAdditionalGoldenKeyCeremonyRequired": {
+                  "type": "boolean",
+                  "const": false
+                },
+                "artifactProvenanceAndIntegrityRequired": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "atomicCompletePackageReplacement": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "preserveStateAndRecoverablePredecessor": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "independentResultReadbackRequired": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "externalClientAuthorityFromSSH": {
+                  "type": "boolean",
+                  "const": false
+                },
+                "arbitraryExternalSSHBridge": {
+                  "type": "boolean",
+                  "const": false
+                },
+                "preserveExternalClientAuthenticationScopeAndRevocation": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "preserveApplicableDistributionAdmission": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "standaloneInitializationRequiresSSH": {
+                  "type": "boolean",
+                  "const": false
+                },
+                "nativeOperationPlane": {
+                  "const": "MIDI2"
+                },
+                "durableEvidenceAuthority": {
+                  "const": "FountainStore"
+                },
+                "retainIncumbentControlsUntilCompatibleReplacementProven": {
+                  "type": "boolean",
+                  "const": true
+                }
+              }
             }
           }
         },
