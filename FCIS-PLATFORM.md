@@ -327,6 +327,74 @@ Native representation instruments may be distributed under customer-agreed comme
 
 Accept the first implementation only by observing actual signed native application launch, verified installation authentication, the existing authorized FCIS canvas, preserved identity and permitted scope on relaunch and compatible replacement, and refusal when authority is withdrawn or expired. Development-signing evidence, a successful web request or a sign-in screen alone does not establish that result. Keep implementation details and tenant evidence in their existing private custody.
 
+### 22. The Convention of CLI Instrumentation
+
+*Owner-directed, 2 December 2026. Target convention; not a claim of operational acceptance.*
+
+#### Principle
+
+An existing command-line application becomes an FCIS instrument through instrumentation, not reimplementation.
+
+The wrapper preserves the native application’s complete functional interface. It does not redefine its purpose, selectively reproduce its commands or substitute another implementation.
+
+#### Universal template
+
+All CLI instruments derive from one reusable FCIS-KIT template, conforming to the existing FCIS instrument specification.
+
+The CLI-specific declaration identifies the native executable, its version, dependencies, supported invocation and interaction modes, resource bindings and output conventions.
+
+Creating another CLI instrument requires a declaration, not another wrapper implementation.
+
+#### Functional completeness
+
+The native command vocabulary, subcommands, arguments, options, standard input, output and error streams remain representable without information loss.
+
+Native help, version information and available machine-readable descriptions constitute the authoritative interface documentation. Semantic descriptions and structured output adapters may enrich this interface but must not replace it with an arbitrarily selected subset.
+
+Functional completeness and authorization are separate properties. The complete native interface is representable; actual execution remains subject to established resource- and effect-scoped permissions.
+
+#### MIDI2 communication
+
+The wrapped application participates in FCIS through the existing MIDI2 communication, discovery and lifecycle contracts.
+
+The wrapper translates authorized typed invocations into native application interactions and translates their results into attributable FCIS events.
+
+Execution, progress, interaction, completion, failure, cancellation and recovery use the common instrument lifecycle. No CLI-specific MCP tool, independent remote command service or new transport is introduced.
+
+#### Authority
+
+The Host resolves the native executable and authorized execution context. The caller cannot acquire additional authority through arguments, environment changes, subprocesses or executable substitution.
+
+Existing permissions govern execution. A refused operation remains refused; the wrapper must not circumvent it through another command or instrument.
+
+Ordinary operation within established authority requires no additional administrative ceremony.
+
+#### Memory and learning
+
+FountainStore retains consequential execution results, their provenance, lifecycle evidence and relevant effects.
+
+Routine diagnostic output remains available for authorized inspection without overwhelming human expression.
+
+The ensemble reflects upon observed outcomes and derives reusable knowledge through the established Skill lifecycle.
+
+#### Distribution
+
+A CLI instrument follows the universal FCIS installation convention.
+
+**Create. Copy. Discover. Compose. Play.**
+
+The resulting package is independently versioned and installed in the existing instrument location. Adding another CLI must not require rebuilding the Host, extending the MCP gateway or registering another plugin.
+
+#### Acceptance
+
+A CLI instrument is complete when its actual native application can be played through the existing FCIS connection, under established authorization, with observable results and independently verified FountainStore evidence.
+
+The reusable template is accepted when a second, previously unknown CLI can be instrumented through the same mechanism without changes to the common wrapper or Host.
+
+Local compilation alone does not establish completion.
+
+This convention specializes the existing instrument contract. It does not introduce an arbitrary external executor or grant execution authority. The scope, isolation, revocation and evidence requirements of §§10, 16 and 20 remain binding. Preserve incumbent operational controls until the compatible replacement is independently proven. The reference acceptance of §14 remains mandatory. No private implementation or tenant evidence is included in this specification.
+
 ### Governing Principle
 
 FCIS places complexity within the instruments and simplicity at their surfaces.

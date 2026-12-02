@@ -1,3 +1,17 @@
+## FCIS-CLI-INSTRUMENTATION-22
+
+**Owner outcome (2 December 2026):** Pin and publish the Convention of CLI Instrumentation as a specialization of the universal FCIS-KIT instrument template. Complete native interface representation, not a curated subset; authorization remains independently resource- and effect-scoped. The first Git reference and a second independent CLI must demonstrate the existing install, MIDI2 discovery, invocation and FountainStore receipt lifecycle without per-tool Host or MCP changes. Neither local compilation nor this source publication establishes that outcome.
+
+**Chapters read:** 07 bounded work, 08 separate acceptance evidence, 73 scenario-first, 91 one capability plane and 93 instrument creation/reuse. Apply Platform sections 2–6, 9–16 and 18–21, and the proprietary publication policy.
+
+**Forbid:** another transport or generic remote executor, authority from representability, runtime grant or admission changes, bypass of existing verification, disclosure of private implementation or tenant evidence, and declaring a locally compiled or partially represented CLI live-accepted.
+
+**Conflict:** the target requires complete CLI representation, while current operational support and first reference are incomplete; publication defines the target without changing the existing operational controls. Keep the existing paths until the compatible, independently witnessed integration is established.
+
+**Excluded:** private source, runtime development and deployment, new rights/licences, public Governance site edition mutation. The canonical platform repository is the approved publication surface. No new user approval ceremony or live claim.
+
+**Acceptance:** exact approved section 22, machine-readable target and schema, agent instruction pointer, whole-system source validator and regression tests, protected Git publication and exact main readback. The implementation and real FCIS acceptance remain open independently.
+
 ## FCIS-NATIVE-REPRESENTATION-21
 
 ### Native branding reference (2 December 2026)
