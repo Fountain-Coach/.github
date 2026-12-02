@@ -903,6 +903,13 @@ def check_platform_manifest(manifest: dict, schema: dict) -> None:
     references = [manifest["entrypoint"], manifest["persistence"]["stateSchema"], manifest["persistence"]["initialState"]]
     if "presentation" in manifest:
         references.append(manifest["presentation"]["entrypoint"])
+    expression = manifest.get("expressionIdentity")
+    if expression is not None:
+        mark = expression["visualMark"]
+        if not manifest["name"].strip():
+            reject("platform expression identity requires a recognizable name")
+        if mark["kind"] == "package":
+            references.append(mark["path"])
     ids = set()
     for operation in manifest["operations"]:
         ident = operation["id"]

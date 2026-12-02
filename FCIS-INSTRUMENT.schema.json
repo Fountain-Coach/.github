@@ -501,6 +501,81 @@
           "pattern": "^[a-f0-9]{64}$"
         }
       }
+    },
+    "expressionIdentity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "visualMark"
+      ],
+      "properties": {
+        "visualMark": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "ensemble"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "path",
+                "mediaType"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "package"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-][A-Za-z0-9_.-]*(?:/[A-Za-z0-9_-][A-Za-z0-9_.-]*)*\\.png$",
+                  "maxLength": 256
+                },
+                "mediaType": {
+                  "const": "image/png"
+                }
+              }
+            }
+          ]
+        },
+        "voice": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "faculty",
+            "articulation"
+          ],
+          "properties": {
+            "faculty": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "\\S"
+            },
+            "articulation": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 600,
+              "pattern": "\\S"
+            },
+            "acousticCharacter": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "\\S"
+            }
+          }
+        }
+      }
     }
   }
 }

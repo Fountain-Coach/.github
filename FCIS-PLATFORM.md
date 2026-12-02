@@ -271,6 +271,24 @@ FCIS distinguishes the actual performance of an instrument, the communication of
 
 **The machinery remains available. The meaning becomes present.**
 
+### 19. The Convention of Identity and Voice
+
+*Owner-approved, 2 December 2026. Extends §18.*
+
+**One ensemble. Distinct Voices. A common visual language.**
+
+The established Fountain Coach mark identifies the ensemble. Every Voice declares a recognizable name, a visual mark (the ensemble mark or an individual mark within its visual family), its faculty and characteristic articulation. An acoustic character may be declared where appropriate. These are expressions of the existing persistent, independently addressable MIDI2 instrument instance, not a new identity, permission, provider account, execution route or claim of personhood.
+
+The instrument manifest may declare expression defaults using `expressionIdentity`: a shared ensemble mark or a package-relative, digest-bound image asset, and for a Voice a faculty and articulation, with optional acoustic character. The existing `name` field supplies the package display name. Instances may refine their declared expression through existing authorized Voice state and operations; changing a mark or articulation does not require a different executable, a new instrument identity or a platform release. Keep private instance descriptions and assets in existing authorized custody. Legacy packages without these optional declarations remain valid; the ensemble mark and existing name are the safe presentation fallback. The target declaration must be supported by the actual loader before it is sent to an incumbent runtime.
+
+Resolve identity through the existing admitted instrument and MIDI-CI/FCIS-KIT discovery and instance state. Project owned expression metadata through supported host interfaces, without asserting a new normative MIDI 2.0 Profile, Property Exchange resource or wire encoding. Declared identity never establishes execution authority; a mark is not a signature or proof of a successful effect.
+
+Use the current host's supported branding, speaker attribution, language, typography and speech capabilities. The single FCIS app represents the ensemble; do not register a separate provider application for every Voice. Present distinct Voice marks and acoustic characteristics only where the host actually supports them. Preserve accessible name and textual expression when a visual or acoustic projection is unavailable; never imitate the surrounding host's interface or claim control of its transcript, assistant avatar or selected voice. In embedded instrument-owned performances, a verified package mark may accompany the actual performance.
+
+Marks are restrained, reproducible and recognizable in small, light and dark presentations; a name remains available independently of the mark. Use the existing Fountain Coach visual language without assuming rights to third-party logos, voices or likenesses. Acoustic character expresses a faculty, not a compulsory provider-specific voice ID. Use supported, authorized voice selection only; no voice cloning, hidden paid inference, unsolicited speech or additional provider dependency is implied. Host accessibility, motion and audio preferences remain binding.
+
+The Voice's expression communicates the meaning and material uncertainty of its actual performance under §18. Do not fabricate instrument dialogue, provider capabilities or evidence to make its identity more convincing. Metadata and source acceptance do not establish native host rendering, speech or live iPad acceptance.
+
 ### Governing Principle
 
 FCIS places complexity within the instruments and simplicity at their surfaces.
