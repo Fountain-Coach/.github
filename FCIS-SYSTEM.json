@@ -7247,10 +7247,10 @@
     "principle": "Copy. Discover. Play.",
     "source": {
       "repository": "Fountain-Coach/.github",
-      "ref": "8933a95e4ea9b445cb4d6b6043183368923f19be",
+      "ref": "259b1edc266c1e79e0b753bb6531a5ce2ff2729a",
       "path": "FCIS-PLATFORM.md",
-      "blobSha": "aee156c7630200db4fb1b44af5f3221c263f105d",
-      "url": "https://github.com/Fountain-Coach/.github/blob/8933a95e4ea9b445cb4d6b6043183368923f19be/FCIS-PLATFORM.md"
+      "blobSha": "326cb543dcbfc53d449d9ebb1bdf28447f89f94a",
+      "url": "https://github.com/Fountain-Coach/.github/blob/259b1edc266c1e79e0b753bb6531a5ce2ff2729a/FCIS-PLATFORM.md"
     },
     "expression": {
       "typedSemanticResults": true,
@@ -7275,7 +7275,55 @@
       "manifestName": "manifest.json",
       "selfDescribing": true,
       "independentlyVersioned": true,
-      "templateIsInstallable": false
+      "templateIsInstallable": false,
+      "cliInstrumentation": {
+        "status": "TARGET_NOT_LIVE_ACCEPTED",
+        "convention": "FCIS-PLATFORM.md#22-the-convention-of-cli-instrumentation",
+        "templateAuthority": "existing universal FCIS-KIT instrument template",
+        "oneReusableWrapperImplementation": true,
+        "completeNativeInterfaceRepresentable": true,
+        "arbitraryInterfaceSubsetAccepted": false,
+        "nativeInterfaceAuthority": [
+          "native-help",
+          "native-version",
+          "available-machine-readable-descriptions"
+        ],
+        "preserveNativeInterface": [
+          "commands",
+          "subcommands",
+          "arguments",
+          "options",
+          "stdin",
+          "stdout",
+          "stderr"
+        ],
+        "semanticAdaptersOptional": true,
+        "representationGrantsExecution": false,
+        "hostResolvesExecutableAndExecutionContext": true,
+        "resourceAndEffectScopedAuthorityRequired": true,
+        "preserveIncumbentControlsUntilCompatibleReplacementProven": true,
+        "arbitraryExternalExecutor": false,
+        "refusedOperationMayBeCircumvented": false,
+        "newTransportOrMCPRegistrationPerCLI": false,
+        "nativeOperationPlane": "existing MIDI2 discovery and lifecycle",
+        "durableEvidenceAuthority": "FountainStore",
+        "distributionSequence": [
+          "create",
+          "copy",
+          "discover",
+          "compose",
+          "play"
+        ],
+        "perCLIHostOrWrapperChangesRequired": false,
+        "localBuildIsCompletion": false,
+        "acceptance": [
+          "complete-native-interface-representation",
+          "actual-authorized-fcis-invocation",
+          "matched-native-MIDI2-lifecycle",
+          "independent-FountainStore-readback",
+          "second-previously-unknown-CLI-without-common-wrapper-or-Host-changes"
+        ]
+      }
     },
     "installation": {
       "rootAuthority": "initialization.installInput.--root",

@@ -434,6 +434,41 @@ class FCISWholeSystemContractTests(unittest.TestCase):
         self.assertIn("platformTarget.canvas.nativeRepresentation", (ROOT / "AGENTS.md").read_text())
         self.assertIn("21-the-convention-of-native-representation", (ROOT / "FCIS-STACK.md").read_text())
 
+    def test_cli_instrumentation_preserves_complete_representation_and_authority(self):
+        verifier, doc, _ = self._atomic_fixture()
+        schema = json.loads((ROOT / "FCIS-SYSTEM.schema.json").read_text())
+        verifier.schema_validate(doc, schema, schema)
+        verifier.check_platform_target(doc)
+        for key in ("oneReusableWrapperImplementation", "completeNativeInterfaceRepresentable",
+                    "hostResolvesExecutableAndExecutionContext", "resourceAndEffectScopedAuthorityRequired",
+                    "preserveIncumbentControlsUntilCompatibleReplacementProven"):
+            bad = copy.deepcopy(doc)
+            bad["platformTarget"]["instrument"]["cliInstrumentation"][key] = False
+            with self.assertRaises(ValueError):
+                verifier.schema_validate(bad, schema, schema)
+        for key in ("arbitraryInterfaceSubsetAccepted", "representationGrantsExecution",
+                    "arbitraryExternalExecutor", "refusedOperationMayBeCircumvented",
+                    "newTransportOrMCPRegistrationPerCLI", "perCLIHostOrWrapperChangesRequired",
+                    "localBuildIsCompletion"):
+            bad = copy.deepcopy(doc)
+            bad["platformTarget"]["instrument"]["cliInstrumentation"][key] = True
+            with self.assertRaises(ValueError):
+                verifier.schema_validate(bad, schema, schema)
+        bad = copy.deepcopy(doc)
+        bad["platformTarget"]["instrument"]["cliInstrumentation"]["acceptance"].pop()
+        with self.assertRaises(ValueError):
+            verifier.schema_validate(bad, schema, schema)
+        bad = copy.deepcopy(doc)
+        bad["platformTarget"]["instrument"]["cliInstrumentation"]["status"] = "DEPLOYED"
+        with self.assertRaises(ValueError):
+            verifier.schema_validate(bad, schema, schema)
+        bad = copy.deepcopy(doc)
+        bad["platformTarget"]["instrument"].pop("cliInstrumentation")
+        with self.assertRaises(ValueError):
+            verifier.schema_validate(bad, schema, schema)
+        self.assertIn("platformTarget.instrument.cliInstrumentation", (ROOT / "AGENTS.md").read_text())
+        self.assertIn("### 22. The Convention of CLI Instrumentation", (ROOT / "FCIS-PLATFORM.md").read_text())
+
     def test_instrument_manifest_template_and_negative_cases(self):
         verifier, _, _ = self._atomic_fixture()
         schema = verifier.load(ROOT / "FCIS-INSTRUMENT.schema.json")
