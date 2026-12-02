@@ -309,6 +309,24 @@ FountainStore retains consequential semantic state and evidence through its exis
 
 This target directs the reconciliation of the historical signed host-enrollment, release-policy and Golden Key runtime-activation contracts. Existing operational controls remain in force until a reviewed compatible implementation has independently proved equivalent authority, isolation, revocation, state continuity and observable effects. Do not evade a refusal, bypass current verification, export credentials, or infer a new grant from this source decision. No live migration or security acceptance is established by this convention alone.
 
+### 21. The Convention of Native Representation
+
+*Owner-directed, 2 December 2026. Platform target.*
+
+**Install. Trust. Inhabit.**
+
+FCIS represents itself through native application instruments. A platform representation is a thin, platform-signed application that presents the existing living FCIS canvas and its ensemble through the platform's supported web-view and host interfaces. The native application is not a separate product-specific workspace, duplicate Composer, independent Store, new instrument registry or mandatory reasoning provider. macOS is the first native representation; the same convention applies to future platform implementations. ChatGPT on iPad retains its separately specified reference-host acceptance role.
+
+The installation is the subject of trust. Verify publisher provenance, artifact integrity and an installation-bound identity. A customer assigns trust to that installation through the existing FCIS admission and authorization authority. Installation verification, customer decision, authenticated possession of the admitted identity, and resource- and effect-scoped permissions are distinct predicates; none alone confers the others. Code signing, commercial entitlement, local OS login, SSH administration or a machine connection cannot by themselves create a remote owner session or unrestricted authority.
+
+Use the existing authorization, admission, native Host and FountainStore boundaries, with platform-protected credential custody. The native representation authenticates its admitted installation and obtains only the session authority actually delegated to it. Scope and session expiry remain enforced; renew within valid standing trust without repeating a human gesture on every launch. Preserve installation identity and valid policy across ordinary relaunches and compatible verified updates. Revocation, expiry, incompatible replacement, identity mismatch and missing trust fail closed. New authority and recovery require the appropriate customer decision. Browser owner authentication remains available, not a mandatory second login for an already admitted native representation. Do not export keys or browser sessions, infer approval from connectivity, introduce an independent issuer, or bypass incumbent controls before the compatible path is proven.
+
+The shared canvas exposes the real available ensemble and declared instruments. Native application identity and ordinary presentation do not imply any additional machine capability. Protected native device access is introduced only through declared admitted instruments and the operating system's permission authority. The native representation must remain useful without a use-case-specific instrument, duplicated UI, or an arbitrary script-to-native privilege bridge.
+
+Native representation instruments may be distributed under customer-agreed commercial and licensing conditions. Commercial entitlement determines access to the purchased product or service; operational authority is separately assigned, scoped and revocable. Neither purchase nor distribution makes private resources accessible by default. This convention declares no price, billing requirement, grant, deployment, release, or live acceptance.
+
+Accept the first implementation only by observing actual signed native application launch, verified installation authentication, the existing authorized FCIS canvas, preserved identity and permitted scope on relaunch and compatible replacement, and refusal when authority is withdrawn or expired. Development-signing evidence, a successful web request or a sign-in screen alone does not establish that result. Keep implementation details and tenant evidence in their existing private custody.
+
 ### Governing Principle
 
 FCIS places complexity within the instruments and simplicity at their surfaces.
