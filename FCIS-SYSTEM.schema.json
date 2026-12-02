@@ -1522,7 +1522,8 @@
             "externalPresentation",
             "machineReadableFallback",
             "ordinaryOperations",
-            "ordinaryOperationsArePlatformReleases"
+            "ordinaryOperationsArePlatformReleases",
+            "nativeRepresentation"
           ],
           "properties": {
             "mutableApplicationState": {
@@ -1555,6 +1556,131 @@
             "ordinaryOperationsArePlatformReleases": {
               "const": false,
               "type": "boolean"
+            },
+            "nativeRepresentation": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "status",
+                "faculty",
+                "firstPlatform",
+                "platformSignedArtifactRequired",
+                "verifiedInstallationIdentityRequired",
+                "customerAssignedTrustRequired",
+                "authenticatedPossessionRequired",
+                "resourceAndEffectScopedAuthorityRequired",
+                "platformProtectedCredentialCustodyRequired",
+                "reuseExistingAdmissionAndAuthorizationAuthority",
+                "preserveTrustAcrossCompatibleVerifiedUpdates",
+                "renewWithinValidStandingAuthority",
+                "revocationExpiryAndIdentityMismatchFailClosed",
+                "retainIncumbentControlsUntilCompatibleReplacementProven",
+                "sharedCanvasRequired",
+                "useCaseInstrumentRequired",
+                "perLaunchHumanAuthenticationRequiredWithinStandingTrust",
+                "codeSigningAloneGrantsRemoteAuthority",
+                "commercialEntitlementGrantsOperationalAuthority",
+                "arbitraryNativePrivilegeBridge",
+                "additionalIssuerOrRegistry",
+                "protectedNativeAccessRequiresDeclaredInstrumentAndOSPermission",
+                "liveAcceptance"
+              ],
+              "properties": {
+                "status": {
+                  "const": "TARGET_NOT_LIVE_ACCEPTED"
+                },
+                "faculty": {
+                  "const": "native representation of the existing FCIS canvas and ensemble"
+                },
+                "firstPlatform": {
+                  "const": "macOS"
+                },
+                "platformSignedArtifactRequired": {
+                  "const": true,
+                  "type": "boolean"
+                },
+                "verifiedInstallationIdentityRequired": {
+                  "const": true,
+                  "type": "boolean"
+                },
+                "customerAssignedTrustRequired": {
+                  "const": true,
+                  "type": "boolean"
+                },
+                "authenticatedPossessionRequired": {
+                  "const": true,
+                  "type": "boolean"
+                },
+                "resourceAndEffectScopedAuthorityRequired": {
+                  "const": true,
+                  "type": "boolean"
+                },
+                "platformProtectedCredentialCustodyRequired": {
+                  "const": true,
+                  "type": "boolean"
+                },
+                "reuseExistingAdmissionAndAuthorizationAuthority": {
+                  "const": true,
+                  "type": "boolean"
+                },
+                "preserveTrustAcrossCompatibleVerifiedUpdates": {
+                  "const": true,
+                  "type": "boolean"
+                },
+                "renewWithinValidStandingAuthority": {
+                  "const": true,
+                  "type": "boolean"
+                },
+                "revocationExpiryAndIdentityMismatchFailClosed": {
+                  "const": true,
+                  "type": "boolean"
+                },
+                "retainIncumbentControlsUntilCompatibleReplacementProven": {
+                  "const": true,
+                  "type": "boolean"
+                },
+                "sharedCanvasRequired": {
+                  "const": true,
+                  "type": "boolean"
+                },
+                "useCaseInstrumentRequired": {
+                  "const": false,
+                  "type": "boolean"
+                },
+                "perLaunchHumanAuthenticationRequiredWithinStandingTrust": {
+                  "const": false,
+                  "type": "boolean"
+                },
+                "codeSigningAloneGrantsRemoteAuthority": {
+                  "const": false,
+                  "type": "boolean"
+                },
+                "commercialEntitlementGrantsOperationalAuthority": {
+                  "const": false,
+                  "type": "boolean"
+                },
+                "arbitraryNativePrivilegeBridge": {
+                  "const": false,
+                  "type": "boolean"
+                },
+                "additionalIssuerOrRegistry": {
+                  "const": false,
+                  "type": "boolean"
+                },
+                "protectedNativeAccessRequiresDeclaredInstrumentAndOSPermission": {
+                  "const": true,
+                  "type": "boolean"
+                },
+                "liveAcceptance": {
+                  "const": [
+                    "signed-native-launch",
+                    "verified-installation-authentication",
+                    "authorized-existing-canvas",
+                    "relaunch-and-compatible-update-continuity",
+                    "revoked-and-expired-authority-refusal"
+                  ]
+                }
+              }
             }
           }
         },

@@ -40,10 +40,10 @@
   "specificationSources": {
     "org": {
       "repository": "Fountain-Coach/.github",
-      "ref": "488fe35bba2be7dfd32bc05d2349a93f0b92509e",
+      "ref": "1144eff37428ef294ed16af5cf1d61a7959f2dbe",
       "path": "FCIS-STACK.md",
-      "blobSha": "903c7e182e894749b28539c739725ef5e06710b9",
-      "url": "https://github.com/Fountain-Coach/.github/blob/488fe35bba2be7dfd32bc05d2349a93f0b92509e/FCIS-STACK.md"
+      "blobSha": "b55a69f5f0666686fae48d466689a38a618aeadd",
+      "url": "https://github.com/Fountain-Coach/.github/blob/1144eff37428ef294ed16af5cf1d61a7959f2dbe/FCIS-STACK.md"
     },
     "fcisHTTP": {
       "repository": "Fountain-Coach/.github",
@@ -7091,7 +7091,7 @@
     "immutable": "Source checkout MUST verify exact Git blob SHA for every document before code generation; source revision may differ from composition commit; no branch ref or main may be substituted for required SHA",
     "httpContractVersion": "0.10.13",
     "apiBlobSha": "dda9775c61f0e021c7eefc582240192a082c3f01",
-    "stackBlobSha": "903c7e182e894749b28539c739725ef5e06710b9",
+    "stackBlobSha": "b55a69f5f0666686fae48d466689a38a618aeadd",
     "frontendPolicy": "Preserve the existing pinned Press frontend as the baseline; owner-selected React Console target uses generated canonical OpenAPI bindings and static assets in the same Go executable. No live replacement until accepted.",
     "derivedProtocolSchemas": "The built-in native Go Store and vault formats are defined in this file and are not historical Swift-compatible by default"
   },
@@ -7247,10 +7247,10 @@
     "principle": "Copy. Discover. Play.",
     "source": {
       "repository": "Fountain-Coach/.github",
-      "ref": "488fe35bba2be7dfd32bc05d2349a93f0b92509e",
+      "ref": "8933a95e4ea9b445cb4d6b6043183368923f19be",
       "path": "FCIS-PLATFORM.md",
-      "blobSha": "2660277c5b6df1f178f74c8e8931a4ee64fd2ec4",
-      "url": "https://github.com/Fountain-Coach/.github/blob/488fe35bba2be7dfd32bc05d2349a93f0b92509e/FCIS-PLATFORM.md"
+      "blobSha": "aee156c7630200db4fb1b44af5f3221c263f105d",
+      "url": "https://github.com/Fountain-Coach/.github/blob/8933a95e4ea9b445cb4d6b6043183368923f19be/FCIS-PLATFORM.md"
     },
     "expression": {
       "typedSemanticResults": true,
@@ -7365,7 +7365,38 @@
         "manuscript.edit",
         "publication.publish"
       ],
-      "ordinaryOperationsArePlatformReleases": false
+      "ordinaryOperationsArePlatformReleases": false,
+      "nativeRepresentation": {
+        "status": "TARGET_NOT_LIVE_ACCEPTED",
+        "faculty": "native representation of the existing FCIS canvas and ensemble",
+        "firstPlatform": "macOS",
+        "platformSignedArtifactRequired": true,
+        "verifiedInstallationIdentityRequired": true,
+        "customerAssignedTrustRequired": true,
+        "authenticatedPossessionRequired": true,
+        "resourceAndEffectScopedAuthorityRequired": true,
+        "platformProtectedCredentialCustodyRequired": true,
+        "reuseExistingAdmissionAndAuthorizationAuthority": true,
+        "preserveTrustAcrossCompatibleVerifiedUpdates": true,
+        "renewWithinValidStandingAuthority": true,
+        "revocationExpiryAndIdentityMismatchFailClosed": true,
+        "retainIncumbentControlsUntilCompatibleReplacementProven": true,
+        "sharedCanvasRequired": true,
+        "useCaseInstrumentRequired": false,
+        "perLaunchHumanAuthenticationRequiredWithinStandingTrust": false,
+        "codeSigningAloneGrantsRemoteAuthority": false,
+        "commercialEntitlementGrantsOperationalAuthority": false,
+        "arbitraryNativePrivilegeBridge": false,
+        "additionalIssuerOrRegistry": false,
+        "protectedNativeAccessRequiresDeclaredInstrumentAndOSPermission": true,
+        "liveAcceptance": [
+          "signed-native-launch",
+          "verified-installation-authentication",
+          "authorized-existing-canvas",
+          "relaunch-and-compatible-update-continuity",
+          "revoked-and-expired-authority-refusal"
+        ]
+      }
     },
     "voices": {
       "identity": "persistent independently addressable MIDI2 instrument instance",

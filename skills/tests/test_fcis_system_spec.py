@@ -411,6 +411,29 @@ class FCISWholeSystemContractTests(unittest.TestCase):
         self.assertIn("platformTarget.trust.administration", (ROOT / "AGENTS.md").read_text())
         self.assertIn("20-the-convention-of-administration", (ROOT / "FCIS-STACK.md").read_text())
 
+    def test_native_representation_preserves_installation_authority(self):
+        verifier, doc, _ = self._atomic_fixture()
+        schema = verifier.load(ROOT / "FCIS-SYSTEM.schema.json")
+        verifier.schema_validate(doc, schema, schema)
+        verifier.check_platform_target(doc)
+        for key, value in doc["platformTarget"]["canvas"]["nativeRepresentation"].items():
+            if isinstance(value, bool):
+                candidate = copy.deepcopy(doc)
+                candidate["platformTarget"]["canvas"]["nativeRepresentation"][key] = not value
+                with self.assertRaises(ValueError):
+                    verifier.schema_validate(candidate, schema, schema)
+        candidate = copy.deepcopy(doc)
+        candidate["platformTarget"]["canvas"].pop("nativeRepresentation")
+        with self.assertRaises(ValueError):
+            verifier.schema_validate(candidate, schema, schema)
+        candidate = copy.deepcopy(doc)
+        candidate["platformTarget"]["canvas"]["nativeRepresentation"]["status"] = "DEPLOYED"
+        with self.assertRaises(ValueError):
+            verifier.schema_validate(candidate, schema, schema)
+        self.assertIn("### 21. The Convention of Native Representation", (ROOT / "FCIS-PLATFORM.md").read_text())
+        self.assertIn("platformTarget.canvas.nativeRepresentation", (ROOT / "AGENTS.md").read_text())
+        self.assertIn("21-the-convention-of-native-representation", (ROOT / "FCIS-STACK.md").read_text())
+
     def test_instrument_manifest_template_and_negative_cases(self):
         verifier, _, _ = self._atomic_fixture()
         schema = verifier.load(ROOT / "FCIS-INSTRUMENT.schema.json")
