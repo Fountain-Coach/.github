@@ -57,7 +57,7 @@ Removing an instrument withdraws its availability. Replacing an instrument with 
 
 A failed replacement leaves the previously functioning instrument available.
 
-Installation is an ordinary operation, not a software release of FCIS itself.
+Installation is an ordinary operation, not a software release of FCIS itself. In the owner-operated estate, the ordinary administrative delivery path is authenticated SSH and the agreed installation location, as specified by §20; the native loader still verifies the complete package before use.
 
 ### 4. MIDI 2.0 as the Native Language
 
@@ -155,7 +155,7 @@ Evidence is produced naturally through operation. It is not a separate activity 
 
 Authorization is an intrinsic instrument of FCIS.
 
-The owner establishes the trusted installation boundary and the permitted scope of operation.
+The owner establishes the trusted installation boundary and the permitted scope of operation. For owner-operated infrastructure, §20 distinguishes administrative trust established through authenticated SSH and OS permissions from authorization to play a protected instrument through an external client.
 
 Within that boundary, compatible instruments are installed and made available automatically under standing authority.
 
@@ -233,7 +233,7 @@ Use the released owned MIDI2 implementation and its verified standard UMP, MIDI-
 
 ### 16. The developer's path and continuity
 
-An implementing agent uses the common template and existing admitted Build, signing and authorization custody to test, build, sign, verify and install a complete package. A standing owner decision binds the trusted build/signing identity, exact namespace and effect/resource ceilings. The signer verifies actual clean source provenance, a successful bounded build/test receipt and the exact payload digest, not a caller's assertion or an arbitrary request to sign bytes. Never export the signing key or create another signer. Verify independently before copying into the sole installation location. A conforming operation within that authority needs no further owner consent. Public distribution is a distinct decision, not a prerequisite to private installation.
+An implementing agent uses the common template and established build, validation and administrative authority to create, verify and install a complete package. Use the SSH-first operating convention in §20 for the owner-operated estate; satisfy the incumbent signing and admission contract wherever it is still operative, and the applicable distribution contract for independently supplied packages. A standing owner decision binds the trusted build/signing identity, exact namespace and effect/resource ceilings. The signer verifies actual clean source provenance, a successful bounded build/test receipt and the exact payload digest, not a caller's assertion or an arbitrary request to sign bytes. Never export the signing key or create another signer. Verify independently before copying into the sole installation location. A conforming operation within that authority needs no further owner consent. Public distribution is a distinct decision, not a prerequisite to private installation.
 
 Permissions are enforced at the execution and effect boundary, not inferred from permission strings. Declare actual effect targets, state ownership, external resource and cost boundaries, and CPU, memory, scratch, deadline and queue ceilings. The owner policy caps these values. Isolated instrument code cannot write foreign state, use undeclared network or provider credentials, or manufacture a successful receipt.
 
@@ -288,6 +288,26 @@ Use the current host's supported branding, speaker attribution, language, typogr
 Marks are restrained, reproducible and recognizable in small, light and dark presentations; a name remains available independently of the mark. Use the existing Fountain Coach visual language without assuming rights to third-party logos, voices or likenesses. Acoustic character expresses a faculty, not a compulsory provider-specific voice ID. Use supported, authorized voice selection only; no voice cloning, hidden paid inference, unsolicited speech or additional provider dependency is implied. Host accessibility, motion and audio preferences remain binding.
 
 The Voice's expression communicates the meaning and material uncertainty of its actual performance under §18. Do not fabricate instrument dialogue, provider capabilities or evidence to make its identity more convincing. Metadata and source acceptance do not establish native host rendering, speech or live iPad acceptance.
+
+### 20. The Convention of Administration
+
+*Owner-directed, 2 December 2026. Founding target for the owner-operated estate.*
+
+**SSH for administration. MIDI2 for operation. FountainStore for memory.**
+
+Create. Copy. Discover. Compose. Play.
+
+The owner-operated estate is administered through established SSH trust: verified server identity, authenticated administrator identity and explicitly delegated operating-system permissions. This convention applies from initial infrastructure provisioning to ordinary administration of Places, Instruments and Voices. A Place is an owner-administered operational environment; an Instrument is a declared executable capability; a Voice is a persistent semantic instrument identity. Preserve the existing meanings and storage of these entities, not a new identity hierarchy.
+
+Use standard SSH remote command execution and file transfer with source-owned, bounded administrative scripts and agreed installation locations. An operator acting within existing authority may create, copy, replace and maintain the declared resources without duplicating that authority through a separate FCIS Golden Key ceremony. Scripted interfaces express exact intent, target, permitted effects and observable result. No new administrative service, arbitrary command relay, permanent broad privilege, or additional approval authority is implied. The Inspizient coordinates the authorized work and the Witness observes its results.
+
+Host-key verification, least privilege, protected installation locations, artifact provenance and integrity, atomic replacement of complete packages, existing state preservation, independent readback and recoverable previous versions are ordinary engineering obligations. Automation performs these checks without human choreography. SSH authentication does not certify arbitrary bytes, confer a new permission, or make an untrusted package safe. Independent package distribution retains its applicable provenance and admission requirements.
+
+FCIS native instrument communication and performance remain typed and bounded through MIDI2. The single external MCP connection retains independently authenticated, resource- and effect-scoped permissions, expiry and revocation. No external client acquires shell access, administrative authority, access to credentials, or permission to invoke an instrument simply because an SSH administrator exists. Golden Key remains an available owner-authentication method for separately protected external interfaces. New authority, material risk changes and exceptional conditions require their applicable owner decision; routine work within established authority does not.
+
+FountainStore retains consequential semantic state and evidence through its existing ownership boundaries. Neither a script exit code nor a copied file establishes live readiness; verify the actual discovered capability and its result. Standalone local FCIS initialization remains prerequisite-free, including without SSH, a remote provider or an external model. SSH is the normal administrative convention for the owner-operated remote estate, not a required transport for all FCIS operation.
+
+This target directs the reconciliation of the historical signed host-enrollment, release-policy and Golden Key runtime-activation contracts. Existing operational controls remain in force until a reviewed compatible implementation has independently proved equivalent authority, isolation, revocation, state continuity and observable effects. Do not evade a refusal, bypass current verification, export credentials, or infer a new grant from this source decision. No live migration or security acceptance is established by this convention alone.
 
 ### Governing Principle
 
