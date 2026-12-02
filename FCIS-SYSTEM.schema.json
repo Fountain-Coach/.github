@@ -1121,6 +1121,7 @@
         "status",
         "principle",
         "source",
+        "expression",
         "instrument",
         "installation",
         "midi2",
@@ -1149,6 +1150,89 @@
         },
         "source": {
           "$ref": "#/$defs/gitSource"
+        },
+        "expression": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "typedSemanticResults",
+            "preserveOutcomeAndRecoveryReferences",
+            "routineDiagnosticsInResult",
+            "duplicateStructuredResultAsText",
+            "consequentialEvidenceAuthority",
+            "diagnosticsCustody",
+            "ordinaryPresentation",
+            "instrumentOwnedPerformance",
+            "authorizedInspectionOnDemand",
+            "suppressMaterialRisksCostsUncertainty",
+            "distinguishObservedResultFromInterpretation",
+            "mcpStructuredResultChannel",
+            "mcpTextChannel",
+            "mcpComponentChannel",
+            "hostTranscriptVisibilityControlledByFCIS"
+          ],
+          "properties": {
+            "typedSemanticResults": {
+              "type": "boolean",
+              "const": true
+            },
+            "preserveOutcomeAndRecoveryReferences": {
+              "type": "boolean",
+              "const": true
+            },
+            "routineDiagnosticsInResult": {
+              "type": "boolean",
+              "const": false
+            },
+            "duplicateStructuredResultAsText": {
+              "type": "boolean",
+              "const": false
+            },
+            "consequentialEvidenceAuthority": {
+              "type": "string",
+              "const": "FountainStore"
+            },
+            "diagnosticsCustody": {
+              "type": "string",
+              "const": "existing operational boundaries"
+            },
+            "ordinaryPresentation": {
+              "type": "string",
+              "const": "current host"
+            },
+            "instrumentOwnedPerformance": {
+              "type": "boolean",
+              "const": true
+            },
+            "authorizedInspectionOnDemand": {
+              "type": "boolean",
+              "const": true
+            },
+            "suppressMaterialRisksCostsUncertainty": {
+              "type": "boolean",
+              "const": false
+            },
+            "distinguishObservedResultFromInterpretation": {
+              "type": "boolean",
+              "const": true
+            },
+            "mcpStructuredResultChannel": {
+              "type": "string",
+              "const": "structuredContent"
+            },
+            "mcpTextChannel": {
+              "type": "string",
+              "const": "necessary context or compatible fallback"
+            },
+            "mcpComponentChannel": {
+              "type": "string",
+              "const": "_meta for authorized component-only data"
+            },
+            "hostTranscriptVisibilityControlledByFCIS": {
+              "type": "boolean",
+              "const": false
+            }
+          }
         },
         "instrument": {
           "type": "object",
