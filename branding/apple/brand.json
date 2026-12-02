@@ -1,0 +1,23 @@
+{
+  "background": "#ffffff",
+  "files": {
+    "MacIcons.xcassets/AppIcon.appiconset/AppIcon-128@1x.png": "a3ce8400eedb559b229368ba095d6dd7dcb3480b99be12ffa4fe58c7e4814c5d",
+    "MacIcons.xcassets/AppIcon.appiconset/AppIcon-128@2x.png": "2b7eb03386f46a95381dd3007ffa9abded84aec9cadfee0b44d6ba8eaecb0963",
+    "MacIcons.xcassets/AppIcon.appiconset/AppIcon-16@1x.png": "f4ecc0bd7299b95889fae5445451df039de4da8cf1d5b647dba1881f22d15ada",
+    "MacIcons.xcassets/AppIcon.appiconset/AppIcon-16@2x.png": "276aafd401a54693e7efcf28a6f5e8b7a633dcf703be382323c4e0bc0b529185",
+    "MacIcons.xcassets/AppIcon.appiconset/AppIcon-256@1x.png": "2b7eb03386f46a95381dd3007ffa9abded84aec9cadfee0b44d6ba8eaecb0963",
+    "MacIcons.xcassets/AppIcon.appiconset/AppIcon-256@2x.png": "749e50d969c7cc215152cef514ce04d892755f9bcee4e9df8cd3c972de786142",
+    "MacIcons.xcassets/AppIcon.appiconset/AppIcon-32@1x.png": "276aafd401a54693e7efcf28a6f5e8b7a633dcf703be382323c4e0bc0b529185",
+    "MacIcons.xcassets/AppIcon.appiconset/AppIcon-32@2x.png": "c70042bff689901c3ea94496e833f312b986e48f0e8e8666778d0c6ab206e48d",
+    "MacIcons.xcassets/AppIcon.appiconset/AppIcon-512@1x.png": "749e50d969c7cc215152cef514ce04d892755f9bcee4e9df8cd3c972de786142",
+    "MacIcons.xcassets/AppIcon.appiconset/AppIcon-512@2x.png": "a030ac51207b83aad2592b7b2051ea8ce0fd4bde756e34af69331735cf15d6f6",
+    "MacIcons.xcassets/AppIcon.appiconset/Contents.json": "f74f2012b738a202f8b7e68971d8fabb6969eeac9f1e2b13e9e13ed19ce521fe",
+    "MacIcons.xcassets/Contents.json": "f5fb0e1f3a8142892ed092efb5955c1c2cc537003a89ad7bbdb9dade7fe8985f",
+    "PadIcons.xcassets/AppIcon.appiconset/AppIcon-1024.png": "a030ac51207b83aad2592b7b2051ea8ce0fd4bde756e34af69331735cf15d6f6",
+    "PadIcons.xcassets/AppIcon.appiconset/Contents.json": "3c6addf3f20972a12a0c33e6f6fe9e0857a0bdb512dce5d59f4bd007b236c157",
+    "PadIcons.xcassets/Contents.json": "f5fb0e1f3a8142892ed092efb5955c1c2cc537003a89ad7bbdb9dade7fe8985f",
+    "logo.png": "8c5fad1c3db56138d5959da75991dc8034a0be537ce46da6ffcc0d9655e7f729"
+  },
+  "profile": "apple-flat-app-icon-v1",
+  "schemaVersion": 1
+}

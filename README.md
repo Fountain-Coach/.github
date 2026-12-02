@@ -23,6 +23,10 @@ This repository is the **canonical Git owner of Fountain Coach's organization-wi
 | **FCIS-GO canonical Skill** | [`skills/canonical/fcis-go/`](skills/canonical/fcis-go/) | One owner-authored instruction source; its OpenAI plugin copy is a checked projection |
 | **Historical maintained Skills** | [`.codex/skills/`](.codex/skills/) | Nine checksum-pinned legacy source procedures in maintenance, not published in FCIS-GO |
 
+### Native application branding
+
+[Brand assets, Apple icon checks and quick rebranding](branding/README.md) — the reusable native presentation reference. Preserve installation identity and scoped operational authority during ordinary branding updates.
+
 ### SDK reading desk — humans and agents
 
 Start here before developing an FCIS host integration or embedded instrument. These are upstream reading and discovery sources, not another FCIS specification.
