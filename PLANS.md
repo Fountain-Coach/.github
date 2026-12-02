@@ -1,3 +1,16 @@
+## FCIS-NATIVE-REPRESENTATION-21
+
+**Owner-directed, 2 December 2026. Install. Trust. Inhabit.** Native FCIS application is the platform's own representation, not a media-studio use case. Pin the source convention first; macOS is the first implementation. Verified distribution and installation identity, explicit customer-assigned trust, scoped remote sessions, native OS permissions, compatible update continuity and revocation are independent predicates. Commercial entitlement is not operational authority.
+
+- Chapters read: 07 (finite intent and scoped work), 08 (independent evidence), 97 (one-time enrollment and credential custody; reference history), 142 (authentication distinct from authorization; native public clients), 152 (host owns admitted capabilities). Canonical platform §§3–10, 14, 17–20; FCIS publication and Goal Fidelity rules.
+- Forbid: treating a code signature, file copy, license purchase, SSH access or machine enrollment alone as owner-session authority; embedded shared secrets, browser-cookie export, blanket grants, per-launch ceremony, duplicated canvas, new provider/gateway or native use-case capabilities.
+- Conflicts: no change of incumbent auth controls; current workspace requires a browser owner session. Existing native Host pairing and lease contracts must be reconciled with app-bound authentication and customer-assigned capability policy before replacement; the target does not infer a live grant.
+- Excluded: implementation disclosure, actual enrollment/permission changes, new MIDI2 operations, distribution, billing implementation, other platform builds and iPad proof. The public contract contains only general owner-approved platform behavior.
+
+**DoD:** a closed, source-pinned machine policy and matching normative §21, agent/Stack references and negative source tests. Private runtime continuation: authenticate verified installation through existing admitted authority, retain trust across restart and compatible updates, present the actual existing canvas using a scoped session, and prove refusal after revocation or expiry. Do not equate development signing or rendered sign-in screen with accepted native trust. Keep current working controls until the successor is independently proven.
+
+---
+
 ## FCIS-ADMINISTRATION-20
 
 **SSH-first implementation reconciliation — pinned cross-session work programme, 2 December 2026.**
