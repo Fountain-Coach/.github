@@ -1,5 +1,14 @@
 ## FCIS platform definition — Copy. Discover. Play. (1 December 2026)
 
+**SDK access / reading desk (owner-directed, 2 December 2026):** Establish a concise shared entry point in the central README for humans and implementing agents, with a single AGENTS backlink. Read the official MCP/MCP Apps and OpenAI Apps SDK documentation rather than reconstructing host features. No SDK code, new Skill, provider registration, dependency upgrade, runtime or authorization change. DoD: readable and machine-friendly upstream references, documented source precedence, and existing repository checks.
+
+- Chapters read: 07 (bounded work and existing authority), 08 (artifact-specific evidence), 01 (bounded reading index); canonical platform §§4–7, 14, 17–19 and existing official provider dependency rule.
+- Forbid: duplicating upstream docs or inventing a new SDK, knowledge service, platform contract or provider-specific instrument path.
+- Conflicts: none; upstream current documentation is a reading source, not a deployed version pin or authority over native FCIS.
+- Excluded: dependency changes, device capability claims, native iPad acceptance and publication outside the existing central source repository.
+
+Current state: shared SDK entry point authored in README and linked from AGENTS; official MCP Apps and OpenAI example repository entry points read, source authority and version/capability boundaries documented. Next: existing PR checks and protected merge. No deployed SDK version or device capability claim.
+
 **Convention of Identity and Voice (owner-approved, 2 December 2026):** Extend the existing Convention of Expression with ensemble recognition and individually declared Voice expression. Scope: the high-level public interoperability contract, machine policy and optional manifest defaults. Preserve persistent MIDI2 instance identity, existing Voice state and admission, typed operation schemas, existing Fountain Coach mark, single bridge and host presentation. No new artwork, private articulation prompts, provider registration, voice synthesis service, runtime deployment, or public disclosure of implementation. Existing package template and incumbent manifests remain valid; new metadata is a target until the actual loader supports it. DoD: normative convention, matching closed machine policy, digest-bound optional package mark and negative source tests.
 
 - Chapters read: 07 (finite intent and scoped source work), 08 (artifact-specific evidence), 91 (instrument identity and host authority), 93 (machine-readable declaration and distinct lifecycle claims); canonical platform §§14–18, existing FCIS Name and Identity, Goal Fidelity, publication policy and AGENTS.
