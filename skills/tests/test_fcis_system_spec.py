@@ -399,6 +399,51 @@ class FCISWholeSystemContractTests(unittest.TestCase):
                 verifier.check_platform_manifest(candidate, schema)
 
 
+    def test_voice_expression_policy_and_legacy_manifest(self):
+        verifier, doc, _ = self._atomic_fixture()
+        schema = verifier.load(ROOT / "FCIS-SYSTEM.schema.json")
+        verifier.schema_validate(doc, schema, schema)
+        for key in ("identityGrantsAuthority", "requiresNewProviderRegistration",
+                    "requiresNewVoiceService", "requiresNewPackageForInstanceRefinement",
+                    "requiresPlatformReleaseForInstanceRefinement"):
+            candidate = copy.deepcopy(doc)
+            candidate["platformTarget"]["voices"]["expressionIdentity"][key] = True
+            with self.assertRaises(ValueError):
+                verifier.schema_validate(candidate, schema, schema)
+        candidate = copy.deepcopy(doc)
+        candidate["platformTarget"]["voices"].pop("expressionIdentity")
+        with self.assertRaises(ValueError):
+            verifier.schema_validate(candidate, schema, schema)
+        schema = verifier.load(ROOT / "FCIS-INSTRUMENT.schema.json")
+        template = verifier.load(ROOT / "FCIS-INSTRUMENT.template.json")
+        verifier.check_platform_manifest(template, schema)
+        candidate = copy.deepcopy(template)
+        candidate["expressionIdentity"] = {
+            "visualMark": {"kind": "ensemble"},
+            "voice": {"faculty": "Observe", "articulation": "Attentive and precise"}
+        }
+        verifier.check_platform_manifest(candidate, schema)
+        candidate["expressionIdentity"]["voice"]["acousticCharacter"] = "Measured and clear"
+        candidate["expressionIdentity"]["visualMark"] = {
+            "kind": "package", "path": "presentation/mark.png", "mediaType": "image/png"
+        }
+        candidate["files"]["presentation/mark.png"] = "0" * 64
+        verifier.check_platform_manifest(candidate, schema)
+        for edit in (
+            lambda x: x["files"].pop("presentation/mark.png"),
+            lambda x: x["expressionIdentity"]["visualMark"].update(path="../escape.png"),
+            lambda x: x["expressionIdentity"]["visualMark"].update(path="https://example.com/mark.png"),
+            lambda x: x["expressionIdentity"]["visualMark"].update(mediaType="image/svg+xml"),
+            lambda x: x["expressionIdentity"]["voice"].pop("faculty"),
+            lambda x: x["expressionIdentity"]["voice"].update(articulation="  "),
+            lambda x: x["expressionIdentity"]["voice"].update(providerVoiceID="external"),
+            lambda x: x["expressionIdentity"].update(grants=["owner"]),
+        ):
+            invalid = copy.deepcopy(candidate)
+            edit(invalid)
+            with self.assertRaises(ValueError):
+                verifier.check_platform_manifest(invalid, schema)
+
     def test_dynamic_instrument_wire_contract(self):
         verifier, doc, _ = self._atomic_fixture()
         verifier.check_platform_protocol(doc)

@@ -7247,10 +7247,10 @@
     "principle": "Copy. Discover. Play.",
     "source": {
       "repository": "Fountain-Coach/.github",
-      "ref": "bdcf05670cdbb83841eae8266186094d17881fa4",
+      "ref": "0820e62b4dac1d0a83bbd2a3e27faa519551558a",
       "path": "FCIS-PLATFORM.md",
-      "blobSha": "f265fb8de1991d719e73834d5a2d4f31926a2dde",
-      "url": "https://github.com/Fountain-Coach/.github/blob/bdcf05670cdbb83841eae8266186094d17881fa4/FCIS-PLATFORM.md"
+      "blobSha": "6d40b9e6f9e1482b448966923a253a923ef8fec2",
+      "url": "https://github.com/Fountain-Coach/.github/blob/0820e62b4dac1d0a83bbd2a3e27faa519551558a/FCIS-PLATFORM.md"
     },
     "expression": {
       "typedSemanticResults": true,
@@ -7378,7 +7378,31 @@
         "transport-address"
       ],
       "creationRequiresNewPackage": false,
-      "creationRequiresPlatformRelease": false
+      "creationRequiresPlatformRelease": false,
+      "expressionIdentity": {
+        "ensembleMark": "existing Fountain Coach mark",
+        "persistentIdentityAuthority": "existing MIDI2 instrument instance",
+        "packageDefaultsField": "expressionIdentity",
+        "requiredVoiceDeclarations": [
+          "name",
+          "visualMark",
+          "faculty",
+          "articulation"
+        ],
+        "acousticCharacterOptional": true,
+        "instanceRefinement": "existing authorized Voice state and operations",
+        "presentationAuthority": "current host",
+        "legacyPackageFallback": "ensemble mark and existing name",
+        "individualMarksDigestBound": true,
+        "hostNativeAttributionRequiresSupport": true,
+        "hostNativeSpeechRequiresSupport": true,
+        "textFallback": true,
+        "identityGrantsAuthority": false,
+        "requiresNewProviderRegistration": false,
+        "requiresNewVoiceService": false,
+        "requiresNewPackageForInstanceRefinement": false,
+        "requiresPlatformReleaseForInstanceRefinement": false
+      }
     },
     "persistence": {
       "authority": "FountainStore",

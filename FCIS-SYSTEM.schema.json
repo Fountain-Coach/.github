@@ -1565,7 +1565,8 @@
             "identity",
             "independentOf",
             "creationRequiresNewPackage",
-            "creationRequiresPlatformRelease"
+            "creationRequiresPlatformRelease",
+            "expressionIdentity"
           ],
           "properties": {
             "identity": {
@@ -1588,6 +1589,87 @@
             "creationRequiresPlatformRelease": {
               "const": false,
               "type": "boolean"
+            },
+            "expressionIdentity": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "ensembleMark",
+                "persistentIdentityAuthority",
+                "packageDefaultsField",
+                "requiredVoiceDeclarations",
+                "acousticCharacterOptional",
+                "instanceRefinement",
+                "presentationAuthority",
+                "legacyPackageFallback",
+                "individualMarksDigestBound",
+                "hostNativeAttributionRequiresSupport",
+                "hostNativeSpeechRequiresSupport",
+                "textFallback",
+                "identityGrantsAuthority",
+                "requiresNewProviderRegistration",
+                "requiresNewVoiceService",
+                "requiresNewPackageForInstanceRefinement",
+                "requiresPlatformReleaseForInstanceRefinement"
+              ],
+              "properties": {
+                "ensembleMark": {
+                  "const": "existing Fountain Coach mark"
+                },
+                "persistentIdentityAuthority": {
+                  "const": "existing MIDI2 instrument instance"
+                },
+                "packageDefaultsField": {
+                  "const": "expressionIdentity"
+                },
+                "requiredVoiceDeclarations": {
+                  "const": [
+                    "name",
+                    "visualMark",
+                    "faculty",
+                    "articulation"
+                  ]
+                },
+                "acousticCharacterOptional": {
+                  "const": true
+                },
+                "instanceRefinement": {
+                  "const": "existing authorized Voice state and operations"
+                },
+                "presentationAuthority": {
+                  "const": "current host"
+                },
+                "legacyPackageFallback": {
+                  "const": "ensemble mark and existing name"
+                },
+                "individualMarksDigestBound": {
+                  "const": true
+                },
+                "hostNativeAttributionRequiresSupport": {
+                  "const": true
+                },
+                "hostNativeSpeechRequiresSupport": {
+                  "const": true
+                },
+                "textFallback": {
+                  "const": true
+                },
+                "identityGrantsAuthority": {
+                  "const": false
+                },
+                "requiresNewProviderRegistration": {
+                  "const": false
+                },
+                "requiresNewVoiceService": {
+                  "const": false
+                },
+                "requiresNewPackageForInstanceRefinement": {
+                  "const": false
+                },
+                "requiresPlatformReleaseForInstanceRefinement": {
+                  "const": false
+                }
+              }
             }
           }
         },
