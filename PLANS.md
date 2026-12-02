@@ -7,7 +7,7 @@
 - Conflicts: none; upstream current documentation is a reading source, not a deployed version pin or authority over native FCIS.
 - Excluded: dependency changes, device capability claims, native iPad acceptance and publication outside the existing central source repository.
 
-Current state: official OpenAI Plugins/Apps SDK and MCP documentation indexes resolved; source navigation change in progress. Next: amend README and AGENTS, validate through existing PR checks.
+Current state: shared SDK entry point authored in README and linked from AGENTS; official MCP Apps and OpenAI example repository entry points read, source authority and version/capability boundaries documented. Next: existing PR checks and protected merge. No deployed SDK version or device capability claim.
 
 **Convention of Identity and Voice (owner-approved, 2 December 2026):** Extend the existing Convention of Expression with ensemble recognition and individually declared Voice expression. Scope: the high-level public interoperability contract, machine policy and optional manifest defaults. Preserve persistent MIDI2 instance identity, existing Voice state and admission, typed operation schemas, existing Fountain Coach mark, single bridge and host presentation. No new artwork, private articulation prompts, provider registration, voice synthesis service, runtime deployment, or public disclosure of implementation. Existing package template and incumbent manifests remain valid; new metadata is a target until the actual loader supports it. DoD: normative convention, matching closed machine policy, digest-bound optional package mark and negative source tests.
 

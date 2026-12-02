@@ -23,6 +23,23 @@ This repository is the **canonical Git owner of Fountain Coach's organization-wi
 | **FCIS-GO canonical Skill** | [`skills/canonical/fcis-go/`](skills/canonical/fcis-go/) | One owner-authored instruction source; its OpenAI plugin copy is a checked projection |
 | **Historical maintained Skills** | [`.codex/skills/`](.codex/skills/) | Nine checksum-pinned legacy source procedures in maintenance, not published in FCIS-GO |
 
+### SDK reading desk — humans and agents
+
+Start here before developing an FCIS host integration or embedded instrument. These are upstream reading and discovery sources, not another FCIS specification.
+
+| Need | Official source |
+| --- | --- |
+| Understand MCP tools, resources, authorization and transport | [MCP specification](https://modelcontextprotocol.io/specification/latest) |
+| Build an embedded instrument UI | [MCP Apps quickstart](https://apps.extensions.modelcontextprotocol.io/api/documents/quickstart.html) · [API reference](https://apps.extensions.modelcontextprotocol.io/api/) |
+| Read the exact MCP Apps protocol | [Specification and SDK source](https://github.com/modelcontextprotocol/ext-apps) · [MCP Apps specification (2026-01-26)](https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/2026-01-26/apps.mdx) |
+| Understand the ChatGPT host | [OpenAI Apps SDK](https://developers.openai.com/apps-sdk) · [MCP server](https://developers.openai.com/plugins/build/mcp-server) · [Interactive UI](https://developers.openai.com/plugins/build/chatgpt-ui) · [Reference](https://developers.openai.com/plugins/reference) · [UI guidelines](https://developers.openai.com/plugins/concepts/ui-guidelines) |
+| Study working upstream examples | [OpenAI Apps SDK examples](https://github.com/openai/openai-apps-sdk-examples) · [MCP Apps examples and source](https://github.com/modelcontextprotocol/ext-apps) |
+| Read with a reasoning agent | [OpenAI documentation index (llms.txt)](https://developers.openai.com/llms.txt) · [MCP documentation index (llms.txt)](https://modelcontextprotocol.io/llms.txt) |
+
+**FCIS starting convention.** Read the relevant official source, then the [FCIS Platform §§6–7, 14, 17–19](FCIS-PLATFORM.md) and the existing [machine contract](FCIS-SYSTEM.json) (`platformTarget.mcp`, `platformTarget.protocol`, `platformTarget.expression`). Determine whether the intention needs an instrument result, ordinary host expression, or an instrument-owned interactive performance. Prefer compact typed results and the host's own conversational presentation; use the existing embedded MCP Apps surface when the performance itself is interactive or expressive. Preserve one external `fcis.connect` gateway, native MIDI 2.0, existing authorization and FountainStore custody. No additional presenter, native app or provider registration is implied.
+
+**For machines:** follow the same links directly; retrieve the relevant upstream documentation or source file instead of relying on remembered API names. The documentation indexes are discovery aids; use the actual page or source as the authority. If a link is unavailable, resolve the equivalent page through the official SDK entry point. Before implementing, identify the installed SDK/protocol version in the owning source's dependency locks, cite the matching upstream revision or release, and follow the [official dependency policy](docs/FCIS-Official-OpenAPI-Dependency.md). Current documentation, SDK examples and host capability advertisements are not proof that a feature works in the deployed ChatGPT iPadOS sandbox. Check the actual supported host capabilities and preserve fallback. Never copy upstream docs into an independent FCIS authority.
+
 ### Provider adapters remain replaceable
 
 OpenAI is an admitted, derived FCIS-GO instruction adapter; its existing
