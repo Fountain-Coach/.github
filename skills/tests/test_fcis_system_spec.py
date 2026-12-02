@@ -378,6 +378,39 @@ class FCISWholeSystemContractTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "immutable source binding"):
             verifier.check_platform_target(doc)
 
+    def test_ssh_administration_policy_preserves_external_authority(self):
+        verifier, doc, _ = self._atomic_fixture()
+        schema = verifier.load(ROOT / "FCIS-SYSTEM.schema.json")
+        verifier.schema_validate(doc, schema, schema)
+        verifier.check_platform_target(doc)
+        for key in ("verifiedSSHHostIdentityRequired", "delegatedOperatingSystemPermissionsRequired",
+                    "artifactProvenanceAndIntegrityRequired", "atomicCompletePackageReplacement",
+                    "preserveStateAndRecoverablePredecessor", "independentResultReadbackRequired",
+                    "preserveExternalClientAuthenticationScopeAndRevocation",
+                    "preserveApplicableDistributionAdmission",
+                    "retainIncumbentControlsUntilCompatibleReplacementProven"):
+            candidate = copy.deepcopy(doc)
+            candidate["platformTarget"]["trust"]["administration"][key] = False
+            with self.assertRaises(ValueError):
+                verifier.schema_validate(candidate, schema, schema)
+        for key in ("routineAdditionalGoldenKeyCeremonyRequired", "externalClientAuthorityFromSSH",
+                    "arbitraryExternalSSHBridge", "standaloneInitializationRequiresSSH"):
+            candidate = copy.deepcopy(doc)
+            candidate["platformTarget"]["trust"]["administration"][key] = True
+            with self.assertRaises(ValueError):
+                verifier.schema_validate(candidate, schema, schema)
+        candidate = copy.deepcopy(doc)
+        candidate["platformTarget"]["trust"].pop("administration")
+        with self.assertRaises(ValueError):
+            verifier.schema_validate(candidate, schema, schema)
+        candidate = copy.deepcopy(doc)
+        candidate["platformTarget"]["trust"]["administration"]["status"] = "DEPLOYED"
+        with self.assertRaises(ValueError):
+            verifier.schema_validate(candidate, schema, schema)
+        self.assertIn("### 20. The Convention of Administration", (ROOT / "FCIS-PLATFORM.md").read_text())
+        self.assertIn("platformTarget.trust.administration", (ROOT / "AGENTS.md").read_text())
+        self.assertIn("20-the-convention-of-administration", (ROOT / "FCIS-STACK.md").read_text())
+
     def test_instrument_manifest_template_and_negative_cases(self):
         verifier, _, _ = self._atomic_fixture()
         schema = verifier.load(ROOT / "FCIS-INSTRUMENT.schema.json")
