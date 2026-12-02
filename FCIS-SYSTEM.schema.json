@@ -1243,7 +1243,8 @@
             "manifestName",
             "selfDescribing",
             "independentlyVersioned",
-            "templateIsInstallable"
+            "templateIsInstallable",
+            "cliInstrumentation"
           ],
           "properties": {
             "manifestSchema": {
@@ -1266,6 +1267,139 @@
             "templateIsInstallable": {
               "const": false,
               "type": "boolean"
+            },
+            "cliInstrumentation": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "status",
+                "convention",
+                "templateAuthority",
+                "oneReusableWrapperImplementation",
+                "completeNativeInterfaceRepresentable",
+                "arbitraryInterfaceSubsetAccepted",
+                "nativeInterfaceAuthority",
+                "preserveNativeInterface",
+                "semanticAdaptersOptional",
+                "representationGrantsExecution",
+                "hostResolvesExecutableAndExecutionContext",
+                "resourceAndEffectScopedAuthorityRequired",
+                "preserveIncumbentControlsUntilCompatibleReplacementProven",
+                "arbitraryExternalExecutor",
+                "refusedOperationMayBeCircumvented",
+                "newTransportOrMCPRegistrationPerCLI",
+                "nativeOperationPlane",
+                "durableEvidenceAuthority",
+                "distributionSequence",
+                "perCLIHostOrWrapperChangesRequired",
+                "localBuildIsCompletion",
+                "acceptance"
+              ],
+              "properties": {
+                "status": {
+                  "const": "TARGET_NOT_LIVE_ACCEPTED"
+                },
+                "convention": {
+                  "const": "FCIS-PLATFORM.md#22-the-convention-of-cli-instrumentation"
+                },
+                "templateAuthority": {
+                  "const": "existing universal FCIS-KIT instrument template"
+                },
+                "oneReusableWrapperImplementation": {
+                  "const": true,
+                  "type": "boolean"
+                },
+                "completeNativeInterfaceRepresentable": {
+                  "const": true,
+                  "type": "boolean"
+                },
+                "arbitraryInterfaceSubsetAccepted": {
+                  "const": false,
+                  "type": "boolean"
+                },
+                "nativeInterfaceAuthority": {
+                  "const": [
+                    "native-help",
+                    "native-version",
+                    "available-machine-readable-descriptions"
+                  ]
+                },
+                "preserveNativeInterface": {
+                  "const": [
+                    "commands",
+                    "subcommands",
+                    "arguments",
+                    "options",
+                    "stdin",
+                    "stdout",
+                    "stderr"
+                  ]
+                },
+                "semanticAdaptersOptional": {
+                  "const": true,
+                  "type": "boolean"
+                },
+                "representationGrantsExecution": {
+                  "const": false,
+                  "type": "boolean"
+                },
+                "hostResolvesExecutableAndExecutionContext": {
+                  "const": true,
+                  "type": "boolean"
+                },
+                "resourceAndEffectScopedAuthorityRequired": {
+                  "const": true,
+                  "type": "boolean"
+                },
+                "preserveIncumbentControlsUntilCompatibleReplacementProven": {
+                  "const": true,
+                  "type": "boolean"
+                },
+                "arbitraryExternalExecutor": {
+                  "const": false,
+                  "type": "boolean"
+                },
+                "refusedOperationMayBeCircumvented": {
+                  "const": false,
+                  "type": "boolean"
+                },
+                "newTransportOrMCPRegistrationPerCLI": {
+                  "const": false,
+                  "type": "boolean"
+                },
+                "nativeOperationPlane": {
+                  "const": "existing MIDI2 discovery and lifecycle"
+                },
+                "durableEvidenceAuthority": {
+                  "const": "FountainStore"
+                },
+                "distributionSequence": {
+                  "const": [
+                    "create",
+                    "copy",
+                    "discover",
+                    "compose",
+                    "play"
+                  ]
+                },
+                "perCLIHostOrWrapperChangesRequired": {
+                  "const": false,
+                  "type": "boolean"
+                },
+                "localBuildIsCompletion": {
+                  "const": false,
+                  "type": "boolean"
+                },
+                "acceptance": {
+                  "const": [
+                    "complete-native-interface-representation",
+                    "actual-authorized-fcis-invocation",
+                    "matched-native-MIDI2-lifecycle",
+                    "independent-FountainStore-readback",
+                    "second-previously-unknown-CLI-without-common-wrapper-or-Host-changes"
+                  ]
+                }
+              }
             }
           }
         },
