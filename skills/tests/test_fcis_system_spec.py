@@ -411,6 +411,30 @@ class FCISWholeSystemContractTests(unittest.TestCase):
         self.assertIn("platformTarget.trust.administration", (ROOT / "AGENTS.md").read_text())
         self.assertIn("20-the-convention-of-administration", (ROOT / "FCIS-STACK.md").read_text())
 
+    def test_canvas_is_a_first_class_midi2_instrument(self):
+        verifier, doc, _ = self._atomic_fixture()
+        schema = verifier.load(ROOT / "FCIS-SYSTEM.schema.json")
+        verifier.schema_validate(doc, schema, schema)
+        verifier.check_platform_target(doc)
+        for key, value in doc["platformTarget"]["canvas"]["instrument"].items():
+            candidate = copy.deepcopy(doc)
+            policy = candidate["platformTarget"]["canvas"]["instrument"]
+            policy.pop(key)
+            with self.assertRaises(ValueError):
+                verifier.schema_validate(candidate, schema, schema)
+            candidate = copy.deepcopy(doc)
+            policy = candidate["platformTarget"]["canvas"]["instrument"]
+            policy[key] = not value if isinstance(value, bool) else "LIVE_ACCEPTED"
+            with self.assertRaises(ValueError):
+                verifier.schema_validate(candidate, schema, schema)
+        candidate = copy.deepcopy(doc)
+        candidate["platformTarget"]["canvas"].pop("instrument")
+        with self.assertRaises(ValueError):
+            verifier.schema_validate(candidate, schema, schema)
+        self.assertIn("Every FCIS Canvas is a first-class, independently addressable MIDI2 instrument",
+                      (ROOT / "FCIS-PLATFORM.md").read_text())
+        self.assertIn("platformTarget.canvas.instrument", (ROOT / "AGENTS.md").read_text())
+
     def test_native_representation_preserves_installation_authority(self):
         verifier, doc, _ = self._atomic_fixture()
         schema = verifier.load(ROOT / "FCIS-SYSTEM.schema.json")

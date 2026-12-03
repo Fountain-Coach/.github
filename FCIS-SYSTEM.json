@@ -40,10 +40,10 @@
   "specificationSources": {
     "org": {
       "repository": "Fountain-Coach/.github",
-      "ref": "1144eff37428ef294ed16af5cf1d61a7959f2dbe",
+      "ref": "a0300f2a6f73ba66154d286e65edf0d14ad3168b",
       "path": "FCIS-STACK.md",
-      "blobSha": "b55a69f5f0666686fae48d466689a38a618aeadd",
-      "url": "https://github.com/Fountain-Coach/.github/blob/1144eff37428ef294ed16af5cf1d61a7959f2dbe/FCIS-STACK.md"
+      "blobSha": "e8b05ddd521a20bbdc489d233244e1c47aee79de",
+      "url": "https://github.com/Fountain-Coach/.github/blob/a0300f2a6f73ba66154d286e65edf0d14ad3168b/FCIS-STACK.md"
     },
     "fcisHTTP": {
       "repository": "Fountain-Coach/.github",
@@ -7091,7 +7091,7 @@
     "immutable": "Source checkout MUST verify exact Git blob SHA for every document before code generation; source revision may differ from composition commit; no branch ref or main may be substituted for required SHA",
     "httpContractVersion": "0.10.13",
     "apiBlobSha": "dda9775c61f0e021c7eefc582240192a082c3f01",
-    "stackBlobSha": "b55a69f5f0666686fae48d466689a38a618aeadd",
+    "stackBlobSha": "e8b05ddd521a20bbdc489d233244e1c47aee79de",
     "frontendPolicy": "Preserve the existing pinned Press frontend as the baseline; owner-selected React Console target uses generated canonical OpenAPI bindings and static assets in the same Go executable. No live replacement until accepted.",
     "derivedProtocolSchemas": "The built-in native Go Store and vault formats are defined in this file and are not historical Swift-compatible by default"
   },
@@ -7247,10 +7247,10 @@
     "principle": "Copy. Discover. Play.",
     "source": {
       "repository": "Fountain-Coach/.github",
-      "ref": "259b1edc266c1e79e0b753bb6531a5ce2ff2729a",
+      "ref": "a0300f2a6f73ba66154d286e65edf0d14ad3168b",
       "path": "FCIS-PLATFORM.md",
-      "blobSha": "326cb543dcbfc53d449d9ebb1bdf28447f89f94a",
-      "url": "https://github.com/Fountain-Coach/.github/blob/259b1edc266c1e79e0b753bb6531a5ce2ff2729a/FCIS-PLATFORM.md"
+      "blobSha": "cda83b090d21610514cb5ecb6cb9f8ed95e2e721",
+      "url": "https://github.com/Fountain-Coach/.github/blob/a0300f2a6f73ba66154d286e65edf0d14ad3168b/FCIS-PLATFORM.md"
     },
     "expression": {
       "typedSemanticResults": true,
@@ -7442,8 +7442,28 @@
           "verified-installation-authentication",
           "authorized-existing-canvas",
           "relaunch-and-compatible-update-continuity",
-          "revoked-and-expired-authority-refusal"
-        ]
+          "revoked-and-expired-authority-refusal",
+          "independent-canvas-identity-and-discovery",
+          "typed-canvas-interaction-and-ensemble-composition",
+          "independent-FountainStore-effect-readback"
+        ],
+        "embodiesCanvasInstrument": true,
+        "hostProvidesExecutionEnvironment": true,
+        "nativeFacultiesAreSeparatelyDeclaredAndAuthorizedInstruments": true,
+        "headlessHostRequiresGraphicalCanvas": false
+      },
+      "instrument": {
+        "status": "TARGET_NOT_LIVE_ACCEPTED",
+        "firstClassMIDI2Instrument": true,
+        "independentPersistentInstanceIdentityRequired": true,
+        "distinctFromHostInstallationAndSessionIdentity": true,
+        "versionedContractAndTypedPortsRequired": true,
+        "ensembleCompositionRequired": true,
+        "receivesAuthorizedPresentationState": true,
+        "emitsAttributedTypedInteractionAndObservations": true,
+        "consequentialEffectsRequireExistingAuthorizationAndStoreEvidence": true,
+        "presentationGrantsNativeAuthority": false,
+        "parallelOperationExecutor": false
       }
     },
     "voices": {
