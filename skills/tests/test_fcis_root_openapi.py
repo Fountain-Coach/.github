@@ -207,7 +207,7 @@ class FCISRootOpenAPITests(unittest.TestCase):
             return hashlib.sha256(json.dumps(value, sort_keys=True,
                 separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
         a = self.api
-        self.assertEqual(a["info"]["version"], "0.10.13")
+        self.assertEqual(a["info"]["version"], "0.10.14")
         page = a["components"]["schemas"]["OwnerReasoningClientPage"]
         self.assertNotIn("instrumentObservations", page["required"])
         self.assertEqual(page["properties"]["items"]["items"], {"$ref": "#/components/schemas/OwnerReasoningClient"})
@@ -304,6 +304,25 @@ class FCISRootOpenAPITests(unittest.TestCase):
         renewal["responses"]["200"]["content"]["application/json"]["schema"] = {"$ref": "#/components/schemas/MachineGrantReceipt"}
         for response in renewal["responses"].values():
             self.assertEqual(response.pop("headers"), {"Cache-Control": {"schema": {"const": "no-store"}}})
+        # Additive caller-key Describe recovery, without changing the route,
+        # success schema, owner authentication or unkeyed compatibility.
+        describe = baseline["/oauth/owner/host/describe"]["get"]
+        action, key = describe["parameters"][-2:]
+        self.assertEqual(action["name"], "action")
+        self.assertEqual(action["schema"]["enum"], ["execute", "status"])
+        self.assertEqual(key["name"], "idempotencyKey")
+        self.assertFalse(action["required"])
+        self.assertFalse(key["required"])
+        self.assertRegex("access-12345678-1234-4234-8234-123456789abc", key["schema"]["pattern"])
+        self.assertNotRegex("access-invalid", key["schema"]["pattern"])
+        self.assertEqual(describe["security"], [{"ownerPasskeySession": []}])
+        self.assertIn("Status never executes a Host observation", describe["description"])
+        self.assertEqual(describe["responses"]["200"]["content"]["application/json"]["schema"],
+                         {"$ref": "#/components/schemas/HostObservation"})
+        del describe["parameters"][-2:]
+        describe["description"] = describe["description"].split(" Continuity-aware callers", 1)[0]
+        describe["responses"]["503"]["description"] = "Issuer/Host readback unavailable"
+        describe["responses"]["200"]["description"] = "One verified, Store-backed Host job"
         self.assertEqual(digest(baseline), BASELINE_PATHS_SHA256)
         self.assertEqual(digest(schemas), BASELINE_SCHEMAS_SHA256)
         self.assertEqual(digest(a["components"]["securitySchemes"]), BASELINE_SECURITY_SHA256)

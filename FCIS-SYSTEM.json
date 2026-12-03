@@ -49,7 +49,7 @@
       "repository": "Fountain-Coach/.github",
       "ref": "fbd0aa644a39112cccef06864004529c9cb77f9f",
       "path": "FCIS-OPENAPI.json",
-      "blobSha": "dda9775c61f0e021c7eefc582240192a082c3f01",
+      "blobSha": "61f116a04e73c2936799c4f7972c6b9120495b8c",
       "url": "https://github.com/Fountain-Coach/.github/blob/fbd0aa644a39112cccef06864004529c9cb77f9f/FCIS-OPENAPI.json"
     },
     "migration": {
@@ -629,7 +629,7 @@
     "fcis": {
       "sourceId": "fcisHTTP",
       "openapiVersion": "3.1.0",
-      "version": "0.10.13",
+      "version": "0.10.14",
       "operations": [
         {
           "id": "readOwnerFleet",
@@ -2539,7 +2539,7 @@
       }
     },
     "inputContractDigests": {
-      "fcisOpenAPI": "0.10.13",
+      "fcisOpenAPI": "0.10.14",
       "fcisOpenAPIBlob": "3af19b1c705940c284e8a3df64464fc574061c99",
       "architectureBlob": "c58f5980b3c76f94c4d5036414045ea4b2484633",
       "systemBlob": "calculated from committed FCIS-SYSTEM.json after write; cannot be self-embedded"
@@ -7089,8 +7089,8 @@
   },
   "sourcePinPolicy": {
     "immutable": "Source checkout MUST verify exact Git blob SHA for every document before code generation; source revision may differ from composition commit; no branch ref or main may be substituted for required SHA",
-    "httpContractVersion": "0.10.13",
-    "apiBlobSha": "dda9775c61f0e021c7eefc582240192a082c3f01",
+    "httpContractVersion": "0.10.14",
+    "apiBlobSha": "61f116a04e73c2936799c4f7972c6b9120495b8c",
     "stackBlobSha": "3cf0eed3208768d240807da2b47ce8112c72d23c",
     "frontendPolicy": "Preserve the existing pinned Press frontend as the baseline; owner-selected React Console target uses generated canonical OpenAPI bindings and static assets in the same Go executable. No live replacement until accepted.",
     "derivedProtocolSchemas": "The built-in native Go Store and vault formats are defined in this file and are not historical Swift-compatible by default"

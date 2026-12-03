@@ -19,6 +19,12 @@
 - Excluded: existing Describe candidate, production modification, public relay launch, additional proxies, private fixture evidence, or changing the HTTP wire. Retain the current path-selection algorithm and all authority checks; update its standard port admission and test both standard and existing explicitly configured relay ports.
 
 
+**Caller continuity refinement:** Keep the existing Describe endpoint and success-only result. A caller-retained access UUID and explicit execute/status action preserve operation identity before transmission. A keyed execute reserves once; status reconciles only the original reservation under current authority. No new route, grant, or Store.
+- Chapters read: 07 finite work; 08 independent evidence; 141 admitted peer identity; 142 authority distinct from identity; 150 multiple governed transports; Platform section 23.
+- Forbid: repeat execution on ambiguous outcome; credentials in operation keys; changes to unrelated API or private source publication.
+- Conflicts: no new endpoint is needed; incumbent unkeyed calls remain compatible.
+- Excluded: production and physical network acceptance; private implementation stays in its own worktree.
+
 ## FCIS-CLI-INSTRUMENTATION-22
 
 **Owner outcome (2 December 2026):** Pin and publish the Convention of CLI Instrumentation as a specialization of the universal FCIS-KIT instrument template. Complete native interface representation, not a curated subset; authorization remains independently resource- and effect-scoped. The first Git reference and a second independent CLI must demonstrate the existing install, MIDI2 discovery, invocation and FountainStore receipt lifecycle without per-tool Host or MCP changes. Neither local compilation nor this source publication establishes that outcome.
