@@ -40,10 +40,10 @@
   "specificationSources": {
     "org": {
       "repository": "Fountain-Coach/.github",
-      "ref": "87a7174b111092cb0b98a8b0655d7644b3394f7c",
+      "ref": "5385a717abf2a795f041cbb236ad61c0420e27f7",
       "path": "FCIS-STACK.md",
-      "blobSha": "93b4fe95fa63737b8adbba0e6892d0478d01ec2d",
-      "url": "https://github.com/Fountain-Coach/.github/blob/87a7174b111092cb0b98a8b0655d7644b3394f7c/FCIS-STACK.md"
+      "blobSha": "3cf0eed3208768d240807da2b47ce8112c72d23c",
+      "url": "https://github.com/Fountain-Coach/.github/blob/5385a717abf2a795f041cbb236ad61c0420e27f7/FCIS-STACK.md"
     },
     "fcisHTTP": {
       "repository": "Fountain-Coach/.github",
@@ -7091,7 +7091,7 @@
     "immutable": "Source checkout MUST verify exact Git blob SHA for every document before code generation; source revision may differ from composition commit; no branch ref or main may be substituted for required SHA",
     "httpContractVersion": "0.10.13",
     "apiBlobSha": "dda9775c61f0e021c7eefc582240192a082c3f01",
-    "stackBlobSha": "93b4fe95fa63737b8adbba0e6892d0478d01ec2d",
+    "stackBlobSha": "3cf0eed3208768d240807da2b47ce8112c72d23c",
     "frontendPolicy": "Preserve the existing pinned Press frontend as the baseline; owner-selected React Console target uses generated canonical OpenAPI bindings and static assets in the same Go executable. No live replacement until accepted.",
     "derivedProtocolSchemas": "The built-in native Go Store and vault formats are defined in this file and are not historical Swift-compatible by default"
   },
@@ -7247,10 +7247,10 @@
     "principle": "Copy. Discover. Play.",
     "source": {
       "repository": "Fountain-Coach/.github",
-      "ref": "87a7174b111092cb0b98a8b0655d7644b3394f7c",
+      "ref": "5385a717abf2a795f041cbb236ad61c0420e27f7",
       "path": "FCIS-PLATFORM.md",
-      "blobSha": "1615efbf0834841750dff9ff26a324fce33cc328",
-      "url": "https://github.com/Fountain-Coach/.github/blob/87a7174b111092cb0b98a8b0655d7644b3394f7c/FCIS-PLATFORM.md"
+      "blobSha": "53268f711c752e4a4caa1faa7093719dccb03dd9",
+      "url": "https://github.com/Fountain-Coach/.github/blob/5385a717abf2a795f041cbb236ad61c0420e27f7/FCIS-PLATFORM.md"
     },
     "expression": {
       "typedSemanticResults": true,
@@ -7384,10 +7384,21 @@
           ]
         },
         "automaticPathSelection": true,
+        "selectionMode": "adaptive",
+        "instrumentSemanticDegradationPermitted": false,
+        "standardPorts": {
+          "turnUDP": 3478,
+          "turnTLS": 5349,
+          "domainHTTPS": 443
+        },
+        "caddyOwnsEstateDomainHTTPSIngress": true,
+        "turnTLSRequiresTCP443": false,
+        "turnTLSMayDisplaceCaddyIngress": false,
+        "independentConfiguredTLSRelay443Compatible": true,
         "pathPreference": [
           "direct-native-udp",
           "turn-udp",
-          "turn-tls-tcp-443",
+          "turn-tls-tcp",
           "existing-protected-https"
         ],
         "boundedPathChecksAndRecovery": true,
@@ -7402,7 +7413,7 @@
         "peerIdentityBoundToExistingAdmission": true,
         "discoveryOrConnectivityGrantsAuthority": false,
         "protectDatagramControlAndPayload": true,
-        "weakerSecurityFallbackPermitted": false,
+        "weakerSecurityPathPermitted": false,
         "relayEndToEndProtectionInferredFromTLS": false,
         "scopedExpiringRelayCredentialsAndQuotas": true,
         "relayGrantsOrExecutesOperations": false,
@@ -7431,7 +7442,7 @@
             "direct-lan",
             "nat-direct",
             "turn-udp",
-            "turn-tls-tcp-443",
+            "turn-tls-tcp",
             "https-only",
             "network-change"
           ],
