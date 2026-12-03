@@ -413,16 +413,22 @@ Preserve the owned MIDI2/UMP and MIDI-CI contracts. Use MIDI Association Network
 
 Use established, reviewed standards implementations, not newly invented NAT traversal, relay or cryptographic protocols. For distributed datagram connectivity, use [ICE (RFC 8445)](https://www.rfc-editor.org/rfc/rfc8445) with [STUN (RFC 8489)](https://www.rfc-editor.org/rfc/rfc8489) for candidate discovery and connectivity checks, and [TURN (RFC 8656)](https://www.rfc-editor.org/rfc/rfc8656) for relayed datagrams. Exchange peer-bound connectivity information through the existing authenticated FCIS signaling boundary; a candidate address or a successful connectivity check never establishes machine admission.
 
-Automatically prefer a permitted working path:
+**Connectivity is adaptive. Transport is selected according to context. Instrument semantics remain invariant.**
+
+FCIS selects a permitted, available path suited to the environment, instrument and operation. The following are legitimate connectivity paths, not tiers of instrument capability or authority:
 
 1. Direct native UDP, using a verified local path or ICE-selected candidate pair.
-2. TURN relayed UDP datagrams when direct connectivity is unavailable.
-3. TURN relayed datagrams using authenticated TLS over TCP, with a service reachable on permitted port 443, when outbound UDP is unavailable.
-4. The existing protected HTTPS operation carrier when datagram paths are unavailable and the existing contract supports the operation.
+2. TURN relayed UDP datagrams, using standard UDP port 3478 by default.
+3. TURN relayed datagrams using authenticated TLS over TCP, using standard TCP port 5349 by default.
+4. The existing protected HTTPS operation carrier for operations supported by its contract.
 
-These are path preferences, not mandatory serial timeouts; candidate checks, path establishment and recovery are bounded. TURN over TLS/TCP refers to the client-to-relay leg; it does not make the relayed UDP leg TLS-protected. The new internet-facing datagram binding SHALL authenticate and protect the complete peer datagram exchange, including network MIDI control messages, using [DTLS 1.3 (RFC 9147)](https://www.rfc-editor.org/rfc/rfc9147) as its standards target. Verify the peer against admitted identity through the existing trust boundary. Preserve incumbent protected session and effect checks; no weaker cleartext fallback on untrusted networks. Relay and signaling infrastructure may be owner-operated, uses scoped expiring credentials and quotas, and never becomes an operation executor or authorization issuer.
+The numbered order is the incumbent default selection preference, not a hierarchy of semantic quality or mandatory serial timeouts; candidate checks, path establishment and recovery are bounded. The selected path must preserve the operation contract, current authority and evidence. An unsupported operation is visibly unavailable, never silently degraded.
 
-Evaluate [MASQUE CONNECT-UDP (RFC 9298)](https://www.rfc-editor.org/rfc/rfc9298) as a further standards-based datagram carrier through authorized HTTP infrastructure. It is not a mandatory dependency or an implemented capability. Keep protocol/library versions and source-bound interoperability evidence in the owning implementation contract. TLS on port 443 does not guarantee passage through an HTTPS proxy or an intentional deny policy; HTTPS compatibility remains necessary. Do not equate transport encapsulation with MIDI Association interoperability certification.
+**Domain Reasoning ingress:** In the Fountain Coach domain estate, Caddy owns TCP 443 for HTTPS, domain mediation, publication and web access, including the existing protected HTTPS operation carrier. TURN/TLS does not require TCP 443 and SHALL NOT displace or compete with Caddy on that ingress. Use the standard TURN/TLS endpoint on TCP 5349 for this estate. A separately operated, explicitly configured TURN/TLS endpoint on TCP 443 remains compatible where permitted; it is not an installation prerequisite. No additional proxy or Caddy reconfiguration is required by this convention. Standalone FCIS remains independent of Caddy.
+
+TURN over TLS/TCP refers to the client-to-relay leg; it does not make the relayed UDP leg TLS-protected. The new internet-facing datagram binding SHALL authenticate and protect the complete peer datagram exchange, including network MIDI control messages, using [DTLS 1.3 (RFC 9147)](https://www.rfc-editor.org/rfc/rfc9147) as its standards target. Verify the peer against admitted identity through the existing trust boundary. Preserve incumbent protected session and effect checks; no weaker cleartext path on untrusted networks. Relay and signaling infrastructure may be owner-operated, uses scoped expiring credentials and quotas, and never becomes an operation executor or authorization issuer.
+
+Evaluate [MASQUE CONNECT-UDP (RFC 9298)](https://www.rfc-editor.org/rfc/rfc9298) as a further standards-based datagram carrier through authorized HTTP infrastructure. It is not a mandatory dependency or an implemented capability. Keep protocol/library versions and source-bound interoperability evidence in the owning implementation contract. A TLS relay is not HTTPS; neither a port number nor encapsulation guarantees passage through an HTTPS proxy or an intentional deny policy. The existing protected HTTPS path retains its own role. Do not equate transport encapsulation with MIDI Association interoperability certification.
 
 #### Authority and continuity
 
@@ -432,7 +438,7 @@ Reserve the durable operation identity and immutable request fingerprint before 
 
 #### Acceptance
 
-Use the same admitted instrument, operation contract and durable identity across independently witnessed direct LAN, NAT, TURN/UDP, TURN/TLS on permitted TCP 443, HTTPS-only, and network-change cases. Include actual blocked-network refusal, wrong peer/relay identity, expired or revoked authority, lost response after a possible effect, reconnect and original-key recovery. Verify the selected actual path, exact correlated terminal evidence and one durable effect, with no routine owner technical intervention or additional grant. Demonstrate operation under normal platform permissions on supported native clients; keep mandatory actual ChatGPT iPad reference acceptance separate. Report every unavailable path and unverified interoperability boundary explicitly.
+Use the same admitted instrument, operation contract and durable identity across independently witnessed direct LAN, NAT, TURN/UDP, TURN/TLS on standard TCP 5349, HTTPS-only, and network-change cases. Include actual blocked-network refusal, wrong peer/relay identity, expired or revoked authority, lost response after a possible effect, reconnect and original-key recovery. Verify the selected actual path, exact correlated terminal evidence and one durable effect, with no routine owner technical intervention or additional grant. Demonstrate operation under normal platform permissions on supported native clients; keep mandatory actual ChatGPT iPad reference acceptance separate. Report every unavailable path and unverified interoperability boundary explicitly.
 
 The platform source establishes a required target, not a claim that any new carrier, relay or Internet-wide acceptance is deployed. The machine policy is `platformTarget.midi2.connectivity` in [FCIS-SYSTEM.json](FCIS-SYSTEM.json).
 

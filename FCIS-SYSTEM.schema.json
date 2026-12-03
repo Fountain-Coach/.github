@@ -1557,6 +1557,13 @@
                 "convention",
                 "standards",
                 "automaticPathSelection",
+                "selectionMode",
+                "instrumentSemanticDegradationPermitted",
+                "standardPorts",
+                "caddyOwnsEstateDomainHTTPSIngress",
+                "turnTLSRequiresTCP443",
+                "turnTLSMayDisplaceCaddyIngress",
+                "independentConfiguredTLSRelay443Compatible",
                 "pathPreference",
                 "boundedPathChecksAndRecovery",
                 "mandatoryCustomerVPN",
@@ -1570,7 +1577,7 @@
                 "peerIdentityBoundToExistingAdmission",
                 "discoveryOrConnectivityGrantsAuthority",
                 "protectDatagramControlAndPayload",
-                "weakerSecurityFallbackPermitted",
+                "weakerSecurityPathPermitted",
                 "relayEndToEndProtectionInferredFromTLS",
                 "scopedExpiringRelayCredentialsAndQuotas",
                 "relayGrantsOrExecutesOperations",
@@ -1643,12 +1650,44 @@
                   "type": "boolean",
                   "const": true
                 },
+                "selectionMode": {
+                  "type": "string",
+                  "const": "adaptive"
+                },
+                "instrumentSemanticDegradationPermitted": {
+                  "type": "boolean",
+                  "const": false
+                },
+                "standardPorts": {
+                  "type": "object",
+                  "const": {
+                    "turnUDP": 3478,
+                    "turnTLS": 5349,
+                    "domainHTTPS": 443
+                  }
+                },
+                "caddyOwnsEstateDomainHTTPSIngress": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "turnTLSRequiresTCP443": {
+                  "type": "boolean",
+                  "const": false
+                },
+                "turnTLSMayDisplaceCaddyIngress": {
+                  "type": "boolean",
+                  "const": false
+                },
+                "independentConfiguredTLSRelay443Compatible": {
+                  "type": "boolean",
+                  "const": true
+                },
                 "pathPreference": {
                   "type": "array",
                   "const": [
                     "direct-native-udp",
                     "turn-udp",
-                    "turn-tls-tcp-443",
+                    "turn-tls-tcp",
                     "existing-protected-https"
                   ]
                 },
@@ -1700,7 +1739,7 @@
                   "type": "boolean",
                   "const": true
                 },
-                "weakerSecurityFallbackPermitted": {
+                "weakerSecurityPathPermitted": {
                   "type": "boolean",
                   "const": false
                 },
@@ -1797,7 +1836,7 @@
                         "direct-lan",
                         "nat-direct",
                         "turn-udp",
-                        "turn-tls-tcp-443",
+                        "turn-tls-tcp",
                         "https-only",
                         "network-change"
                       ]
