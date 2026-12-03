@@ -1657,7 +1657,8 @@
             "machineReadableFallback",
             "ordinaryOperations",
             "ordinaryOperationsArePlatformReleases",
-            "nativeRepresentation"
+            "nativeRepresentation",
+            "instrument"
           ],
           "properties": {
             "mutableApplicationState": {
@@ -1717,7 +1718,11 @@
                 "arbitraryNativePrivilegeBridge",
                 "additionalIssuerOrRegistry",
                 "protectedNativeAccessRequiresDeclaredInstrumentAndOSPermission",
-                "liveAcceptance"
+                "liveAcceptance",
+                "embodiesCanvasInstrument",
+                "hostProvidesExecutionEnvironment",
+                "nativeFacultiesAreSeparatelyDeclaredAndAuthorizedInstruments",
+                "headlessHostRequiresGraphicalCanvas"
               ],
               "properties": {
                 "status": {
@@ -1811,8 +1816,89 @@
                     "verified-installation-authentication",
                     "authorized-existing-canvas",
                     "relaunch-and-compatible-update-continuity",
-                    "revoked-and-expired-authority-refusal"
+                    "revoked-and-expired-authority-refusal",
+                    "independent-canvas-identity-and-discovery",
+                    "typed-canvas-interaction-and-ensemble-composition",
+                    "independent-FountainStore-effect-readback"
                   ]
+                },
+                "embodiesCanvasInstrument": {
+                  "const": true,
+                  "type": "boolean"
+                },
+                "hostProvidesExecutionEnvironment": {
+                  "const": true,
+                  "type": "boolean"
+                },
+                "nativeFacultiesAreSeparatelyDeclaredAndAuthorizedInstruments": {
+                  "const": true,
+                  "type": "boolean"
+                },
+                "headlessHostRequiresGraphicalCanvas": {
+                  "const": false,
+                  "type": "boolean"
+                }
+              }
+            },
+            "instrument": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "status",
+                "firstClassMIDI2Instrument",
+                "independentPersistentInstanceIdentityRequired",
+                "distinctFromHostInstallationAndSessionIdentity",
+                "versionedContractAndTypedPortsRequired",
+                "ensembleCompositionRequired",
+                "receivesAuthorizedPresentationState",
+                "emitsAttributedTypedInteractionAndObservations",
+                "consequentialEffectsRequireExistingAuthorizationAndStoreEvidence",
+                "presentationGrantsNativeAuthority",
+                "parallelOperationExecutor"
+              ],
+              "properties": {
+                "status": {
+                  "const": "TARGET_NOT_LIVE_ACCEPTED"
+                },
+                "firstClassMIDI2Instrument": {
+                  "const": true,
+                  "type": "boolean"
+                },
+                "independentPersistentInstanceIdentityRequired": {
+                  "const": true,
+                  "type": "boolean"
+                },
+                "distinctFromHostInstallationAndSessionIdentity": {
+                  "const": true,
+                  "type": "boolean"
+                },
+                "versionedContractAndTypedPortsRequired": {
+                  "const": true,
+                  "type": "boolean"
+                },
+                "ensembleCompositionRequired": {
+                  "const": true,
+                  "type": "boolean"
+                },
+                "receivesAuthorizedPresentationState": {
+                  "const": true,
+                  "type": "boolean"
+                },
+                "emitsAttributedTypedInteractionAndObservations": {
+                  "const": true,
+                  "type": "boolean"
+                },
+                "consequentialEffectsRequireExistingAuthorizationAndStoreEvidence": {
+                  "const": true,
+                  "type": "boolean"
+                },
+                "presentationGrantsNativeAuthority": {
+                  "const": false,
+                  "type": "boolean"
+                },
+                "parallelOperationExecutor": {
+                  "const": false,
+                  "type": "boolean"
                 }
               }
             }
