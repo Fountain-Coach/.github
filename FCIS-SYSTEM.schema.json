@@ -1244,7 +1244,8 @@
             "selfDescribing",
             "independentlyVersioned",
             "templateIsInstallable",
-            "cliInstrumentation"
+            "cliInstrumentation",
+            "resourceProvisioning"
           ],
           "properties": {
             "manifestSchema": {
@@ -1398,6 +1399,147 @@
                     "independent-FountainStore-readback",
                     "second-previously-unknown-CLI-without-common-wrapper-or-Host-changes"
                   ]
+                }
+              }
+            },
+            "resourceProvisioning": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "status",
+                "convention",
+                "legacyManifestVersion",
+                "resourceAwareManifestVersion",
+                "requirementsPath",
+                "operationReferencesPath",
+                "mandatoryBudgetsPreserved",
+                "existingPermissionsAndEffectBindingsPreserved",
+                "declarationGrantsAuthority",
+                "availabilityGrantsAuthority",
+                "hostResolvesActualBinding",
+                "bindBeforeDispatch",
+                "currentAuthorityAtProtectedAccessAndEffect",
+                "secretValuesInManifestOrWire",
+                "reuseSecretStoreAndInstrumentGraph",
+                "newRegistryOrProvisioningService",
+                "perInstrumentHostChangesForSupportedContracts",
+                "unsupportedRequirementsUnavailable",
+                "unknownManifestVersionRefused",
+                "legacyAuthorityPreserved",
+                "terminalReleaseAndOriginalKeyRecovery",
+                "evidenceAuthority",
+                "acceptance",
+                "bindingIdentityFields",
+                "bindingContextDigestInOperationIdentity",
+                "instrumentDependenciesUseExistingAuthorizedGraph"
+              ],
+              "properties": {
+                "status": {
+                  "const": "TARGET_NOT_LIVE_ACCEPTED"
+                },
+                "convention": {
+                  "const": "FCIS-PLATFORM.md#24-the-convention-of-resources"
+                },
+                "legacyManifestVersion": {
+                  "const": "1.0.0"
+                },
+                "resourceAwareManifestVersion": {
+                  "const": "1.1.0"
+                },
+                "requirementsPath": {
+                  "const": "resources.requirements"
+                },
+                "operationReferencesPath": {
+                  "const": "operations[].resourceRequirements"
+                },
+                "mandatoryBudgetsPreserved": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "existingPermissionsAndEffectBindingsPreserved": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "declarationGrantsAuthority": {
+                  "type": "boolean",
+                  "const": false
+                },
+                "availabilityGrantsAuthority": {
+                  "type": "boolean",
+                  "const": false
+                },
+                "hostResolvesActualBinding": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "bindBeforeDispatch": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "currentAuthorityAtProtectedAccessAndEffect": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "secretValuesInManifestOrWire": {
+                  "type": "boolean",
+                  "const": false
+                },
+                "reuseSecretStoreAndInstrumentGraph": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "newRegistryOrProvisioningService": {
+                  "type": "boolean",
+                  "const": false
+                },
+                "perInstrumentHostChangesForSupportedContracts": {
+                  "type": "boolean",
+                  "const": false
+                },
+                "unsupportedRequirementsUnavailable": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "unknownManifestVersionRefused": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "legacyAuthorityPreserved": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "terminalReleaseAndOriginalKeyRecovery": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "evidenceAuthority": {
+                  "const": "FountainStore"
+                },
+                "acceptance": {
+                  "const": [
+                    "two-independent-consumers-of-existing-resource-contract",
+                    "absent-incompatible-ambiguous-denied-binding-refusal",
+                    "exact-binding-and-current-authority",
+                    "cancellation-release-and-non-disclosure",
+                    "original-key-recovery-with-one-effect"
+                  ]
+                },
+                "bindingIdentityFields": {
+                  "const": [
+                    "requirementID",
+                    "actualResourceIdentity",
+                    "interfaceContract",
+                    "interfaceVersion",
+                    "allowedAccess",
+                    "applicableDestination",
+                    "effectiveResourceEffectCostCeilings"
+                  ]
+                },
+                "bindingContextDigestInOperationIdentity": {
+                  "const": true
+                },
+                "instrumentDependenciesUseExistingAuthorizedGraph": {
+                  "const": true
                 }
               }
             }

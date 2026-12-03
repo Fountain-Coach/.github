@@ -612,6 +612,85 @@ class FCISWholeSystemContractTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 verifier.check_platform_manifest(invalid, schema)
 
+    def test_resource_provisioning_contract_and_legacy_compatibility(self):
+        verifier, doc, _ = self._atomic_fixture()
+        system_schema = verifier.load(ROOT / "FCIS-SYSTEM.schema.json")
+        verifier.schema_validate(doc, system_schema, system_schema)
+        verifier.check_platform_target(doc)
+        for key in ("declarationGrantsAuthority", "availabilityGrantsAuthority",
+                    "newRegistryOrProvisioningService",
+                    "secretValuesInManifestOrWire",
+                    "perInstrumentHostChangesForSupportedContracts"):
+            bad = copy.deepcopy(doc)
+            bad["platformTarget"]["instrument"]["resourceProvisioning"][key] = True
+            with self.assertRaises(ValueError):
+                verifier.schema_validate(bad, system_schema, system_schema)
+        for key in ("legacyAuthorityPreserved", "unknownManifestVersionRefused",
+                    "hostResolvesActualBinding", "bindBeforeDispatch",
+                    "currentAuthorityAtProtectedAccessAndEffect"):
+            bad = copy.deepcopy(doc)
+            bad["platformTarget"]["instrument"]["resourceProvisioning"][key] = False
+            with self.assertRaises(ValueError):
+                verifier.schema_validate(bad, system_schema, system_schema)
+        self.assertIn("### 24. The Convention of Resources", (ROOT / "FCIS-PLATFORM.md").read_text())
+        for path in ("AGENTS.md", "FCIS-STACK.md"):
+            self.assertIn("platformTarget.instrument.resourceProvisioning", (ROOT / path).read_text())
+
+        schema = verifier.load(ROOT / "FCIS-INSTRUMENT.schema.json")
+        legacy = verifier.load(ROOT / "FCIS-INSTRUMENT.template.json")
+        verifier.check_platform_manifest(legacy, schema)
+        empty = copy.deepcopy(legacy)
+        empty["schemaVersion"] = "1.1.0"
+        empty["resources"]["requirements"] = []
+        empty["operations"][0]["resourceRequirements"] = []
+        verifier.check_platform_manifest(empty, schema)
+        for kind, access in (("compute", "use"), ("instrument", "invoke")):
+            composed = copy.deepcopy(empty)
+            composed["resources"]["requirements"] = [
+                {"id": "faculty", "kind": kind, "contract": "example.faculty",
+                 "version": "1.0.0", "access": access}]
+            composed["operations"][0]["resourceRequirements"] = ["faculty"]
+            verifier.check_platform_manifest(composed, schema)
+        candidate = copy.deepcopy(empty)
+        requirements = [
+            {"id":"workspace","kind":"data","contract":"example.workspace","version":"1.0.0","access":"read"},
+            {"id":"peer","kind":"network","contract":"example.peer","version":"1.0.0","access":"use"},
+            {"id":"account","kind":"credential","contract":"example.account","version":"1.0.0","access":"use"},
+            {"id":"native-cli","kind":"native","contract":"example.cli","version":"1.0.0","access":"invoke"},
+        ]
+        candidate["resources"]["requirements"] = requirements
+        op = candidate["operations"][0]
+        op["resourceRequirements"] = [r["id"] for r in requirements]
+        op["effect"] = {"kind":"mediated-effect","resource":"declared-mediated-resource",
+                        "mediatedOperation":op["id"],"resourceBinding":"example-bound-context"}
+        op["stateMode"] = "none"
+        candidate["permissions"]["dataAccess"] = ["example-bound-context"]
+        candidate["permissions"]["networkDestinations"] = ["example.peer"]
+        verifier.check_platform_manifest(candidate, schema)
+        for edit in (
+            lambda x:x.update(schemaVersion="1.0.0"),
+            lambda x:x.update(schemaVersion="2.0.0"),
+            lambda x:x["resources"].pop("requirements"),
+            lambda x:x["operations"][0].pop("resourceRequirements"),
+            lambda x:x["resources"]["requirements"].append(dict(x["resources"]["requirements"][0],access="write")),
+            lambda x:x["operations"][0]["resourceRequirements"].append("missing"),
+            lambda x:x["operations"][0]["resourceRequirements"].append("workspace"),
+            lambda x:x["operations"][0]["resourceRequirements"].remove("account"),
+            lambda x:x["resources"]["requirements"][0].update(kind="unknown"),
+            lambda x:x["resources"]["requirements"][0].update(version="latest"),
+            lambda x:x["resources"]["requirements"][0].update(path="/private"),
+            lambda x:x["resources"]["requirements"][2].update(secret="not-allowed"),
+            lambda x:x["resources"]["requirements"][0].update(access="admin"),
+            lambda x:x["permissions"].update(dataAccess=[]),
+            lambda x:x["permissions"].update(networkDestinations=[]),
+            lambda x:x["operations"][0].update(requiredScopes=[]),
+            lambda x:x["operations"][0].update(effect={"kind":"none","resource":"none"}),
+        ):
+            bad = copy.deepcopy(candidate)
+            edit(bad)
+            with self.assertRaises(ValueError):
+                verifier.check_platform_manifest(bad, schema)
+
     def test_dynamic_instrument_wire_contract(self):
         verifier, doc, _ = self._atomic_fixture()
         verifier.check_platform_protocol(doc)

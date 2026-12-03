@@ -40,10 +40,10 @@
   "specificationSources": {
     "org": {
       "repository": "Fountain-Coach/.github",
-      "ref": "5385a717abf2a795f041cbb236ad61c0420e27f7",
+      "ref": "301a36ddeb8b04e32b49e80a4dfe26e0b03e4970",
       "path": "FCIS-STACK.md",
-      "blobSha": "3cf0eed3208768d240807da2b47ce8112c72d23c",
-      "url": "https://github.com/Fountain-Coach/.github/blob/5385a717abf2a795f041cbb236ad61c0420e27f7/FCIS-STACK.md"
+      "blobSha": "6cfed827a66e7110ea253b047131a7a8a4ddad91",
+      "url": "https://github.com/Fountain-Coach/.github/blob/301a36ddeb8b04e32b49e80a4dfe26e0b03e4970/FCIS-STACK.md"
     },
     "fcisHTTP": {
       "repository": "Fountain-Coach/.github",
@@ -7091,7 +7091,7 @@
     "immutable": "Source checkout MUST verify exact Git blob SHA for every document before code generation; source revision may differ from composition commit; no branch ref or main may be substituted for required SHA",
     "httpContractVersion": "0.10.14",
     "apiBlobSha": "61f116a04e73c2936799c4f7972c6b9120495b8c",
-    "stackBlobSha": "3cf0eed3208768d240807da2b47ce8112c72d23c",
+    "stackBlobSha": "6cfed827a66e7110ea253b047131a7a8a4ddad91",
     "frontendPolicy": "Preserve the existing pinned Press frontend as the baseline; owner-selected React Console target uses generated canonical OpenAPI bindings and static assets in the same Go executable. No live replacement until accepted.",
     "derivedProtocolSchemas": "The built-in native Go Store and vault formats are defined in this file and are not historical Swift-compatible by default"
   },
@@ -7247,10 +7247,10 @@
     "principle": "Copy. Discover. Play.",
     "source": {
       "repository": "Fountain-Coach/.github",
-      "ref": "5385a717abf2a795f041cbb236ad61c0420e27f7",
+      "ref": "301a36ddeb8b04e32b49e80a4dfe26e0b03e4970",
       "path": "FCIS-PLATFORM.md",
-      "blobSha": "53268f711c752e4a4caa1faa7093719dccb03dd9",
-      "url": "https://github.com/Fountain-Coach/.github/blob/5385a717abf2a795f041cbb236ad61c0420e27f7/FCIS-PLATFORM.md"
+      "blobSha": "ba2b8f313d3aa6d38f2fdc330f276f76466017f5",
+      "url": "https://github.com/Fountain-Coach/.github/blob/301a36ddeb8b04e32b49e80a4dfe26e0b03e4970/FCIS-PLATFORM.md"
     },
     "expression": {
       "typedSemanticResults": true,
@@ -7323,6 +7323,48 @@
           "independent-FountainStore-readback",
           "second-previously-unknown-CLI-without-common-wrapper-or-Host-changes"
         ]
+      },
+      "resourceProvisioning": {
+        "status": "TARGET_NOT_LIVE_ACCEPTED",
+        "convention": "FCIS-PLATFORM.md#24-the-convention-of-resources",
+        "legacyManifestVersion": "1.0.0",
+        "resourceAwareManifestVersion": "1.1.0",
+        "requirementsPath": "resources.requirements",
+        "operationReferencesPath": "operations[].resourceRequirements",
+        "mandatoryBudgetsPreserved": true,
+        "existingPermissionsAndEffectBindingsPreserved": true,
+        "declarationGrantsAuthority": false,
+        "availabilityGrantsAuthority": false,
+        "hostResolvesActualBinding": true,
+        "bindBeforeDispatch": true,
+        "currentAuthorityAtProtectedAccessAndEffect": true,
+        "secretValuesInManifestOrWire": false,
+        "reuseSecretStoreAndInstrumentGraph": true,
+        "newRegistryOrProvisioningService": false,
+        "perInstrumentHostChangesForSupportedContracts": false,
+        "unsupportedRequirementsUnavailable": true,
+        "unknownManifestVersionRefused": true,
+        "legacyAuthorityPreserved": true,
+        "terminalReleaseAndOriginalKeyRecovery": true,
+        "evidenceAuthority": "FountainStore",
+        "acceptance": [
+          "two-independent-consumers-of-existing-resource-contract",
+          "absent-incompatible-ambiguous-denied-binding-refusal",
+          "exact-binding-and-current-authority",
+          "cancellation-release-and-non-disclosure",
+          "original-key-recovery-with-one-effect"
+        ],
+        "bindingIdentityFields": [
+          "requirementID",
+          "actualResourceIdentity",
+          "interfaceContract",
+          "interfaceVersion",
+          "allowedAccess",
+          "applicableDestination",
+          "effectiveResourceEffectCostCeilings"
+        ],
+        "bindingContextDigestInOperationIdentity": true,
+        "instrumentDependenciesUseExistingAuthorizedGraph": true
       }
     },
     "installation": {
