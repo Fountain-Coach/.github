@@ -9,6 +9,12 @@
 
 **Implementation sequence and DoD:** (1) pin §23 and closed machine policy, source links and agent guidance; validate schema, negative fixtures and canonical source readback. (2) reuse the current admitted transport and signaling boundary; qualify established ICE/STUN/TURN and authenticated datagram libraries, preserve native UDP and existing HTTPS. (3) independently witness the same typed operation between physical peers under direct LAN, NAT, UDP relay, permitted TLS/TCP 443 relay, HTTPS-only and network-change conditions. (4) prove denied/revoked access, blocked networks, wrong peer/relay identity, interruption after possible effect, original-key recovery and one durable effect. (5) qualify actual platform clients and production integration without owner technical configuration. Record the observed path, operation/receipt identity and limitations privately. No source publication alone establishes runtime completion.
 
+**Caller continuity refinement:** Keep the existing Describe endpoint and success-only result. A caller-retained access UUID and explicit execute/status action preserve operation identity before transmission. A keyed execute reserves once; status reconciles only the original reservation under current authority. No new route, grant, or Store.
+- Chapters read: 07 finite work; 08 independent evidence; 141 admitted peer identity; 142 authority distinct from identity; 150 multiple governed transports; Platform section 23.
+- Forbid: repeat execution on ambiguous outcome; credentials in operation keys; changes to unrelated API or private source publication.
+- Conflicts: no new endpoint is needed; incumbent unkeyed calls remain compatible.
+- Excluded: production and physical network acceptance; private implementation stays in its own worktree.
+
 ## FCIS-CLI-INSTRUMENTATION-22
 
 **Owner outcome (2 December 2026):** Pin and publish the Convention of CLI Instrumentation as a specialization of the universal FCIS-KIT instrument template. Complete native interface representation, not a curated subset; authorization remains independently resource- and effect-scoped. The first Git reference and a second independent CLI must demonstrate the existing install, MIDI2 discovery, invocation and FountainStore receipt lifecycle without per-tool Host or MCP changes. Neither local compilation nor this source publication establishes that outcome.
