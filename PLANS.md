@@ -14,6 +14,17 @@
 
 ## FCIS-NATIVE-REPRESENTATION-21
 
+### Canvas as a first-class MIDI2 instrument (owner decision, 3 December 2026)
+
+Make explicit the inherent instrument identity of the Canvas in Platform sections 7 and 21. Each Canvas instance is independently addressable and participates in the ensemble through the existing typed MIDI2 contract. Native applications embody the Canvas; the Host owns the execution environment and mediates separately declared native faculties, including SSH. Headless Hosts do not require a graphical Canvas.
+
+- Chapters read: retain the bounded reading record below for 07 (finite work), 08 (independent evidence), 97 (credential custody), 142 (authentication distinct from authorization), and 152 (Host capability ownership); apply Platform sections 7, 17, 20, 21 and 22.
+- Forbid: treating presentation as a privilege bridge, inventing a second registry or transport, conflating Canvas identity with Host or installation identity, transferring credentials, or inferring native capabilities from app presence.
+- Conflicts: no change of existing operational controls. The normative instrument role is explicit; actual native instance discovery, interaction and composition remain to be verified.
+- Excluded: new wire operations, app implementation, Linux GUI requirement, SSH credential delegation, release/deployment, tenant evidence and physical-device acceptance.
+- DoD: normative prose and closed machine-readable policy agree, source pins and agent guidance match, negative structural tests reject loss of Canvas identity/composability or implied authority, and canonical Git readback confirms the amendment.
+
+
 ### Native branding reference (2 December 2026)
 
 Owner requests the application icon assets, conformance checks and quick rebranding procedure in the organization root. Publish a self-contained, sanitized branding reference under `branding/apple/`: projection of the already-public Fountain Coach logo, exact tested macOS/iPadOS icon catalogs, source-owned generation and verification utility, and source CI fixtures. Native app code, installation/session identity, signing material, private evidence and device details remain in their owning private custody. No runtime, platform authority, Skill checksum or OpenAPI change.
