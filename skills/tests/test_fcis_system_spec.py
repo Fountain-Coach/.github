@@ -493,6 +493,52 @@ class FCISWholeSystemContractTests(unittest.TestCase):
         self.assertIn("platformTarget.instrument.cliInstrumentation", (ROOT / "AGENTS.md").read_text())
         self.assertIn("### 22. The Convention of CLI Instrumentation", (ROOT / "FCIS-PLATFORM.md").read_text())
 
+    def test_connectivity_contract_is_closed_and_preserves_authority(self):
+        verifier, doc, _ = self._atomic_fixture()
+        schema = verifier.load(ROOT / "FCIS-SYSTEM.schema.json")
+        verifier.schema_validate(doc, schema, schema)
+        verifier.check_platform_target(doc)
+        path = doc["platformTarget"]["midi2"]["connectivity"]
+        for key, value in path.items():
+            candidate = copy.deepcopy(doc)
+            policy = candidate["platformTarget"]["midi2"]["connectivity"]
+            policy.pop(key)
+            with self.assertRaises(ValueError):
+                verifier.schema_validate(candidate, schema, schema)
+            if isinstance(value, bool):
+                candidate = copy.deepcopy(doc)
+                candidate["platformTarget"]["midi2"]["connectivity"][key] = not value
+                with self.assertRaises(ValueError):
+                    verifier.schema_validate(candidate, schema, schema)
+        for key in ("standards", "acceptance"):
+            for field, value in path[key].items():
+                candidate = copy.deepcopy(doc)
+                policy = candidate["platformTarget"]["midi2"]["connectivity"][key]
+                policy.pop(field)
+                with self.assertRaises(ValueError):
+                    verifier.schema_validate(candidate, schema, schema)
+                candidate = copy.deepcopy(doc)
+                policy = candidate["platformTarget"]["midi2"]["connectivity"][key]
+                policy[field] = (not value if isinstance(value, bool) else
+                                 value + 1 if isinstance(value, int) else
+                                 value[:-1] if isinstance(value, list) else "unverified")
+                with self.assertRaises(ValueError):
+                    verifier.schema_validate(candidate, schema, schema)
+        for key, value in (("pathPreference", list(reversed(path["pathPreference"]))),
+                           ("preservedAcrossPathChange", path["preservedAcrossPathChange"][:-1]),
+                           ("status", "LIVE_ACCEPTED"), ("extraProtocol", "unreviewed")):
+            candidate = copy.deepcopy(doc)
+            candidate["platformTarget"]["midi2"]["connectivity"][key] = value
+            with self.assertRaises(ValueError):
+                verifier.schema_validate(candidate, schema, schema)
+        candidate = copy.deepcopy(doc)
+        candidate["platformTarget"]["midi2"].pop("connectivity")
+        with self.assertRaises(ValueError):
+            verifier.schema_validate(candidate, schema, schema)
+        self.assertIn("### 23. The Convention of Connectivity", (ROOT / "FCIS-PLATFORM.md").read_text())
+        for path in ("AGENTS.md", "FCIS-STACK.md"):
+            self.assertIn("platformTarget.midi2.connectivity", (ROOT / path).read_text())
+
     def test_instrument_manifest_template_and_negative_cases(self):
         verifier, _, _ = self._atomic_fixture()
         schema = verifier.load(ROOT / "FCIS-INSTRUMENT.schema.json")

@@ -1520,7 +1520,8 @@
             "descriptions",
             "distinguishFCISExtensionsFromNormativeMIDI",
             "hardwareRequired",
-            "providerRequired"
+            "providerRequired",
+            "connectivity"
           ],
           "properties": {
             "nativeTransport": {
@@ -1547,6 +1548,299 @@
             "providerRequired": {
               "const": false,
               "type": "boolean"
+            },
+            "connectivity": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "status",
+                "convention",
+                "standards",
+                "automaticPathSelection",
+                "pathPreference",
+                "boundedPathChecksAndRecovery",
+                "mandatoryCustomerVPN",
+                "mandatoryCustomerInboundPort",
+                "mandatoryCustomerFirewallOrRouterChanges",
+                "mandatoryStaticIP",
+                "mandatoryPrivilegedNetworking",
+                "mandatoryCommercialConnectivityProvider",
+                "standaloneLocalOperationWithoutConnectivityServices",
+                "existingAuthenticatedSignaling",
+                "peerIdentityBoundToExistingAdmission",
+                "discoveryOrConnectivityGrantsAuthority",
+                "protectDatagramControlAndPayload",
+                "weakerSecurityFallbackPermitted",
+                "relayEndToEndProtectionInferredFromTLS",
+                "scopedExpiringRelayCredentialsAndQuotas",
+                "relayGrantsOrExecutesOperations",
+                "respectIntentionalNetworkRestrictions",
+                "allNetworkConfigurationsGuaranteed",
+                "unavailablePathReported",
+                "preservedAcrossPathChange",
+                "revalidateAuthorityBeforeDispatchEffectAndEvidence",
+                "renewWithinValidStandingTrust",
+                "reserveBeforeDispatch",
+                "recoverOriginalRequestKeyAndFingerprint",
+                "redispatchUncertainEffects",
+                "destinationOwnsTerminalEvidence",
+                "retainIncumbentUntilProven",
+                "newIssuerExecutorRegistryStoreOrPerInstrumentTransport",
+                "newMCPRegistration",
+                "useReviewedStandardsImplementations",
+                "acceptance"
+              ],
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "const": "TARGET_NOT_LIVE_ACCEPTED"
+                },
+                "convention": {
+                  "type": "string",
+                  "const": "FCIS-PLATFORM.md#23-the-convention-of-connectivity"
+                },
+                "standards": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "nativeDatagram",
+                    "candidateSelection",
+                    "candidateDiscoveryAndChecks",
+                    "relay",
+                    "internetPeerDatagramProtection",
+                    "evaluationOnly"
+                  ],
+                  "properties": {
+                    "nativeDatagram": {
+                      "type": "string",
+                      "const": "M2-124-UM v1.0.1"
+                    },
+                    "candidateSelection": {
+                      "type": "string",
+                      "const": "RFC 8445"
+                    },
+                    "candidateDiscoveryAndChecks": {
+                      "type": "string",
+                      "const": "RFC 8489"
+                    },
+                    "relay": {
+                      "type": "string",
+                      "const": "RFC 8656"
+                    },
+                    "internetPeerDatagramProtection": {
+                      "type": "string",
+                      "const": "RFC 9147"
+                    },
+                    "evaluationOnly": {
+                      "type": "array",
+                      "const": [
+                        "RFC 9298"
+                      ]
+                    }
+                  }
+                },
+                "automaticPathSelection": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "pathPreference": {
+                  "type": "array",
+                  "const": [
+                    "direct-native-udp",
+                    "turn-udp",
+                    "turn-tls-tcp-443",
+                    "existing-protected-https"
+                  ]
+                },
+                "boundedPathChecksAndRecovery": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "mandatoryCustomerVPN": {
+                  "type": "boolean",
+                  "const": false
+                },
+                "mandatoryCustomerInboundPort": {
+                  "type": "boolean",
+                  "const": false
+                },
+                "mandatoryCustomerFirewallOrRouterChanges": {
+                  "type": "boolean",
+                  "const": false
+                },
+                "mandatoryStaticIP": {
+                  "type": "boolean",
+                  "const": false
+                },
+                "mandatoryPrivilegedNetworking": {
+                  "type": "boolean",
+                  "const": false
+                },
+                "mandatoryCommercialConnectivityProvider": {
+                  "type": "boolean",
+                  "const": false
+                },
+                "standaloneLocalOperationWithoutConnectivityServices": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "existingAuthenticatedSignaling": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "peerIdentityBoundToExistingAdmission": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "discoveryOrConnectivityGrantsAuthority": {
+                  "type": "boolean",
+                  "const": false
+                },
+                "protectDatagramControlAndPayload": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "weakerSecurityFallbackPermitted": {
+                  "type": "boolean",
+                  "const": false
+                },
+                "relayEndToEndProtectionInferredFromTLS": {
+                  "type": "boolean",
+                  "const": false
+                },
+                "scopedExpiringRelayCredentialsAndQuotas": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "relayGrantsOrExecutesOperations": {
+                  "type": "boolean",
+                  "const": false
+                },
+                "respectIntentionalNetworkRestrictions": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "allNetworkConfigurationsGuaranteed": {
+                  "type": "boolean",
+                  "const": false
+                },
+                "unavailablePathReported": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "preservedAcrossPathChange": {
+                  "type": "array",
+                  "const": [
+                    "instrumentIdentity",
+                    "declaredCapabilities",
+                    "standingOwnerAuthorization",
+                    "durableOperationIdentity",
+                    "FountainStoreCustody"
+                  ]
+                },
+                "revalidateAuthorityBeforeDispatchEffectAndEvidence": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "renewWithinValidStandingTrust": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "reserveBeforeDispatch": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "recoverOriginalRequestKeyAndFingerprint": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "redispatchUncertainEffects": {
+                  "type": "boolean",
+                  "const": false
+                },
+                "destinationOwnsTerminalEvidence": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "retainIncumbentUntilProven": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "newIssuerExecutorRegistryStoreOrPerInstrumentTransport": {
+                  "type": "boolean",
+                  "const": false
+                },
+                "newMCPRegistration": {
+                  "type": "boolean",
+                  "const": false
+                },
+                "useReviewedStandardsImplementations": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "acceptance": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "pathCases",
+                    "negativeCases",
+                    "requiredEvidence",
+                    "routineOwnerTechnicalInterventions",
+                    "additionalGrantsForPathChange",
+                    "retainSeparatePhysicalIPadReference",
+                    "status"
+                  ],
+                  "properties": {
+                    "pathCases": {
+                      "type": "array",
+                      "const": [
+                        "direct-lan",
+                        "nat-direct",
+                        "turn-udp",
+                        "turn-tls-tcp-443",
+                        "https-only",
+                        "network-change"
+                      ]
+                    },
+                    "negativeCases": {
+                      "type": "array",
+                      "const": [
+                        "all-paths-blocked",
+                        "wrong-peer-or-relay-identity",
+                        "expired-or-revoked-authority",
+                        "lost-response-after-possible-effect"
+                      ]
+                    },
+                    "requiredEvidence": {
+                      "type": "array",
+                      "const": [
+                        "actual-selected-path",
+                        "same-instrument-and-operation",
+                        "independent-FountainStore-terminal-readback",
+                        "original-key-recovery",
+                        "one-durable-effect",
+                        "normal-native-client-permissions"
+                      ]
+                    },
+                    "routineOwnerTechnicalInterventions": {
+                      "type": "integer",
+                      "const": 0
+                    },
+                    "additionalGrantsForPathChange": {
+                      "type": "integer",
+                      "const": 0
+                    },
+                    "retainSeparatePhysicalIPadReference": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "status": {
+                      "type": "string",
+                      "const": "NOT_LIVE_ACCEPTED"
+                    }
+                  }
+                }
+              }
             }
           }
         },
