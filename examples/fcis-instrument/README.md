@@ -27,3 +27,30 @@ After the one-time universal bridge and standing-authority setup, the implementi
 No owner shell command, token copying, separate app registration, per-package approval, rebuild, restart, plugin refresh or repetitive test-harness interaction is permitted during the live case. No browser, desktop or synthetic host substitutes for the native iPad proof. The actual embedded UI, loader, standing authorization and live Store integration must still be implemented and witnessed.
 
 The fixture also builds a separate receiver using build.py --receiver with a distinct instrument ID and operation schema, and passes the sender's typed prepared event over actual UMP to it. This is a fixture-controlled handoff, not a live graph or Store receipt. The refined live journey installs that second independent instrument with a compatible typed input, wires the declared edge, witnesses a child effect without model mediation, and loses the first invocation response intentionally to prove durable request recovery. Use the existing trusted Build/signing custody and exact independent evidence to sign the package without another owner approval. That pipeline, the standards binding, graph routing, live surface mount and native Store transaction remain implementation targets. Measure the 5-second activation and 1-second discovery/reference-effect bounds on three automated trials; the real native iPad proof is still required. The fixture never establishes these runtime claims.
+
+### Resource-aware authoring (manifest 1.1.0)
+
+The runnable reference deliberately remains a 1.0.0 manifest. To author a
+1.1.0 package, retain all existing fields and budgets, set
+`schemaVersion` to `1.1.0`, add `resources.requirements`, and add
+`resourceRequirements` to every operation. Use empty arrays if there are no
+additional requirements. An illustrative audio-input requirement (a declaration,
+not an assertion that the contract is installed):
+
+```json
+{
+  "id": "audio-input",
+  "kind": "device",
+  "contract": "example.audio.capture",
+  "version": "1.0.0",
+  "access": "read"
+}
+```
+
+The operation lists `"resourceRequirements": ["audio-input"]`. The real
+provider must own and implement that exact interface. A protected device or
+external effect retains its existing mediated resource binding, permission
+and current authorization. No path, token or account secret belongs in this
+declaration. Do not copy a resource-aware package to an older Host expecting it
+to work; enforce the new contract first. See Platform §24 for resolution,
+lifetime and evidence requirements.

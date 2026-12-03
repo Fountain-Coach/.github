@@ -39,6 +39,17 @@
 
 **Acceptance:** exact approved section 22, machine-readable target and schema, agent instruction pointer, whole-system source validator and regression tests, protected Git publication and exact main readback. The implementation and real FCIS acceptance remain open independently.
 
+### Resource declaration and provisioning completion (3 December 2026)
+
+Owner requests completion of the existing universal resource contract, not another runtime or SSH-specific facility. The current manifest already declares execution budgets, native compatibility, scopes, data and network destinations, cost, persistence, ports and an opaque mediated resource binding. It cannot describe typed additional requirements or associate multiple such requirements with an operation. Retain the existing bindings and permissions; describe required contracts and access independently of private Host selection. Existing 1.0.0 packages remain valid; resource-aware packages use 1.1.0 and are refused by an older closed-schema Host, never silently accepted without enforcement.
+
+- Chapters read: 07 finite source scope and incumbent preservation; 08 artifact-backed evidence; 91 one capability plane; 93 scenario-first governed promotion; 152 Host owns local faculties. Apply Platform §§2, 5, 10, 15, 16, 22, 23 and existing Goal Fidelity/publication policy.
+- Forbid: per-instrument Host dispatch, another registry, transport, executor, credential service, grant or resource authority; manifest-supplied secrets or concrete machine selectors; hidden external effects and implicit authority.
+- Conflicts: none. Existing signed packages and operational controls remain unchanged; new resource-aware packages require a compatible enforcing Host.
+- Excluded: private implementation, SSH candidate, new MIDI2 wire identities or HTTP methods, runtime deployment, live acceptance, and private tenant evidence.
+
+Acceptance: validate legacy and resource-aware manifests through the existing canonical verifier; reject duplicate identities, missing or unused operation references, version mismatch, implicit external-effect bindings, and unknown fields. Bind the human and machine contracts to the same source; run full source CI. Existing installed packages remain untouched. Host integration, independent resource lifecycle evidence and live acceptance are separate implementation claims.
+
 ## FCIS-NATIVE-REPRESENTATION-21
 
 ### Canvas as a first-class MIDI2 instrument (owner decision, 3 December 2026)
