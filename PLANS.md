@@ -50,6 +50,8 @@ Owner requests completion of the existing universal resource contract, not anoth
 
 Acceptance: validate legacy and resource-aware manifests through the existing canonical verifier; reject duplicate identities, missing or unused operation references, version mismatch, implicit external-effect bindings, and unknown fields. Bind the human and machine contracts to the same source; run full source CI. Existing installed packages remain untouched. Host integration, independent resource lifecycle evidence and live acceptance are separate implementation claims.
 
+Source result: the existing whole-system validator passed (78 HTTP operations, 468 baseline requirements, 19 pinned sources), the new resource-contract positive/negative regression passed, and all 294 source tests passed. The runnable 1.0.0 reference template is intentionally unchanged. The source candidate is retained in Git; public promotion, Host enforcement and live operation have not occurred. Next implementation must consume the exact versioned contract and reuse the existing Host binding, policy, custody and graph; do not merge the SSH-specialized candidate as the general solution.
+
 ## FCIS-NATIVE-REPRESENTATION-21
 
 ### Canvas as a first-class MIDI2 instrument (owner decision, 3 December 2026)

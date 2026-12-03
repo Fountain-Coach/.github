@@ -919,6 +919,32 @@ def check_platform_manifest(manifest: dict, schema: dict) -> None:
         if not set(operation["requiredScopes"]).issubset(manifest["permissions"]["scopes"]):
             reject("platform manifest undeclared operation scope")
         references.extend(operation[k] for k in ("inputSchema", "outputSchema", "eventSchema") if k in operation)
+    if manifest["schemaVersion"] == "1.1.0":
+        requirements = manifest["resources"]["requirements"]
+        by_id = {r["id"]: r for r in requirements}
+        if len(by_id) != len(requirements):
+            reject("platform manifest duplicate resource requirement identity")
+        used = set()
+        for operation in manifest["operations"]:
+            refs = set(operation["resourceRequirements"])
+            if not refs.issubset(by_id):
+                reject("platform manifest unresolved resource requirement")
+            used.update(refs)
+            # Additional protected resources cannot substitute for the existing
+            # mediated effect and declared permissions boundary.
+            protected = [by_id[r] for r in refs
+                         if by_id[r]["kind"] in {"data", "network", "credential", "device", "service"}]
+            if protected:
+                effect = operation["effect"]
+                if (effect["kind"] != "mediated-effect"
+                        or effect["resource"] != "declared-mediated-resource"
+                        or effect.get("resourceBinding") not in manifest["permissions"]["dataAccess"]
+                        or not operation["requiredScopes"]):
+                    reject("platform manifest protected requirement without declared mediated authority")
+            if any(r["kind"] in {"network", "service"} for r in protected) and not manifest["permissions"]["networkDestinations"]:
+                reject("platform manifest external resource without destination declaration")
+        if used != set(by_id):
+            reject("platform manifest unused resource requirement")
     ports = set()
     for port in manifest["ports"]:
         if port["id"] in ports:
