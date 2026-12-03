@@ -40,10 +40,10 @@
   "specificationSources": {
     "org": {
       "repository": "Fountain-Coach/.github",
-      "ref": "a0300f2a6f73ba66154d286e65edf0d14ad3168b",
+      "ref": "87a7174b111092cb0b98a8b0655d7644b3394f7c",
       "path": "FCIS-STACK.md",
-      "blobSha": "e8b05ddd521a20bbdc489d233244e1c47aee79de",
-      "url": "https://github.com/Fountain-Coach/.github/blob/a0300f2a6f73ba66154d286e65edf0d14ad3168b/FCIS-STACK.md"
+      "blobSha": "93b4fe95fa63737b8adbba0e6892d0478d01ec2d",
+      "url": "https://github.com/Fountain-Coach/.github/blob/87a7174b111092cb0b98a8b0655d7644b3394f7c/FCIS-STACK.md"
     },
     "fcisHTTP": {
       "repository": "Fountain-Coach/.github",
@@ -7091,7 +7091,7 @@
     "immutable": "Source checkout MUST verify exact Git blob SHA for every document before code generation; source revision may differ from composition commit; no branch ref or main may be substituted for required SHA",
     "httpContractVersion": "0.10.13",
     "apiBlobSha": "dda9775c61f0e021c7eefc582240192a082c3f01",
-    "stackBlobSha": "e8b05ddd521a20bbdc489d233244e1c47aee79de",
+    "stackBlobSha": "93b4fe95fa63737b8adbba0e6892d0478d01ec2d",
     "frontendPolicy": "Preserve the existing pinned Press frontend as the baseline; owner-selected React Console target uses generated canonical OpenAPI bindings and static assets in the same Go executable. No live replacement until accepted.",
     "derivedProtocolSchemas": "The built-in native Go Store and vault formats are defined in this file and are not historical Swift-compatible by default"
   },
@@ -7247,10 +7247,10 @@
     "principle": "Copy. Discover. Play.",
     "source": {
       "repository": "Fountain-Coach/.github",
-      "ref": "a0300f2a6f73ba66154d286e65edf0d14ad3168b",
+      "ref": "87a7174b111092cb0b98a8b0655d7644b3394f7c",
       "path": "FCIS-PLATFORM.md",
-      "blobSha": "cda83b090d21610514cb5ecb6cb9f8ed95e2e721",
-      "url": "https://github.com/Fountain-Coach/.github/blob/a0300f2a6f73ba66154d286e65edf0d14ad3168b/FCIS-PLATFORM.md"
+      "blobSha": "1615efbf0834841750dff9ff26a324fce33cc328",
+      "url": "https://github.com/Fountain-Coach/.github/blob/87a7174b111092cb0b98a8b0655d7644b3394f7c/FCIS-PLATFORM.md"
     },
     "expression": {
       "typedSemanticResults": true,
@@ -7369,7 +7369,92 @@
       ],
       "distinguishFCISExtensionsFromNormativeMIDI": true,
       "hardwareRequired": false,
-      "providerRequired": false
+      "providerRequired": false,
+      "connectivity": {
+        "status": "TARGET_NOT_LIVE_ACCEPTED",
+        "convention": "FCIS-PLATFORM.md#23-the-convention-of-connectivity",
+        "standards": {
+          "nativeDatagram": "M2-124-UM v1.0.1",
+          "candidateSelection": "RFC 8445",
+          "candidateDiscoveryAndChecks": "RFC 8489",
+          "relay": "RFC 8656",
+          "internetPeerDatagramProtection": "RFC 9147",
+          "evaluationOnly": [
+            "RFC 9298"
+          ]
+        },
+        "automaticPathSelection": true,
+        "pathPreference": [
+          "direct-native-udp",
+          "turn-udp",
+          "turn-tls-tcp-443",
+          "existing-protected-https"
+        ],
+        "boundedPathChecksAndRecovery": true,
+        "mandatoryCustomerVPN": false,
+        "mandatoryCustomerInboundPort": false,
+        "mandatoryCustomerFirewallOrRouterChanges": false,
+        "mandatoryStaticIP": false,
+        "mandatoryPrivilegedNetworking": false,
+        "mandatoryCommercialConnectivityProvider": false,
+        "standaloneLocalOperationWithoutConnectivityServices": true,
+        "existingAuthenticatedSignaling": true,
+        "peerIdentityBoundToExistingAdmission": true,
+        "discoveryOrConnectivityGrantsAuthority": false,
+        "protectDatagramControlAndPayload": true,
+        "weakerSecurityFallbackPermitted": false,
+        "relayEndToEndProtectionInferredFromTLS": false,
+        "scopedExpiringRelayCredentialsAndQuotas": true,
+        "relayGrantsOrExecutesOperations": false,
+        "respectIntentionalNetworkRestrictions": true,
+        "allNetworkConfigurationsGuaranteed": false,
+        "unavailablePathReported": true,
+        "preservedAcrossPathChange": [
+          "instrumentIdentity",
+          "declaredCapabilities",
+          "standingOwnerAuthorization",
+          "durableOperationIdentity",
+          "FountainStoreCustody"
+        ],
+        "revalidateAuthorityBeforeDispatchEffectAndEvidence": true,
+        "renewWithinValidStandingTrust": true,
+        "reserveBeforeDispatch": true,
+        "recoverOriginalRequestKeyAndFingerprint": true,
+        "redispatchUncertainEffects": false,
+        "destinationOwnsTerminalEvidence": true,
+        "retainIncumbentUntilProven": true,
+        "newIssuerExecutorRegistryStoreOrPerInstrumentTransport": false,
+        "newMCPRegistration": false,
+        "useReviewedStandardsImplementations": true,
+        "acceptance": {
+          "pathCases": [
+            "direct-lan",
+            "nat-direct",
+            "turn-udp",
+            "turn-tls-tcp-443",
+            "https-only",
+            "network-change"
+          ],
+          "negativeCases": [
+            "all-paths-blocked",
+            "wrong-peer-or-relay-identity",
+            "expired-or-revoked-authority",
+            "lost-response-after-possible-effect"
+          ],
+          "requiredEvidence": [
+            "actual-selected-path",
+            "same-instrument-and-operation",
+            "independent-FountainStore-terminal-readback",
+            "original-key-recovery",
+            "one-durable-effect",
+            "normal-native-client-permissions"
+          ],
+          "routineOwnerTechnicalInterventions": 0,
+          "additionalGrantsForPathChange": 0,
+          "retainSeparatePhysicalIPadReference": true,
+          "status": "NOT_LIVE_ACCEPTED"
+        }
+      }
     },
     "host": {
       "registry": "derive from live admitted instrument descriptions",
