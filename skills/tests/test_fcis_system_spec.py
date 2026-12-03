@@ -524,7 +524,13 @@ class FCISWholeSystemContractTests(unittest.TestCase):
                                  value[:-1] if isinstance(value, list) else "unverified")
                 with self.assertRaises(ValueError):
                     verifier.schema_validate(candidate, schema, schema)
-        for key, value in (("pathPreference", list(reversed(path["pathPreference"]))),
+        self.assertEqual(path["selectionMode"], "adaptive")
+        self.assertEqual(path["standardPorts"], {"turnUDP": 3478, "turnTLS": 5349, "domainHTTPS": 443})
+        self.assertIn("turn-tls-tcp", path["pathPreference"])
+        self.assertIn("turn-tls-tcp", path["acceptance"]["pathCases"])
+        for key, value in (("selectionMode", "degraded"),
+                           ("standardPorts", {"turnUDP": 3478, "turnTLS": 443, "domainHTTPS": 443}),
+                           ("pathPreference", list(reversed(path["pathPreference"]))),
                            ("preservedAcrossPathChange", path["preservedAcrossPathChange"][:-1]),
                            ("status", "LIVE_ACCEPTED"), ("extraProtocol", "unreviewed")):
             candidate = copy.deepcopy(doc)
@@ -536,6 +542,7 @@ class FCISWholeSystemContractTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             verifier.schema_validate(candidate, schema, schema)
         self.assertIn("### 23. The Convention of Connectivity", (ROOT / "FCIS-PLATFORM.md").read_text())
+        self.assertIn("Connectivity is adaptive. Transport is selected according to context. Instrument semantics remain invariant.", (ROOT / "FCIS-PLATFORM.md").read_text())
         for path in ("AGENTS.md", "FCIS-STACK.md"):
             self.assertIn("platformTarget.midi2.connectivity", (ROOT / path).read_text())
 
