@@ -401,6 +401,41 @@ Local compilation alone does not establish completion.
 
 This convention specializes the existing instrument contract. It does not introduce an arbitrary external executor or grant execution authority. The scope, isolation, revocation and evidence requirements of §§10, 16 and 20 remain binding. Preserve incumbent operational controls until the compatible replacement is independently proven. The reference acceptance of §14 remains mandatory. No private implementation or tenant evidence is included in this specification.
 
+### 23. The Convention of Connectivity
+
+**Owner decision, 3 December 2026. One ensemble, multiple governed paths.**
+
+An admitted FCIS instrument SHALL be able to participate across ordinary local, residential, office, mobile and cloud network configurations. Connectivity is a shared platform faculty beneath the native MIDI2 instrument plane, not a per-instrument protocol. No customer-side VPN, inbound port forwarding, firewall or router reconfiguration, static IP address, privileged networking or mandatory commercial connectivity provider shall be a prerequisite. Standalone local operation and initial installation remain possible without external connectivity services. Intentional network restrictions SHALL be respected; a completely blocked network is a visible unavailable state, not permission to circumvent its policy.
+
+#### Standards and path selection
+
+Preserve the owned MIDI2/UMP and MIDI-CI contracts. Use MIDI Association Network MIDI 2.0 over UDP (M2-124-UM v1.0.1) as the standards-facing native datagram target, preserving already accepted transports until their compatible replacement is proven. Distinguish the MIDI wire standard from FCIS semantic extensions and from its protected or relayed carrier bindings.
+
+Use established, reviewed standards implementations, not newly invented NAT traversal, relay or cryptographic protocols. For distributed datagram connectivity, use [ICE (RFC 8445)](https://www.rfc-editor.org/rfc/rfc8445) with [STUN (RFC 8489)](https://www.rfc-editor.org/rfc/rfc8489) for candidate discovery and connectivity checks, and [TURN (RFC 8656)](https://www.rfc-editor.org/rfc/rfc8656) for relayed datagrams. Exchange peer-bound connectivity information through the existing authenticated FCIS signaling boundary; a candidate address or a successful connectivity check never establishes machine admission.
+
+Automatically prefer a permitted working path:
+
+1. Direct native UDP, using a verified local path or ICE-selected candidate pair.
+2. TURN relayed UDP datagrams when direct connectivity is unavailable.
+3. TURN relayed datagrams using authenticated TLS over TCP, with a service reachable on permitted port 443, when outbound UDP is unavailable.
+4. The existing protected HTTPS operation carrier when datagram paths are unavailable and the existing contract supports the operation.
+
+These are path preferences, not mandatory serial timeouts; candidate checks, path establishment and recovery are bounded. TURN over TLS/TCP refers to the client-to-relay leg; it does not make the relayed UDP leg TLS-protected. The new internet-facing datagram binding SHALL authenticate and protect the complete peer datagram exchange, including network MIDI control messages, using [DTLS 1.3 (RFC 9147)](https://www.rfc-editor.org/rfc/rfc9147) as its standards target. Verify the peer against admitted identity through the existing trust boundary. Preserve incumbent protected session and effect checks; no weaker cleartext fallback on untrusted networks. Relay and signaling infrastructure may be owner-operated, uses scoped expiring credentials and quotas, and never becomes an operation executor or authorization issuer.
+
+Evaluate [MASQUE CONNECT-UDP (RFC 9298)](https://www.rfc-editor.org/rfc/rfc9298) as a further standards-based datagram carrier through authorized HTTP infrastructure. It is not a mandatory dependency or an implemented capability. Keep protocol/library versions and source-bound interoperability evidence in the owning implementation contract. TLS on port 443 does not guarantee passage through an HTTPS proxy or an intentional deny policy; HTTPS compatibility remains necessary. Do not equate transport encapsulation with MIDI Association interoperability certification.
+
+#### Authority and continuity
+
+A change of network, candidate, relay, address or carrier SHALL NOT change instrument identity, declared capabilities, standing owner authorization, operation identity or FountainStore custody. Authentication/session renewal and current grant, expiry, revocation, resource, cost and effect predicates remain binding. Reconnect automatically within valid standing trust; revalidate current authority before dispatch, effects and protected evidence access. A revoked or denied operation remains refused on every path.
+
+Reserve the durable operation identity and immutable request fingerprint before dispatch. If the connection fails after possible execution, recover or reconcile the original operation through the existing lifecycle and original request key; do not redispatch an uncertain effect because a different path becomes available. The destination instrument remains the sole authority for its terminal effect evidence. No new issuer, parallel executor, Store, registry, per-instrument transport or MCP registration.
+
+#### Acceptance
+
+Use the same admitted instrument, operation contract and durable identity across independently witnessed direct LAN, NAT, TURN/UDP, TURN/TLS on permitted TCP 443, HTTPS-only, and network-change cases. Include actual blocked-network refusal, wrong peer/relay identity, expired or revoked authority, lost response after a possible effect, reconnect and original-key recovery. Verify the selected actual path, exact correlated terminal evidence and one durable effect, with no routine owner technical intervention or additional grant. Demonstrate operation under normal platform permissions on supported native clients; keep mandatory actual ChatGPT iPad reference acceptance separate. Report every unavailable path and unverified interoperability boundary explicitly.
+
+The platform source establishes a required target, not a claim that any new carrier, relay or Internet-wide acceptance is deployed. The machine policy is `platformTarget.midi2.connectivity` in [FCIS-SYSTEM.json](FCIS-SYSTEM.json).
+
 ### Governing Principle
 
 FCIS places complexity within the instruments and simplicity at their surfaces.
