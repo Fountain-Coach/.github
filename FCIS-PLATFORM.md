@@ -133,7 +133,7 @@ Voices may be created, developed, composed and dissolved within the running appl
 
 They may acquire knowledge, possess Skills, operate authorized instruments and develop relationships with other Voices.
 
-The Moderator, Setzerin, Composer, Witness and Inspizient are examples of such personified responsibilities.
+The Moderator, Setzerin, Composer, Die Zeugin and Inspizient are examples of such personified responsibilities.
 
 An ensemble is a composition of Voices and instruments, not a hierarchy of administrative authorities.
 
@@ -301,7 +301,7 @@ Create. Copy. Discover. Compose. Play.
 
 The owner-operated estate is administered through established SSH trust: verified server identity, authenticated administrator identity and explicitly delegated operating-system permissions. This convention applies from initial infrastructure provisioning to ordinary administration of Places, Instruments and Voices. A Place is an owner-administered operational environment; an Instrument is a declared executable capability; a Voice is a persistent semantic instrument identity. Preserve the existing meanings and storage of these entities, not a new identity hierarchy.
 
-Use standard SSH remote command execution and file transfer with source-owned, bounded administrative scripts and agreed installation locations. An operator acting within existing authority may create, copy, replace and maintain the declared resources without duplicating that authority through a separate FCIS Golden Key ceremony. Scripted interfaces express exact intent, target, permitted effects and observable result. No new administrative service, arbitrary command relay, permanent broad privilege, or additional approval authority is implied. The Inspizient coordinates the authorized work and the Witness observes its results.
+Use standard SSH remote command execution and file transfer with source-owned, bounded administrative scripts and agreed installation locations. An operator acting within existing authority may create, copy, replace and maintain the declared resources without duplicating that authority through a separate FCIS Golden Key ceremony. Scripted interfaces express exact intent, target, permitted effects and observable result. No new administrative service, arbitrary command relay, permanent broad privilege, or additional approval authority is implied. The Inspizient coordinates the authorized work; Die Zeugin observes its results.
 
 Host-key verification, least privilege, protected installation locations, artifact provenance and integrity, atomic replacement of complete packages, existing state preservation, independent readback and recoverable previous versions are ordinary engineering obligations. Automation performs these checks without human choreography. SSH authentication does not certify arbitrary bytes, confer a new permission, or make an untrusted package safe. Independent package distribution retains its applicable provenance and admission requirements.
 
